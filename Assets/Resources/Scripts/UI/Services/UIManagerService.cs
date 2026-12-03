@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,7 +24,41 @@ public class UIManagerService : BaseService, IUIManagerService
 
         _input.OnOpenInventory += ToggleInventory;
         _input.OnOpenSkills += ShowSkillsPanel;
-        _input.OnCancel += CloseTop;
+        _input.OnCancel += OnCancelPressed;
+    }
+
+    /// <summary>ESC: закрывает верхнее окно, либо открывает меню игры.</summary>
+    private void OnCancelPressed()
+    {
+        if (_uiStack.Count == 0) ToggleGameMenu();
+        else CloseTop();
+    }
+
+    public void ToggleGameMenu()
+    {
+        if (_windowService.IsWindowOpen<GameMenuViewModel>())
+        {
+            CloseSpecificWindow<GameMenuViewModel>();
+            return;
+        }
+
+        _windowService.ShowWindow<GameMenuViewModel>(UILayer.GameMenu);
+
+        _uiStack.Push(new OpenUiElement
+        {
+            Layer = UILayer.GameMenu,
+            ViewModelType = typeof(GameMenuViewModel),
+            CloseAction = () => _windowService.CloseWindow<GameMenuViewModel>()
+        });
+
+        SetGameplayControlsEnabled(false);
+        UpdatePauseState();
+    }
+
+    /// <summary>Пауза активна, пока открыто меню игры.</summary>
+    private void UpdatePauseState()
+    {
+        Time.timeScale = _windowService.IsWindowOpen<GameMenuViewModel>() ? 0f : 1f;
     }
 
     public void ToggleInventory()
@@ -91,6 +125,7 @@ public class UIManagerService : BaseService, IUIManagerService
         {
             SetGameplayControlsEnabled(true);
         }
+        UpdatePauseState();
     }
 
     private void CloseSpecificWindow<TViewModel>() where TViewModel : class, IViewModel
@@ -119,6 +154,7 @@ public class UIManagerService : BaseService, IUIManagerService
         }
 
         if (_uiStack.Count == 0) SetGameplayControlsEnabled(true);
+        UpdatePauseState();
     }
 
     private void SetGameplayControlsEnabled(bool enabled)

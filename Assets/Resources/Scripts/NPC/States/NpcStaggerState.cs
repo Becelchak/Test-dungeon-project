@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -18,7 +18,8 @@ public class NpcStaggerState : NpcBaseState
     public override void Update()
     {
         if (timer <= 0)
-            Machine.TransitionToState(new NpcAttackState(Machine));
+            // Возврат в Idle: состояние само решит — догнать, атаковать или реагировать тактически
+            Machine.TransitionToState(new NpcIdleState(Machine));
         timer -= Time.deltaTime;
     }
     

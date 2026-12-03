@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿﻿using System.Collections.Generic;
 using System;
 using UnityEngine;
 
@@ -18,6 +18,7 @@ public class WindowService : BaseService, IWindowService
     [SerializeField] private GameObject loadingScreenPrefab;
     [SerializeField] private GameObject contextMenuPrefab;
     [SerializeField] private GameObject skillsPanelPrefab;
+    [SerializeField] private GameObject gameMenuPrefab;
 
 
     private Dictionary<Type, GameObject> _openWindows = new Dictionary<Type, GameObject>();
@@ -124,6 +125,7 @@ public class WindowService : BaseService, IWindowService
         if (type == typeof(ClassicalDialogueViewModel)) return classicalDialoguePrefab;
         if (type == typeof(ContextMenuViewModel)) return contextMenuPrefab;
         if (type == typeof(SkillsPanelViewModel)) return skillsPanelPrefab;
+        if (type == typeof(GameMenuViewModel)) return gameMenuPrefab;
         //TO DO: Переписать на ViewModel
         if (type == typeof(LoadingScreenUI)) return loadingScreenPrefab;
 

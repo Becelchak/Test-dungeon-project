@@ -88,6 +88,7 @@ public class SkillNodeView : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             e.PropertyName == nameof(SkillNodeViewModel.CanUnlock) ||
             e.PropertyName == nameof(SkillNodeViewModel.IsLocked))
         {
+            Debug.Log($"[SkillNodeView] ИЗМЕНЕНИЕ для {nodeId}");
             UpdateStatus();
         }
     }

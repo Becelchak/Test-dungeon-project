@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 
 /// <summary>
 /// Состояние преследования. Заглушка: поворачивается к цели и движется к ней
@@ -71,7 +71,16 @@ public class NpcChaseState : NpcBaseState
 
         if (Machine.Agent != null && Machine.Agent.isActiveAndEnabled)
         {
-            Machine.Agent.SetDestination(target.position);
+            // Двигаемся к точке на границе attackRange, а не в упор к цели —
+            // иначе NPC встаёт на дистанцию удара и выглядит «влившимся» в игрока
+            Vector3 toTarget = target.position - Machine.Controller.Transform.position;
+            toTarget.y = 0f;
+            float stopDistance = Mathf.Max((Data?.attackRange ?? 2f) * 0.8f, 0.5f);
+            Vector3 destination = toTarget.sqrMagnitude > stopDistance * stopDistance
+                ? target.position - toTarget.normalized * stopDistance
+                : Machine.Controller.Transform.position;
+
+            Machine.Agent.SetDestination(destination);
             float speedRatio = Machine.Agent.velocity.magnitude / Mathf.Max(Data?.moveSpeed ?? 1f, 0.001f);
             Machine.AnimationController?.SetSpeed(Mathf.Clamp01(speedRatio));
         }

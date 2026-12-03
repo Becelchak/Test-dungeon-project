@@ -45,6 +45,8 @@ public class AdaptiveInfoPanel : MonoBehaviour
     [SerializeField] private float contentPadding = 16f;
     [Tooltip("Расстояние между строками контента (заголовок / описание / статы)")]
     [SerializeField] private float rowSpacing = 8f;
+    [Tooltip("Расстояние между левой и правой колонками характеристик")]
+    [SerializeField] private float statsColumnGap = 24f;
     [Tooltip("Включать перенос строк у текстов, чтобы они не вылезали за панель")]
     [SerializeField] private bool enableWordWrap = true;
     [Tooltip("Минимальная высота панели при адаптации")]
@@ -157,8 +159,16 @@ public class AdaptiveInfoPanel : MonoBehaviour
         var left = lines != null ? lines.GetRange(0, mid) : new List<StatLine>();
         var right = lines != null ? lines.GetRange(mid, lines.Count - mid) : new List<StatLine>();
 
-        if (statsLeftText != null) statsLeftText.text = StatLineFormatter.BuildColumnText(left);
-        if (statsRightText != null) statsRightText.text = StatLineFormatter.BuildColumnText(right);
+        if (statsLeftText != null)
+        {
+            statsLeftText.text = StatLineFormatter.BuildColumnText(left);
+            statsLeftText.gameObject.SetActive(!string.IsNullOrEmpty(statsLeftText.text));
+        }
+        if (statsRightText != null)
+        {
+            statsRightText.text = StatLineFormatter.BuildColumnText(right);
+            statsRightText.gameObject.SetActive(!string.IsNullOrEmpty(statsRightText.text));
+        }
 
         if (enableWordWrap)
         {
@@ -198,7 +208,10 @@ public class AdaptiveInfoPanel : MonoBehaviour
             if (h > 0.5f) bodyRows.Add((section, h));
         }
 
-        float statsH = Mathf.Max(MeasureTextHeight(statsLeftText), MeasureTextHeight(statsRightText));
+        float statsColumnWidth = GetStatsColumnWidth(bodyW);
+        float statsH = Mathf.Max(
+            MeasureTextHeight(statsLeftText, statsColumnWidth),
+            MeasureTextHeight(statsRightText, statsColumnWidth));
 
         float y = contentPadding;
         y = PlaceTitleRow(y);
@@ -210,8 +223,9 @@ public class AdaptiveInfoPanel : MonoBehaviour
         if (statsH > 0.5f)
         {
             y += rowSpacing;
-            PlaceTextRow(statsLeftText, y, statsH);
-            PlaceTextRow(statsRightText, y, statsH);
+            float columnCenterOffset = (statsColumnWidth + statsColumnGap) * 0.5f;
+            PlaceColumnTextRow(statsLeftText, y, statsH, statsColumnWidth, -columnCenterOffset);
+            PlaceColumnTextRow(statsRightText, y, statsH, statsColumnWidth, columnCenterOffset);
             y += statsH;
         }
 
@@ -283,6 +297,42 @@ public class AdaptiveInfoPanel : MonoBehaviour
         }
 
         return PlaceRow(rowRoot, topDistance, height, width);
+    }
+
+    /// <summary>Ширина одной колонки характеристик внутри контентной области.</summary>
+    private float GetStatsColumnWidth(float bodyWidth)
+    {
+        if (statsLeftText == null && statsRightText == null) return 0f;
+        return Mathf.Max(0f, (bodyWidth - statsColumnGap) * 0.5f);
+    }
+
+    /// <summary>
+    /// Ставит колонку характеристик в строку: фиксированная ширина колонки
+    /// и смещение центра колонки относительно центра панели.
+    /// </summary>
+    private float PlaceColumnTextRow(TMP_Text tmp, float topDistance, float height, float width, float xOffset)
+    {
+        if (tmp == null) return topDistance;
+
+        var trt = tmp.rectTransform;
+        var rowRoot = GetRowRoot(trt);
+
+        if (rowRoot != trt)
+        {
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+        }
+
+        rowRoot.pivot = new Vector2(0.5f, 0.5f);
+        rowRoot.anchorMin = new Vector2(0.5f, 1f);
+        rowRoot.anchorMax = new Vector2(0.5f, 1f);
+        rowRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        rowRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        rowRoot.anchoredPosition = new Vector2(xOffset, -(topDistance + height * 0.5f));
+
+        return topDistance + height;
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-﻿using EventBusSystem;
+﻿﻿using EventBusSystem;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -59,13 +59,13 @@ public class NpcStateMachine : MonoBehaviour, IParryEventSubscriber
 
     public void OnParryEvent(ParrySuccessEvent parryEvent)
     {
-        if (Perception.CurrentTarget == null)
-            return;
-        if (parryEvent.sourceParry == Perception.CurrentTarget.gameObject)
-        {
-            TransitionToState(new NpcStaggerState(this));
-            Debug.Log($"Успешно застанили {parryEvent.targetParry}!");
-        }
+        // targetParry — GameObject атакующего, чей удар был парирован.
+        // Стаггер получает только тот NPC, который реально атаковал.
+        if (parryEvent.targetParry == null || Controller == null) return;
+        if (parryEvent.targetParry.transform.root != Controller.transform.root) return;
+
+        TransitionToState(new NpcStaggerState(this));
+        Debug.Log($"[NpcStateMachine] {Controller.name} получил стаггер от парирования!");
     }
 
     void OnDestroy()

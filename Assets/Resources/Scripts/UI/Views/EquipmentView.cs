@@ -28,13 +28,20 @@ public class EquipmentView : BaseView<EquipmentViewModel>
         BindStaticSlots();
     }
 
-    private void OnDestroy()
+    public override void Unbind()
+    {
+        _infoPanel?.Hide();
+        base.Unbind();
+    }
+
+    protected override void OnDestroy()
     {
         if (ViewModel != null)
         {
             ViewModel.OnSlotsRebuilt -= BindStaticSlots;
             ViewModel.OnActiveWeaponChanged -= RefreshActiveHighlight;
         }
+        base.OnDestroy();
     }
 
     protected override void OnPropertyChanged(object sender, PropertyChangedEventArgs e)

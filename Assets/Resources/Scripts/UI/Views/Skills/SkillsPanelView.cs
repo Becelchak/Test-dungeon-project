@@ -1,5 +1,6 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 using System.ComponentModel;
 
@@ -21,6 +22,16 @@ public class SkillsPanelView : BaseView<SkillsPanelViewModel>
     [Tooltip("Адаптивная панель информации о навыке (AdaptiveInfoPanel)")]
     [SerializeField] private AdaptiveInfoPanel infoPanel;
 
+    [Header("Progression Header")]
+    [Tooltip("TMP-текст уровня, напр. 'Уровень 12'")]
+    [SerializeField] private TMP_Text levelText;
+    [Tooltip("TMP-текст опыта, напр. '340 / 500'")]
+    [SerializeField] private TMP_Text xpText;
+    [Tooltip("TMP-текст свободных очков навыков")]
+    [SerializeField] private TMP_Text skillPointsText;
+    [Tooltip("Слайдер прогресса до следующего уровня (опционально)")]
+    [SerializeField] private Image xpProgressBar;
+
     public UILayer Layer => UILayer.Skills;
 
     private readonly List<SkillNodeView> _nodeViews = new List<SkillNodeView>();
@@ -33,8 +44,8 @@ public class SkillsPanelView : BaseView<SkillsPanelViewModel>
         if (archetypeTabButton != null)
             archetypeTabButton.onClick.AddListener(OnArchetypeTabClick);
 
-        ViewModel.PropertyChanged += OnPropertyChanged;
         RefreshTab();
+        RefreshProgressionUI();
 
         if (infoPanel != null)
         {
@@ -77,6 +88,23 @@ public class SkillsPanelView : BaseView<SkillsPanelViewModel>
         {
             RefreshTab();
         }
+        else if (e.PropertyName == nameof(SkillsPanelViewModel.LevelText)
+              || e.PropertyName == nameof(SkillsPanelViewModel.XpText)
+              || e.PropertyName == nameof(SkillsPanelViewModel.XpProgress)
+              || e.PropertyName == nameof(SkillsPanelViewModel.SkillPointsText))
+        {
+            RefreshProgressionUI();
+        }
+    }
+
+    private void RefreshProgressionUI()
+    {
+        if (ViewModel == null) return;
+
+        if (levelText != null) levelText.text = ViewModel.LevelText;
+        if (xpText != null) xpText.text = ViewModel.XpText;
+        if (skillPointsText != null) skillPointsText.text = ViewModel.SkillPointsText;
+        if (xpProgressBar != null) xpProgressBar.fillAmount = ViewModel.XpProgress;
     }
 
     private void RefreshTab()

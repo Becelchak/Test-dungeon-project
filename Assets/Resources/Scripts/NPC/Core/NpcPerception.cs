@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+﻿﻿using UnityEngine;
 
 /// <summary>
 /// Система восприятия NPC. Ищет игрока в радиусе/угле обзора и проверяет дистанцию для атаки.
@@ -121,6 +121,15 @@ public class NpcPerception : MonoBehaviour
         IsTargetInAttackRange = sqrDistance <= data.attackRange * data.attackRange;
 
         if (sqrDistance > data.detectionRadius * data.detectionRadius)
+        {
+            ClearTarget();
+            return;
+        }
+
+        // Цель мертва (труп ещё существует, но боевых действий не требует) —
+        // проверка через IDamageable, чтобы работало для любых типов целей (игрок, NPC)
+        var damageable = _currentTarget.GetComponentInParent<IDamageable>();
+        if (damageable != null && !damageable.IsAlive)
             ClearTarget();
     }
 

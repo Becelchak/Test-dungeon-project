@@ -1,4 +1,4 @@
-﻿using UnityEditor.Experimental.GraphView;
+﻿﻿using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 /// <summary>
@@ -9,11 +9,14 @@ using UnityEngine;
 public class PlayerDamageReceiver : MonoBehaviour, IDamageable
 {
     private ITriggerService _triggerService;
+    private IPlayerCombatService _combatService;
     public Transform Transform => transform;
+    public bool IsAlive => _combatService == null || !_combatService.IsDead;
 
     public void Start()
     {
         _triggerService = ServiceLocator.Instance.GetService<ITriggerService>();
+        _combatService = ServiceLocator.Instance.GetService<IPlayerCombatService>();
     }
 
     public void ApplyDamage(DamageInfo damageInfo)

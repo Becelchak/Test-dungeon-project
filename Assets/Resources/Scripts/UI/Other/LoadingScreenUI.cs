@@ -1,4 +1,4 @@
-﻿using EventBusSystem;
+﻿﻿using EventBusSystem;
 using UnityEngine;
 using UnityEngine.UI;
 using SceneLoad;
@@ -35,8 +35,7 @@ public class LoadingScreenUI : MonoBehaviour, ISceneLoadStartedSubscriber, IScen
 
     public void OnSceneLoadProgress(float progress)
     {
-        progressImageSlider.fillAmount = Time.time * progress;
-        Debug.Log($"FILL {progressImageSlider.fillAmount}");
+        progressImageSlider.fillAmount = Mathf.Clamp01(progress);
     }
 
     public async void OnSceneLoadCompleted(string sceneName)

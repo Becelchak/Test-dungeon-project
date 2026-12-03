@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using UnityEditor.Experimental.GraphView;
@@ -29,6 +29,45 @@ public class SkillsPanelViewModel : BaseViewModel
 
     public ObservableCollection<SkillBranchViewModel> Branches = new ObservableCollection<SkillBranchViewModel>();
 
+    // ===== Прогрессия (уровень / опыт) =====
+    private int _currentLevel;
+    private int _currentXP;
+    private int _xpToNextLevel;
+    private int _maxLevel;
+    private int _skillPoints;
+
+    public int CurrentLevel
+    {
+        get => _currentLevel;
+        private set => SetProperty(ref _currentLevel, value);
+    }
+
+    /// <summary>Текст уровня для шапки панели, напр. "Уровень 12".</summary>
+    public string LevelText => $"Уровень {CurrentLevel}";
+
+    /// <summary>Текст опыта, напр. "340 / 500". При максимуме — "MAX".</summary>
+    public string XpText
+    {
+        get
+        {
+            if (_xpToNextLevel < 0 || CurrentLevel >= _maxLevel) return "MAX";
+            return $"{_currentXP} / {_xpToNextLevel}";
+        }
+    }
+
+    /// <summary>Прогресс до следующего уровня 0..1 (1 при максимуме).</summary>
+    public float XpProgress
+    {
+        get
+        {
+            if (_xpToNextLevel <= 0 || CurrentLevel >= _maxLevel) return 1f;
+            return Mathf.Clamp01((float)_currentXP / _xpToNextLevel);
+        }
+    }
+
+    /// <summary>Текст свободных очков навыков.</summary>
+    public string SkillPointsText => $"Очки навыков: {_skillPoints}";
+
     private IProgressionService _progressionService;
     private IPlayerProfileService _profileService;
     private Dictionary<SkillBranch, SkillBranchData> _cachedBranchData = new Dictionary<SkillBranch, SkillBranchData>();
@@ -44,8 +83,11 @@ public class SkillsPanelViewModel : BaseViewModel
         {
             _progressionService.OnNodeUnlocked += OnNodeUnlocked;
             _progressionService.OnSkillPointsChanged += OnSkillPointsChanged;
+            _progressionService.OnXPChanged += OnProgressionChanged;
+            _progressionService.OnLevelUp += OnProgressionLevelUp;
         }
 
+        RefreshProgression();
         CacheBranchData();
         LoadArchetype();
         LoadBranches();
@@ -57,8 +99,29 @@ public class SkillsPanelViewModel : BaseViewModel
         {
             _progressionService.OnNodeUnlocked -= OnNodeUnlocked;
             _progressionService.OnSkillPointsChanged -= OnSkillPointsChanged;
+            _progressionService.OnXPChanged -= OnProgressionChanged;
+            _progressionService.OnLevelUp -= OnProgressionLevelUp;
         }
     }
+
+    private void RefreshProgression()
+    {
+        if (_progressionService == null) return;
+
+        _currentXP = _progressionService.CurrentXP;
+        _xpToNextLevel = _progressionService.XPToNextLevel;
+        _maxLevel = _progressionService.MaxLevel;
+        _skillPoints = _progressionService.SkillPoints;
+        CurrentLevel = _progressionService.CurrentLevel;
+
+        OnPropertyChanged(nameof(LevelText));
+        OnPropertyChanged(nameof(XpText));
+        OnPropertyChanged(nameof(XpProgress));
+        OnPropertyChanged(nameof(SkillPointsText));
+    }
+
+    private void OnProgressionChanged(int xp) => RefreshProgression();
+    private void OnProgressionLevelUp(int level) => RefreshProgression();
 
     private void LoadArchetype()
     {
@@ -196,6 +259,9 @@ public class SkillsPanelViewModel : BaseViewModel
 
     private void OnSkillPointsChanged(int newPoints)
     {
+        _skillPoints = newPoints;
+        OnPropertyChanged(nameof(SkillPointsText));
+
         // Update all nodes' CanUnlock status
         foreach (var branch in Branches)
         {

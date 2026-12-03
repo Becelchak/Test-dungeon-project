@@ -19,7 +19,6 @@ public class InventoryView : BaseView<InventoryViewModel>
 
     protected override void SetupBindings()
     {
-        ViewModel.PropertyChanged += OnPropertyChanged;
         ViewModel.Initialize();
         if (infoPanel != null)
         {
@@ -29,9 +28,10 @@ public class InventoryView : BaseView<InventoryViewModel>
         }
     }
 
-    private void OnDestroy()
+    public override void Unbind()
     {
-        if (ViewModel != null) ViewModel.PropertyChanged -= OnPropertyChanged;
+        _infoPanel?.Hide();
+        base.Unbind();
     }
 
     protected override void OnPropertyChanged(object sender, PropertyChangedEventArgs e)
