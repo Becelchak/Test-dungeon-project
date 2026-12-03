@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dbdeab38a164107a96d284b2fbf452b, type: 3}
+  m_Name: AudioDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDatabase
+  cues:
+  # --- Бой ---
+  - id: weapon_swing
+    clips:
+    - {fileID: 8300000, guid: 301f3bb39571e4c7dbb509e983756ae3, type: 3}
+    - {fileID: 8300000, guid: f397e705778544f01afc8ce3216f6df8, type: 3}
+    category: 3
+    volume: 0.7
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.15
+    loop: 0
+  - id: combat_hit
+    clips:
+    - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
+    category: 3
+    volume: 0.9
+    pitchRange: {x: 0.85, y: 1.05}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.05
+    loop: 0
+  - id: player_hurt
+    clips:
+    - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
+    category: 1
+    volume: 0.9
+    pitchRange: {x: 0.9, y: 1.0}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.1
+    loop: 0
+  - id: parry_success
+    clips:
+    - {fileID: 8300000, guid: f397e705778544f01afc8ce3216f6df8, type: 3}
+    category: 3
+    volume: 0.8
+    pitchRange: {x: 1.0, y: 1.2}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.1
+    loop: 0
+  - id: perfect_block
+    clips:
+    - {fileID: 8300000, guid: 301f3bb39571e4c7dbb509e983756ae3, type: 3}
+    category: 3
+    volume: 0.9
+    pitchRange: {x: 1.0, y: 1.15}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.1
+    loop: 0
+  - id: player_death
+    clips:
+    - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
+    category: 1
+    volume: 1
+    pitchRange: {x: 0.6, y: 0.7}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0
+    loop: 0
+  # --- Взаимодействие ---
+  - id: item_pickup
+    clips:
+    - {fileID: 8300000, guid: 631d14ace6fe44d2e9642e6d1e844e3e, type: 3}
+    category: 5
+    volume: 0.7
+    pitchRange: {x: 0.95, y: 1.1}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0.05
+    loop: 0
+  # --- UI ---
+  - id: ui_click
+    clips:
+    - {fileID: 8300000, guid: 631d14ace6fe44d2e9642e6d1e844e3e, type: 3}
+    category: 4
+    volume: 0.6
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0.03
+    loop: 0
+  - id: ui_notification
+    clips:
+    - {fileID: 8300000, guid: 1d2bf7671984b4133912542be46464af, type: 3}
+    category: 4
+    volume: 0.5
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0.1
+    loop: 0
+  - id: ui_window_open
+    clips:
+    - {fileID: 8300000, guid: 631d14ace6fe44d2e9642e6d1e844e3e, type: 3}
+    category: 4
+    volume: 0.55
+    pitchRange: {x: 0.85, y: 1.0}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0.1
+    loop: 0
+  - id: ui_window_close
+    clips:
+    - {fileID: 8300000, guid: 1d2bf7671984b4133912542be46464af, type: 3}
+    category: 4
+    volume: 0.45
+    pitchRange: {x: 0.9, y: 1.05}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0.1
+    loop: 0
+  # --- Амбиент ---
+  - id: ambience_dungeon
+    clips:
+    - {fileID: 8300000, guid: d00a88946596443479c284ca28cc0334, type: 3}
+    category: 0
+    volume: 0.35
+    pitchRange: {x: 1, y: 1}
+    spatial: 0
+    maxDistance: 500
+    minRetriggerInterval: 0
+    loop: 1

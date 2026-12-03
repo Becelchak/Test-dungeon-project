@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb97a34184cf54e4791a379d957b8dc8, type: 3}
+  m_Name: Axe
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  itemId: axe_01
+  displayName: "\u0422\u043E\u043F\u043E\u0440"
+  description: "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u043B\u044E\u0431\u043E\u0433\u043E
+    \u043B\u0435\u0441\u043E\u0440\u0443\u0431\u0430. \u041B\u0435\u0437\u0432\u0438\u0435
+    \u0437\u0430\u0442\u0443\u043F\u0438\u043B\u043E\u0441\u044C."
+  icon: {fileID: -1138937469, guid: 24b3a6cc9595c384687caa3f8af777a7, type: 3}
+  itemType: 0
+  rarity: 0
+  isStackable: 0
+  maxStackSize: 1
+  weaponType: 2
+  handling: 0
+  attacks:
+  - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
+  - {fileID: 11400000, guid: 0b7ba1077bb84dd4485001f467ff3239, type: 2}
+  weaponPrefab: {fileID: 2649247658443991742, guid: ba9214f3d5379484b89654239d9ff954, type: 3}
+  bladeLocalDirection: {x: 0, y: 1, z: 0}
+  weaponHolderOffset: {x: -0.398, y: -0.165, z: 0.071}
+  weaponHolderRotationOffsetEuler: {x: -63.692, y: 170.152, z: -62.217}
+  weaponHolderAttackOffset: {x: -0.128, y: 0.189, z: 0.433}
+  weaponHolderAttackRotationOffsetEuler: {x: 12.599, y: -254.431, z: -259.021}
+  blockAnimationClip: {fileID: 0}
+  parryAnimationClip: {fileID: 7400012, guid: af2aa3a4c7f4c1e4abf5c9a667a780ed, type: 3}
+  hitAnimationClip: {fileID: 0}
+  deathAnimationClip: {fileID: 0}
+  rightHandPositionOffset: {x: 0, y: 0, z: 0}
+  rightHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  leftHandPositionOffset: {x: 0, y: 0, z: 0}
+  leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  jsonFile: {fileID: 4900000, guid: 4157288052e83c946802635cd1c17065, type: 3}
+  stats:
+    weaponId: axe_01
+    damage: 8
+    range: 2
+    attackDuration: 1.45
+    perfectBlockWindow: 0.1
+    blockDamageReduction: 0.15
+    parryWindow: 0.1
+    parryStaminaCost: 11
+    attackStaminaCost: 9
+    weakAttackSpeedMultiplier: 1.15
+    weakAttackDamageMultiplier: 0.85
