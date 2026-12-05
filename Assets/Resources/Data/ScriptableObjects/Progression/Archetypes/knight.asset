@@ -16,23 +16,23 @@ MonoBehaviour:
   displayName: "\u0420\u044B\u0446\u0430\u0440\u044C"
   portrait: {fileID: 21300000, guid: 272a4f7adc95ce94586f6851135e378d, type: 3}
   insightRange:
-    min: 0
-    max: 0
+    min: 3
+    max: 9
   strengthRange:
-    min: 0
-    max: 0
+    min: 10
+    max: 18
   intelligenceRange:
-    min: 0
-    max: 0
+    min: 4
+    max: 10
   agilityRange:
-    min: 0
-    max: 0
-  classData: {fileID: 0}
+    min: 8
+    max: 14
+  classData: {fileID: 11400000, guid: cdf2ec017a6e45f9b2f1f354dc5911e2, type: 2}
   ownBranch: {fileID: 11400000, guid: 5cebcc83213ace14fac29c9b22b1875f, type: 2}
   allowedSharedBranches:
   - {fileID: 11400000, guid: d6ea581b7a0c9f84085dbf16e28efeea, type: 2}
   - {fileID: 11400000, guid: f0c916126749e18469213a88645351f6, type: 2}
   - {fileID: 11400000, guid: 2a4e80ea53fd11e478fcfc9b8a68be3f, type: 2}
-  - {fileID: 11400000, guid: 0d5541fad6066544c8000e21e5b3bd16, type: 2}
-  - {fileID: 11400000, guid: e318741fbe51cba4da9a6b95edb5210c, type: 2}
   - {fileID: 11400000, guid: c2baabf4cc8bc1d4da5cc2ce2a8a4e5d, type: 2}
+  - {fileID: 11400000, guid: e318741fbe51cba4da9a6b95edb5210c, type: 2}
+  - {fileID: 11400000, guid: 0d5541fad6066544c8000e21e5b3bd16, type: 2}

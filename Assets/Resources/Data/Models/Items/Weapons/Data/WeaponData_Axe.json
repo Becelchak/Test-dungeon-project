@@ -1,0 +1,13 @@
+﻿{
+  "weaponId": "axe_01",
+  "damage": 8,
+  "range": 2,
+  "attackDuration": 1.45,
+  "perfectBlockWindow": 0.1,
+  "blockDamageReduction": 0.15,
+  "parryWindow": 0.1,
+  "parryStaminaCost": 11,
+  "attackStaminaCost": 9,
+  "weakAttackSpeedMultiplier": 1.15,
+  "weakAttackDamageMultiplier": 0.85
+}

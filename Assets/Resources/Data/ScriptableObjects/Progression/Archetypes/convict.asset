@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06cf241914922d64fbed11ec546a451c, type: 3}
+  m_Name: convict
+  m_EditorClassIdentifier: Assembly-CSharp::ArchetypeData
+  archetypeId: convict
+  displayName: "\u041A\u0430\u0442\u043E\u0440\u0436\u043D\u0438\u043A"
+  portrait: {fileID: 21300000, guid: 28941d80eae73a5468cddb2b59eefa11, type: 3}
+  insightRange:
+    min: 1
+    max: 2
+  strengthRange:
+    min: 2
+    max: 8
+  intelligenceRange:
+    min: 4
+    max: 9
+  agilityRange:
+    min: 2
+    max: 7
+  classData: {fileID: 11400000, guid: 46f8d201f509432599554e3a1e4a10aa, type: 2}
+  ownBranch: {fileID: 11400000, guid: cf265208d90f66d4ca63858698c24fd8, type: 2}
+  allowedSharedBranches:
+  - {fileID: 11400000, guid: d6ea581b7a0c9f84085dbf16e28efeea, type: 2}
+  - {fileID: 11400000, guid: f0c916126749e18469213a88645351f6, type: 2}
+  - {fileID: 11400000, guid: 2a4e80ea53fd11e478fcfc9b8a68be3f, type: 2}
+  - {fileID: 11400000, guid: c2baabf4cc8bc1d4da5cc2ce2a8a4e5d, type: 2}
+  - {fileID: 11400000, guid: e318741fbe51cba4da9a6b95edb5210c, type: 2}
+  - {fileID: 11400000, guid: 0d5541fad6066544c8000e21e5b3bd16, type: 2}

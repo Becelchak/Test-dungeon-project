@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06cf241914922d64fbed11ec546a451c, type: 3}
+  m_Name: felon
+  m_EditorClassIdentifier: Assembly-CSharp::ArchetypeData
+  archetypeId: felon
+  displayName: "\u041F\u0440\u0435\u0441\u0442\u0443\u043F\u043D\u0438\u043A"
+  portrait: {fileID: 21300000, guid: 575f94cab983cad40be32609253e6335, type: 3}
+  insightRange:
+    min: 1
+    max: 3
+  strengthRange:
+    min: 4
+    max: 10
+  intelligenceRange:
+    min: 1
+    max: 5
+  agilityRange:
+    min: 6
+    max: 17
+  classData: {fileID: 11400000, guid: 08b2efc19f6b4bd0b2d0486ec584660a, type: 2}
+  ownBranch: {fileID: 11400000, guid: f35a07f63b5fc184ea4ed23f85749d8c, type: 2}
+  allowedSharedBranches:
+  - {fileID: 11400000, guid: d6ea581b7a0c9f84085dbf16e28efeea, type: 2}
+  - {fileID: 11400000, guid: f0c916126749e18469213a88645351f6, type: 2}
+  - {fileID: 11400000, guid: 2a4e80ea53fd11e478fcfc9b8a68be3f, type: 2}
+  - {fileID: 11400000, guid: c2baabf4cc8bc1d4da5cc2ce2a8a4e5d, type: 2}
+  - {fileID: 11400000, guid: e318741fbe51cba4da9a6b95edb5210c, type: 2}
+  - {fileID: 11400000, guid: 0d5541fad6066544c8000e21e5b3bd16, type: 2}

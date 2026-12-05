@@ -30,6 +30,7 @@ MonoBehaviour:
   weaponType: 3
   handling: 2
   attacks:
+  - {fileID: 11400000, guid: 43314f9fa964a644992321fda961d456, type: 2}
   - {fileID: 11400000, guid: 809fee94b1c047048b0c213e44189bc9, type: 2}
   - {fileID: 11400000, guid: 7082706cc9bf9fa439ce5e681a3c0186, type: 2}
   weaponPrefab: {fileID: 5865054790211506130, guid: a70b096d97fdd094390732af6c50661f, type: 3}
@@ -38,7 +39,7 @@ MonoBehaviour:
   weaponHolderRotationOffsetEuler: {x: 27.07133, y: 173.1242, z: 175.86562}
   weaponHolderAttackOffset: {x: -0.04, y: -0.089, z: -0.018}
   weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 180}
-  blockAnimationClip: {fileID: 0}
+  blockAnimationClip: {fileID: 7400000, guid: af2aa3a4c7f4c1e4abf5c9a667a780ed, type: 3}
   parryAnimationClip: {fileID: 0}
   hitAnimationClip: {fileID: 0}
   deathAnimationClip: {fileID: 0}

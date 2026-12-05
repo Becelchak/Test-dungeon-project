@@ -128,6 +128,13 @@ public class PlayerProfile
     public List<string> activeTraitIds = new();
     public List<string> unlockedSkillIds = new();
 
+    /// <summary>
+    /// Транзиентное поле: id особенности, которую нужно применить
+    /// после назначения профиля (выбирается при генерации персонажа).
+    /// Не сериализуется.
+    /// </summary>
+    [NonSerialized] public string pendingTraitId;
+
     public int currentXP;
     public int currentLevel = 1;
     public int unspentSkillPoints;

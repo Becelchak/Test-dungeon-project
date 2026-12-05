@@ -13,5 +13,18 @@ MonoBehaviour:
   m_Name: TraitDatabase
   m_EditorClassIdentifier: Assembly-CSharp::TraitDatabase
   allTraits:
+  - {fileID: 11400000, guid: 05a8df128bf34d1fb0af4e457e62145b, type: 2}
+  - {fileID: 11400000, guid: de12fdcbe1d74a70bc6ba7c78ecea641, type: 2}
+  - {fileID: 11400000, guid: e087a254fc7f4e13a4a56c416eed4f27, type: 2}
   - {fileID: 11400000, guid: 1c6e020f6ac237440869cd5bf2f3c2d0, type: 2}
+  - {fileID: 11400000, guid: 4edee39c412747f1b0c523b00bd8d9b1, type: 2}
+  - {fileID: 11400000, guid: c14d0b4cf9634d05920a7d71c573a540, type: 2}
   - {fileID: 11400000, guid: 33cb1ec3f23cfe34ab9cf79285350d39, type: 2}
+  - {fileID: 11400000, guid: 8994235ea51b413798eaa202792b7393, type: 2}
+  - {fileID: 11400000, guid: c3b175a9df3943d0819f26fd23098010, type: 2}
+  - {fileID: 11400000, guid: f867ca3c28294d929b85c461c1a7fcf0, type: 2}
+  - {fileID: 11400000, guid: 90782de79b58498ead4c5ef9563dd20a, type: 2}
+  - {fileID: 11400000, guid: b9539ad73a4744e9aef6acff70379fc0, type: 2}
+  - {fileID: 11400000, guid: 2cd003edb5524e9088c3a978ba508261, type: 2}
+  - {fileID: 11400000, guid: 0550de8348f243cc8a6ada1eb5f5fddc, type: 2}
+  - {fileID: 11400000, guid: c36706e8ef50401ca4990bbf53bf3127, type: 2}
