@@ -69,6 +69,11 @@ public interface IEquipmentService
     void LoadFromJson(string json);
 
     /// <summary>
+    /// Снять все предметы из всех слотов (смена персонажа).
+    /// </summary>
+    void ClearAll();
+
+    /// <summary>
     /// Определяет статус игрока: живой или мертвый.
     /// </summary>
     /// <param name="deadStatus">Переменная статуса</param>

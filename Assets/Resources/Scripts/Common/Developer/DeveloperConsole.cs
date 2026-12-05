@@ -20,6 +20,7 @@ public class DeveloperConsole : MonoBehaviour
     private IInputService _inputService;
     private IProgressionService _progressionService;
     private ICharacterStatsCalculator _characterStatsCalculator;
+    private IArchetypeService _archetypeService;
 
     private void Start()
     {
@@ -28,6 +29,7 @@ public class DeveloperConsole : MonoBehaviour
         _inputService = ServiceLocator.Instance.GetService<IInputService>();
         _progressionService = ServiceLocator.Instance.GetService<IProgressionService>();
         _characterStatsCalculator = ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
+        _archetypeService = ServiceLocator.Instance.GetService<IArchetypeService>();
     }
 
     private void Update()
@@ -133,7 +135,11 @@ public class DeveloperConsole : MonoBehaviour
                         "  listtraits — показать все доступные особенности\n" +
                         "  addskill <id> — добавить способность по id\n" +
                         "  removeskill <id> — удалить способность по ID\n" +
-                        "  skills — показать активные скиллы\n");
+                        "  skills — показать активные скиллы\n" +
+                        "  archetypes — список архетипов\n" +
+                        "  setarchetype <id> — сменить архетип (без сброса прогрессии)\n" +
+                        "  randomarchetype — новый персонаж со случайным архетипом (полный сброс)\n" +
+                        "  newcharacter [id] — новый персонаж (сброс; id — конкретный архетип)");
                     break;
 
                 case "heal":
@@ -250,6 +256,30 @@ public class DeveloperConsole : MonoBehaviour
                         break;
                     }
                     RemoveSkill(parts[1]);
+                    break;
+
+                case "archetypes":
+                    ListArchetypes();
+                    break;
+
+                case "setarchetype":
+                    if (parts.Length < 2)
+                    {
+                        Log("Ошибка: укажи ID архетипа. Пример: setarchetype knight");
+                        break;
+                    }
+                    SetArchetype(parts[1]);
+                    break;
+
+                case "randomarchetype":
+                    GenerateRandomCharacter();
+                    break;
+
+                case "newcharacter":
+                    if (parts.Length >= 2)
+                        GenerateCharacter(parts[1]);
+                    else
+                        GenerateRandomCharacter();
                     break;
                 default:
                     Log($"Неизвестная команда: {cmd}. Введи 'help' для списка.");
@@ -437,6 +467,59 @@ public class DeveloperConsole : MonoBehaviour
         bool newState = !_combatService.IsGodMode;
         _combatService.IsGodMode = newState;
         Log($"GodMode: {(newState ? "ON" : "OFF")}");
+    }
+
+    private void ListArchetypes()
+    {
+        if (_archetypeService == null)
+        {
+            Log("Ошибка: ArchetypeService не найден.");
+            return;
+        }
+        var all = _archetypeService.All;
+        if (all == null || all.Count == 0)
+        {
+            Log("Архетипы не зарегистрированы в ArchetypeDatabase.");
+            return;
+        }
+        Log($"Архетипы ({all.Count}):");
+        foreach (var a in all)
+            Log($"  - {a.displayName} ({a.archetypeId}){(a == _archetypeService.Current ? " [текущий]" : "")}");
+    }
+
+    private void SetArchetype(string archetypeId)
+    {
+        if (_archetypeService == null)
+        {
+            Log("Ошибка: ArchetypeService не найден.");
+            return;
+        }
+        if (_archetypeService.SetArchetype(archetypeId))
+            Log($"Архетип изменён на '{archetypeId}'. Прогрессия не сброшена.");
+        else
+            Log($"Архетип '{archetypeId}' не найден.");
+    }
+
+    private void GenerateRandomCharacter()
+    {
+        if (_archetypeService == null)
+        {
+            Log("Ошибка: ArchetypeService не найден.");
+            return;
+        }
+        _archetypeService.GenerateNewCharacter();
+        Log($"Новый персонаж создан: {_archetypeService.Current?.displayName}");
+    }
+
+    private void GenerateCharacter(string archetypeId)
+    {
+        if (_archetypeService == null)
+        {
+            Log("Ошибка: ArchetypeService не найден.");
+            return;
+        }
+        _archetypeService.GenerateNewCharacter(archetypeId);
+        Log($"Новый персонаж создан: {_archetypeService.Current?.displayName}");
     }
 
     private void Log(string message)

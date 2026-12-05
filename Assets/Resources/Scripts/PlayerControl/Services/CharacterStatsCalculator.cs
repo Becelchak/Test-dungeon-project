@@ -153,7 +153,9 @@ public class CharacterStatsCalculator : BaseService, ICharacterStatsCalculator
 
         // Базовые формулы
         stats.MaxHealth += Mathf.RoundToInt(healthPerStrength * Mathf.Pow(stats.Strength, 0.8f));
-        stats.MaxStamina = baseStamina + stats.Agility * staminaPerAgility;
+        // База выносливости — ClassBaseStamina из профиля (0 = legacy-дефолт 100)
+        float staminaBase = profile.maxStamina > 0 ? profile.maxStamina : baseStamina;
+        stats.MaxStamina = staminaBase + stats.Agility * staminaPerAgility;
         stats.MoveSpeed *= 1f + stats.Agility * speedPerAgility;
         stats.RunSpeed *= 1f + stats.Agility * speedPerAgility;
         stats.StaminaRegenRate = baseStaminaRegen + stats.Agility * 0.5f + stats.MaxStamina * 0.02f;

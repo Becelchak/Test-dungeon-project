@@ -106,6 +106,11 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
             ProfileService?.ModifyHealth(-finalDamage);
             Debug.Log($"[PlayerCombatService] Игрок получил урон: {finalDamage}. Текущее здоровье {ProfileService.CurrentProfile.health}");
 
+            // Звук получения урона + сигнал боевой активности для музыки
+            var playerPos = WeaponIK != null ? WeaponIK.transform.position : transform.position;
+            ServiceLocator.Instance?.GetService<IAudioService>()?.PlayAt("player_hurt", playerPos);
+            ServiceLocator.Instance?.GetService<IMusicService>()?.NotifyCombatActivity();
+
             if (ProfileService.CurrentProfile.health <= 0)
             {
                 Die(source);

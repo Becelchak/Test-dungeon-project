@@ -114,8 +114,12 @@ public class WindowService : BaseService, IWindowService
 
 
         _openWindows[vmType] = windowObj;
+        Audio?.Play("ui_window_open");
         return windowObj;
     }
+
+    private IAudioService _audioService;
+    private IAudioService Audio => _audioService ??= ServiceLocator.Instance.GetService<IAudioService>();
 
     private GameObject GetPrefabByViewModelType(Type type)
     {
@@ -149,6 +153,7 @@ public class WindowService : BaseService, IWindowService
 
             Destroy(window);
             _openWindows.Remove(type);
+            Audio?.Play("ui_window_close");
         }
     }
 

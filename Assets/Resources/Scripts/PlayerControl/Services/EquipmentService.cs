@@ -244,6 +244,24 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
         SaveService?.RequestSave();
     }
 
+    /// <summary>
+    /// Снимает все предметы из всех слотов. Используется при смене персонажа.
+    /// </summary>
+    public void ClearAll()
+    {
+        foreach (var slot in _slots)
+        {
+            if (!slot.IsOccupied) continue;
+            slot.Unequip();
+            OnEquipmentChanged?.Invoke(slot.slotType, null);
+        }
+
+        _activeWeaponSlotIndex = 0;
+        _previousWeaponSlotIndex = 0;
+        SaveService?.RequestSave();
+        Debug.Log("[EquipmentService] Вся экипировка очищена");
+    }
+
     public ItemData GetItemInSlot(EquipmentSlotType slotType)
     {
         return GetSlot(slotType)?.Item;

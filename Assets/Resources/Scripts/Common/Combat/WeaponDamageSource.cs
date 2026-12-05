@@ -113,6 +113,10 @@ public class WeaponDamageSource : MonoBehaviour
 
         target.ApplyDamage(info);
         _hitTargets.Add(target);
+
+        // Звук попадания в точке контакта
+        ServiceLocator.Instance?.GetService<IAudioService>()
+            ?.PlayAt("combat_hit", info.HitPoint);
     }
 
     /// <summary>

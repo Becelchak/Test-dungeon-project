@@ -28,6 +28,9 @@ GameObject:
   - component: {fileID: 3547431622496885906}
   - component: {fileID: 8987473824016791238}
   - component: {fileID: 2330924262048599798}
+  - component: {fileID: 910000000000000001}
+  - component: {fileID: 910000000000000002}
+  - component: {fileID: 910000000000000003}
   m_Layer: 5
   m_Name: ServiceLocator
   m_TagString: Untagged
@@ -315,3 +318,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ea7aba81a6660841adfc84eebc9d8bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveService
+--- !u!114 &910000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263717846116194194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d18788a9cb8b41bd9f595c03a73c0a9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioService
+  database: {fileID: 11400000, guid: c48dbfff66b1486098c8d06451a8110a, type: 2}
+  uiPoolSize: 6
+  worldPoolSize: 16
+--- !u!114 &910000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263717846116194194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f20fd3038e74fa685d846219a07f2c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicService
+  database: {fileID: 11400000, guid: 4f20aa9767b94581bc1f3d6829e694b7, type: 2}
+  sceneLocationRules:
+  - sceneNameContains: MainMenu
+    location: 3
+  - sceneNameContains: Dungeon
+    location: 1
+  - sceneNameContains: CombatTest
+    location: 1
+  - sceneNameContains: Dialog
+    location: 2
+  fadeSpeed: 1.2
+  musicVolume: 0.55
+--- !u!114 &910000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 263717846116194194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd13b43e283f49f18a96e33dfe844ba1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArchetypeService
+  database: {fileID: 11400000, guid: 9096fa6f45194e24a78d46fd843c8fd3, type: 2}
+  traitDatabase: {fileID: 11400000, guid: 47ca7f897d4eb6c4a8c90f55aa2b67da, type: 2}
+  progressionCurve: {fileID: 11400000, guid: 208b1c4b0a089e24882d50fd8bfa99f6, type: 2}

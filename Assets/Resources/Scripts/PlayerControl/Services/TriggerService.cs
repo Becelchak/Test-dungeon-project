@@ -60,6 +60,16 @@ public class TriggerService : BaseService, ITriggerService
         foreach (var id in desired)
             if (allTriggers.TryGetValue(id, out var trigger))
                 Register(trigger);
+
+        // Снимаем триггеры, которых больше нет в профиле (удалённые навыки/особенности)
+        var stale = new List<string>();
+        foreach (var kv in _runtimes)
+            if (!desired.Contains(kv.Key)) stale.Add(kv.Key);
+        foreach (var id in stale)
+        {
+            _runtimes.Remove(id);
+            _triggers.RemoveAll(t => t.triggerId == id);
+        }
     }
 
     private void CollectTriggerIds(List<string> sourceIds, HashSet<string> output)
@@ -126,5 +136,12 @@ public class TriggerService : BaseService, ITriggerService
     public void ResetEncounter()
     {
         foreach (var rt in _runtimes.Values) rt.ResetForEncounter();
+    }
+
+    public void ClearAll()
+    {
+        _runtimes.Clear();
+        _triggers.Clear();
+        Debug.Log("[TriggerService] Все триггеры очищены");
     }
 }
