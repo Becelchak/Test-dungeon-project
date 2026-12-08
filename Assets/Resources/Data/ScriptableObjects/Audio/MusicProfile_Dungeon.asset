@@ -15,19 +15,22 @@ MonoBehaviour:
   location: 1
   calm:
     clips:
-    - {fileID: 8300000, guid: a8d6e057fd332a5c09c6c1ed4c5dfd84, type: 3}
-    volume: 0.45
+    - {fileID: 8300000, guid: a95a991ff350c674e9a20a983cabcf26, type: 3}
+    - {fileID: 8300000, guid: 9d3c9fb636c831e44814d6d8b64d7d69, type: 3}
+    volume: 0.15
   combat:
     clips:
-    - {fileID: 8300000, guid: a8d6e057fd332a5c09c6c1ed4c5dfd84, type: 3}
-    volume: 0.6
+    - {fileID: 8300000, guid: 249074d3f91288140beed0b0b2150496, type: 3}
+    - {fileID: 8300000, guid: c55e89ba32c986645a020dda9dfed50a, type: 3}
+    - {fileID: 8300000, guid: bc7f02ac674c2a947903656e018d8e0f, type: 3}
+    volume: 0.65
   boss:
     clips:
-    - {fileID: 8300000, guid: a8d6e057fd332a5c09c6c1ed4c5dfd84, type: 3}
+    - {fileID: 8300000, guid: c55e89ba32c986645a020dda9dfed50a, type: 3}
     volume: 0.7
   lowSanity:
     clips:
     - {fileID: 8300000, guid: a8d6e057fd332a5c09c6c1ed4c5dfd84, type: 3}
     volume: 0.5
-  fadeSpeed: 1
+  fadeSpeed: 0.125
   combatHoldTime: 8

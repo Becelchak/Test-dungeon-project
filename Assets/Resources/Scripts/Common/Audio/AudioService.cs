@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// РџСѓР» Р·РІСѓРєРѕРІС‹С… РёСЃС‚РѕС‡РЅРёРєРѕРІ. 2D-РёСЃС‚РѕС‡РЅРёРєРё вЂ” РґРµС‚Рё СЃРµСЂРІРёСЃР° (UI/Р°РјР±РёРµРЅС‚),
-/// 3D-РёСЃС‚РѕС‡РЅРёРєРё вЂ” РѕС‚РґРµР»СЊРЅС‹Р№ РїСѓР», РїРѕР·РёС†РёРѕРЅРёСЂСѓРµРјС‹Р№ РІ РјРёСЂРµ.
-/// РџРѕРґРїРёСЃС‹РІР°РµС‚СЃСЏ РЅР° РєР»СЋС‡РµРІС‹Рµ СЃРѕР±С‹С‚РёСЏ РёРіСЂС‹ Рё РїСЂРѕРёРіСЂС‹РІР°РµС‚
-/// СЃРµРјР°РЅС‚РёС‡РµСЃРєРёРµ Р·РІСѓРєРё РёР· AudioDatabase.
+/// Пул звуковых источников. 2D-источники — дети сервиса (UI/амбиент),
+/// 3D-источники — отдельный пул, позиционируемый в мире.
+/// Подписывается на ключевые события игры и проигрывает
+/// семантические звуки из AudioDatabase.
 /// </summary>
 public class AudioService : BaseService, IAudioService,
     IItemPickedUpEventSubscriber,
@@ -16,10 +16,10 @@ public class AudioService : BaseService, IAudioService,
     IPerfectBlockEventSubscriber,
     IPlayerDiedEventSubscriber
 {
-    [Header("Р”Р°РЅРЅС‹Рµ")]
+    [Header("Данные")]
     [SerializeField] private AudioDatabase database;
 
-    [Header("РџСѓР»")]
+    [Header("Пул")]
     [SerializeField] private int uiPoolSize = 6;
     [SerializeField] private int worldPoolSize = 16;
 
@@ -47,6 +47,8 @@ public class AudioService : BaseService, IAudioService,
 
         for (int i = 0; i < worldPoolSize; i++)
             _worldSources.Add(CreateSource("World_" + i, spatial: true));
+
+        Play("ambience_dungeon");
     }
 
     private void Start()
@@ -124,14 +126,14 @@ public class AudioService : BaseService, IAudioService,
         }
         PlayOnSource(source, cue, volumeScale);
 
-        // Р’РѕР·РІСЂР°С‰Р°РµРј РІ РїСѓР» РїРѕСЃР»Рµ Р·Р°РІРµСЂС€РµРЅРёСЏ, С‡С‚РѕР±С‹ РЅРµ РЅР°РєР°РїР»РёРІР°С‚СЊ РґРµС‚РµР№ РЅР° С†РµР»СЏС…
+        // Возвращаем в пул после завершения, чтобы не накапливать детей на целях
         if (target != null)
             StartCoroutine(DetachAfterPlay(source, target));
     }
 
     private System.Collections.IEnumerator DetachAfterPlay(AudioSource source, Transform oldParent)
     {
-        // Р–РґС‘Рј РєРѕРЅС†Р° РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ (СЃ Р·Р°РїР°СЃРѕРј РЅР° СЃР»СѓС‡Р°Р№ РїРѕРІС‚РѕСЂРЅРѕРіРѕ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёСЏ РёСЃС‚РѕС‡РЅРёРєР°)
+        // Ждём конца воспроизведения (с запасом на случай повторного использования источника)
         float timeout = Time.unscaledTime + 30f;
         while (source != null && source.isPlaying && Time.unscaledTime < timeout)
             yield return null;
@@ -161,16 +163,16 @@ public class AudioService : BaseService, IAudioService,
     {
         if (cue == null)
         {
-            Debug.LogWarning($"[AudioService] Р—РІСѓРє '{cueId}' РЅРµ РЅР°Р№РґРµРЅ РІ AudioDatabase");
+            Debug.LogWarning($"[AudioService] Звук '{cueId}' не найден в AudioDatabase");
             return false;
         }
         if (cue.clips == null || cue.clips.Length == 0 || cue.clips[0] == null)
         {
-            Debug.LogWarning($"[AudioService] РЈ Р·РІСѓРєР° '{cueId}' РЅРµС‚ РЅР°Р·РЅР°С‡РµРЅРЅС‹С… РєР»РёРїРѕРІ");
+            Debug.LogWarning($"[AudioService] У звука '{cueId}' нет назначенных клипов");
             return false;
         }
 
-        // РўСЂРѕС‚С‚Р»РёРЅРі РїРѕ РјРёРЅРёРјР°Р»СЊРЅРѕРјСѓ РёРЅС‚РµСЂРІР°Р»Сѓ
+        // Троттлинг по минимальному интервалу
         if (cue.minRetriggerInterval > 0f)
         {
             float now = Time.unscaledTime;
@@ -196,7 +198,7 @@ public class AudioService : BaseService, IAudioService,
         source.spatialBlend = spatial ? 1f : 0f;
         source.loop = cue.loop;
 
-        // РўРµРі РєР°С‚РµРіРѕСЂРёРё РґР»СЏ StopCategory
+        // Тег категории для StopCategory
         var tag = source.GetComponent<AudioSourceCategoryTag>();
         if (tag == null) tag = source.gameObject.AddComponent<AudioSourceCategoryTag>();
         tag.Category = (int)cue.category;
@@ -206,11 +208,11 @@ public class AudioService : BaseService, IAudioService,
 
     private AudioSource SelectSource(List<AudioSource> pool)
     {
-        // РЎРІРѕР±РѕРґРЅС‹Р№ РёСЃС‚РѕС‡РЅРёРє
+        // Свободный источник
         foreach (var s in pool)
             if (s != null && !s.isPlaying) return s;
 
-        // Р’СЃРµ Р·Р°РЅСЏС‚С‹ вЂ” РіР»СѓС€РёРј СЃР°РјС‹Р№ СЃС‚Р°СЂС‹Р№ РїРѕ time
+        // Все заняты — глушим самый старый по time
         AudioSource oldest = null;
         foreach (var s in pool)
         {
@@ -220,7 +222,7 @@ public class AudioService : BaseService, IAudioService,
         return oldest;
     }
 
-    // ===== РЎРѕР±С‹С‚РёСЏ РёРіСЂС‹ -> Р·РІСѓРєРё =====
+    // ===== События игры -> звуки =====
 
     private void HandleAttack()
     {
@@ -239,7 +241,7 @@ public class AudioService : BaseService, IAudioService,
 }
 
 /// <summary>
-/// Р’РЅСѓС‚СЂРµРЅРЅРёР№ С‚РµРі РєР°С‚РµРіРѕСЂРёРё РЅР° AudioSource (РґР»СЏ StopCategory).
+/// Внутренний тег категории на AudioSource (для StopCategory).
 /// </summary>
 internal class AudioSourceCategoryTag : MonoBehaviour
 {

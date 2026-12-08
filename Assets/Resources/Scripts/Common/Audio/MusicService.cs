@@ -1,5 +1,6 @@
 ﻿using EventBusSystem;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -11,12 +12,11 @@ using UnityEngine;
 ///    секунд после последней активности;
 ///  - Boss/LowSanity — только через SetState() (внешние системы решают,
 ///    когда активировать); ClearForcedState() возвращает авто-режим.
-///
 /// Локация определяется по имени сцены через sceneNameKeywords.
 /// </summary>
 public class MusicService : BaseService, IMusicService,
-    IItemPickedUpEventSubscriber,
-    IEnemyKilledEventSubscriber
+    IEnemyKilledEventSubscriber,
+    INpcCombatStateChangedSubscriber
 {
     [Header("Данные")]
     [SerializeField] private MusicDatabase database;
@@ -39,6 +39,10 @@ public class MusicService : BaseService, IMusicService,
     private MusicState _state = MusicState.Calm;
     private MusicState? _forcedState;
     private float _combatUntil = -1f;
+
+    /// <summary>NPC, находящиеся сейчас в боевом состоянии. Боевая музыка играет,
+    /// пока сет непуст (плюс гистерезис combatHoldTime после выхода последнего).</summary>
+    private readonly HashSet<NpcStateMachine> _combatNpcs = new HashSet<NpcStateMachine>();
 
     private IInputService _inputService;
 
@@ -123,10 +127,25 @@ public class MusicService : BaseService, IMusicService,
     {
         if (_forcedState.HasValue) return;
 
-        if (_combatUntil > 0f && Time.unscaledTime < _combatUntil)
+        PurgeDeadCombatNpcs();
+
+        bool anyCombat = _combatNpcs.Count > 0;
+        bool inHoldWindow = _combatUntil > 0f && Time.unscaledTime < _combatUntil;
+        if (anyCombat || inHoldWindow)
             ApplyState(MusicState.Combat);
         else
             ApplyState(MusicState.Calm);
+    }
+
+    /// <summary>Лениво вычищает из сета уничтоженных/погибших NPC
+    /// (на случай если OnDestroy не успел или не сработал).</summary>
+    private void PurgeDeadCombatNpcs()
+    {
+        if (_combatNpcs.Count == 0) return;
+        _combatNpcs.RemoveWhere(npc =>
+            npc == null ||
+            npc.Controller == null ||
+            !npc.Controller.IsAlive);
     }
 
     private void ApplyState(MusicState state)
@@ -220,15 +239,38 @@ public class MusicService : BaseService, IMusicService,
         DetectLocationFromActiveScene();
     }
 
-    // Боевая активность: атака игрока, подбор, убийства — всё продлевает боевой трек
-    private void HandleAttack() => NotifyCombatActivity();
-
-    public void OnItemPickedUp(ItemPickedUpEvent evt) => NotifyCombatActivity();
+    // Боевая активность: атака игрока — дополнительный сигнал (продлевает боевой трек).
+    // Основной источник истины — боевые состояния NPC (OnNpcCombatStateChanged).
+    private void HandleAttack()
+    {
+        if (_state == MusicState.Combat)
+            UpdateAutoState();
+    }
 
     public void OnEnemyKilled(EnemyKilledEvent evt)
     {
         if (evt.Killer != null && evt.Killer.CompareTag("Player"))
             NotifyCombatActivity();
+    }
+
+    public void OnNpcCombatStateChanged(NpcCombatStateChangedEvent evt)
+    {
+        if (evt == null || evt.Npc == null) return;
+
+        if (evt.InCombat)
+            _combatNpcs.Add(evt.Npc);
+        else
+            _combatNpcs.Remove(evt.Npc);
+
+        // Последний NPC вышел из боя — гистерезис: боевой трек ещё combatHoldTime
+        // доигрывает, прежде чем вернуться в Calm.
+        if (_combatNpcs.Count == 0)
+        {
+            float hold = _profile != null ? _profile.combatHoldTime : 8f;
+            _combatUntil = Time.unscaledTime + hold;
+        }
+
+        UpdateAutoState();
     }
 }
 

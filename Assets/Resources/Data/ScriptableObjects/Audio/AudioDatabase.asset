@@ -15,8 +15,7 @@ MonoBehaviour:
   cues:
   - id: weapon_swing
     clips:
-    - {fileID: 8300000, guid: 301f3bb39571e4c7dbb509e983756ae3, type: 3}
-    - {fileID: 8300000, guid: f397e705778544f01afc8ce3216f6df8, type: 3}
+    - {fileID: 8300000, guid: 69950e03629d06244bb5b06ad0b6fa58, type: 3}
     category: 3
     volume: 0.7
     pitchRange: {x: 0.9, y: 1.1}
@@ -39,7 +38,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
     category: 1
     volume: 0.9
-    pitchRange: {x: 0.9, y: 1.0}
+    pitchRange: {x: 0.9, y: 1}
     spatial: 1
     maxDistance: 20
     minRetriggerInterval: 0.1
@@ -49,7 +48,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f397e705778544f01afc8ce3216f6df8, type: 3}
     category: 3
     volume: 0.8
-    pitchRange: {x: 1.0, y: 1.2}
+    pitchRange: {x: 1, y: 1.2}
     spatial: 1
     maxDistance: 15
     minRetriggerInterval: 0.1
@@ -59,7 +58,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 301f3bb39571e4c7dbb509e983756ae3, type: 3}
     category: 3
     volume: 0.9
-    pitchRange: {x: 1.0, y: 1.15}
+    pitchRange: {x: 1, y: 1.15}
     spatial: 1
     maxDistance: 15
     minRetriggerInterval: 0.1
@@ -76,7 +75,8 @@ MonoBehaviour:
     loop: 0
   - id: item_pickup
     clips:
-    - {fileID: 8300000, guid: 631d14ace6fe44d2e9642e6d1e844e3e, type: 3}
+    - {fileID: 8300000, guid: 8c9fddfe7008cb644a9ab15e04987552, type: 3}
+    - {fileID: 8300000, guid: c200055049ac52c41a9ff381d1ec6985, type: 3}
     category: 5
     volume: 0.7
     pitchRange: {x: 0.95, y: 1.1}
@@ -96,7 +96,7 @@ MonoBehaviour:
     loop: 0
   - id: ui_notification
     clips:
-    - {fileID: 8300000, guid: 1d2bf7671984b4133912542be46464af, type: 3}
+    - {fileID: 8300000, guid: b9561e421a43706498917d938af8eef3, type: 3}
     category: 4
     volume: 0.5
     pitchRange: {x: 0.9, y: 1.1}
@@ -109,7 +109,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 631d14ace6fe44d2e9642e6d1e844e3e, type: 3}
     category: 4
     volume: 0.55
-    pitchRange: {x: 0.85, y: 1.0}
+    pitchRange: {x: 0.85, y: 1}
     spatial: 0
     maxDistance: 500
     minRetriggerInterval: 0.1
@@ -126,11 +126,11 @@ MonoBehaviour:
     loop: 0
   - id: ambience_dungeon
     clips:
-    - {fileID: 8300000, guid: d00a88946596443479c284ca28cc0334, type: 3}
+    - {fileID: 8300000, guid: 4b6a682530a68674e98b76d6c4788ba0, type: 3}
     category: 0
-    volume: 0.35
+    volume: 0.15
     pitchRange: {x: 1, y: 1}
-    spatial: 0
+    spatial: 1
     maxDistance: 500
     minRetriggerInterval: 0
     loop: 1
