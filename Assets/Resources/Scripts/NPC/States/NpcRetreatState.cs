@@ -6,6 +6,8 @@
 /// </summary>
 public class NpcRetreatState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private Vector3 _retreatTarget;
     private float _retreatSpeed;
     private float _stuckTimer;

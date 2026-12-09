@@ -45,7 +45,7 @@ MonoBehaviour:
     loop: 0
   - id: parry_success
     clips:
-    - {fileID: 8300000, guid: f397e705778544f01afc8ce3216f6df8, type: 3}
+    - {fileID: 8300000, guid: 8506ce196f0db2a4281177756a8c7dc9, type: 3}
     category: 3
     volume: 0.8
     pitchRange: {x: 1, y: 1.2}
@@ -134,3 +134,107 @@ MonoBehaviour:
     maxDistance: 500
     minRetriggerInterval: 0
     loop: 1
+  - id: hit_wood
+    clips:
+    - {fileID: 8300000, guid: 21c6b13862560024fa4cb3565a79031c, type: 3}
+    category: 3
+    volume: 0.8
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.05
+    loop: 0
+  - id: hit_stone
+    clips:
+    - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
+    category: 3
+    volume: 0.8
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.05
+    loop: 0
+  - id: hit_metal
+    clips:
+    - {fileID: 8300000, guid: 8f4a0eb595c378f4d9b2dfc2abf44797, type: 3}
+    category: 3
+    volume: 0.8
+    pitchRange: {x: 0.95, y: 1.15}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.05
+    loop: 0
+  - id: hit_generic
+    clips:
+    - {fileID: 8300000, guid: 3499b73250e39416384d528a00cdabaf, type: 3}
+    category: 3
+    volume: 0.75
+    pitchRange: {x: 0.9, y: 1.1}
+    spatial: 1
+    maxDistance: 20
+    minRetriggerInterval: 0.05
+    loop: 0
+  - id: step_generic
+    clips:
+    - {fileID: 8300000, guid: d99dc29591d4d59419608a64a00bd3e5, type: 3}
+    - {fileID: 8300000, guid: 8e5d0d803d6fc3e439a057c8ce5a0d88, type: 3}
+    - {fileID: 8300000, guid: 9e6e1988a42ee184cacaeb111a7de9e1, type: 3}
+    - {fileID: 8300000, guid: 6938eba393ef5e549b2dc7ea3fe4c335, type: 3}
+    category: 6
+    volume: 0.55
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0
+  - id: step_wood
+    clips:
+    - {fileID: 8300000, guid: 3c817a872d7fb0d4b8a75617a218fa7d, type: 3}
+    - {fileID: 8300000, guid: 21b020728e0db0b499589bdf933c6547, type: 3}
+    - {fileID: 8300000, guid: 3c6186d7a60aee84fad2f7086478afc0, type: 3}
+    - {fileID: 8300000, guid: 2cd7712442ea33e4fb27f00333db9484, type: 3}
+    - {fileID: 8300000, guid: c9611aca0aef44e46ac220c50ac0dfe9, type: 3}
+    - {fileID: 8300000, guid: 44dd997c4644b004a97992061c4607f9, type: 3}
+    - {fileID: 8300000, guid: 94b8a39ac61d1db428030230c3e52625, type: 3}
+    - {fileID: 8300000, guid: ff300ecb88db29048a27f1d1d98d006b, type: 3}
+    - {fileID: 8300000, guid: f0cf6d508a37e4b4085e765252b5846e, type: 3}
+    category: 6
+    volume: 0.55
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0
+  - id: step_stone
+    clips:
+    - {fileID: 8300000, guid: f001c4817ef6cc8408e2d959d9a446d8, type: 3}
+    - {fileID: 8300000, guid: 2702511f15407df4b9055563dad2e82a, type: 3}
+    - {fileID: 8300000, guid: 51f3f16608a99314883b4f04fca50652, type: 3}
+    - {fileID: 8300000, guid: 909a95f2b2a9d3f4c9da1b08e76cbc40, type: 3}
+    category: 6
+    volume: 0.55
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0
+  - id: step_metal
+    clips:
+    - {fileID: 8300000, guid: 51f3f16608a99314883b4f04fca50652, type: 3}
+    category: 6
+    volume: 0.55
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0
+  - id: step_flesh
+    clips:
+    - {fileID: 8300000, guid: 909a95f2b2a9d3f4c9da1b08e76cbc40, type: 3}
+    category: 6
+    volume: 0.55
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0

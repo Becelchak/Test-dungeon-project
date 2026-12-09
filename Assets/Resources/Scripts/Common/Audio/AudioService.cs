@@ -30,7 +30,7 @@ public class AudioService : BaseService, IAudioService,
     private readonly Dictionary<string, float> _lastPlayTime = new Dictionary<string, float>();
     private readonly float[] _categoryVolumes = new float[6];
 
-    private IInputService _inputService;
+    private PlayerStateMachine _playerStateMashine;
 
     public float MasterVolume { get; set; } = 1f;
 
@@ -53,18 +53,12 @@ public class AudioService : BaseService, IAudioService,
 
     private void Start()
     {
-        _inputService = ServiceLocator.Instance.GetService<IInputService>();
-        if (_inputService != null)
-            _inputService.OnAttack += HandleAttack;
-
+        _playerStateMashine = UnityEngine.Object.FindObjectOfType<PlayerStateMachine>();
         EventBus.Subscribe(this);
     }
 
     private void OnDestroy()
     {
-        if (_inputService != null)
-            _inputService.OnAttack -= HandleAttack;
-
         EventBus.Unsubscribe(this);
         base.OnDestroy();
     }
@@ -223,11 +217,8 @@ public class AudioService : BaseService, IAudioService,
     }
 
     // ===== События игры -> звуки =====
-
-    private void HandleAttack()
-    {
-        Play("weapon_swing");
-    }
+    // Звук замаха (weapon_swing) теперь играет из PlayerAttackState —
+    // только при реальном старте атаки, а не на каждый ввод.
 
     public void OnItemPickedUp(ItemPickedUpEvent evt) => Play("item_pickup");
 

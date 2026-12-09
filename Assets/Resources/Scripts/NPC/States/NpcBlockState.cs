@@ -6,6 +6,8 @@
 /// </summary>
 public class NpcBlockState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private float _timer;
     private float _maxDuration;
 

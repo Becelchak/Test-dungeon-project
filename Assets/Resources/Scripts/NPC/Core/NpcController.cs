@@ -19,6 +19,7 @@ public class NpcController : MonoBehaviour, IDamageable
     private NpcPerception _perception;
     private NpcAnimationController _animation;
     private Transform _lastAttacker;
+    private readonly FootstepEmitter _footsteps = new FootstepEmitter();
 
     private void Awake()
     {
@@ -53,6 +54,18 @@ public class NpcController : MonoBehaviour, IDamageable
             _health.OnDamaged -= OnDamaged;
             _health.OnDeath -= OnDeath;
         }
+    }
+
+    private void FixedUpdate()
+    {
+        if (!IsAlive || _stateMachine == null) return;
+
+        var agent = _stateMachine.Agent;
+        if (agent == null || !agent.enabled) return;
+
+        float speed = agent.velocity.magnitude;
+        _footsteps.Update(transform.position, speed, agent.speed,
+            speed > _footsteps.minSpeed, transform);
     }
 
     public void ApplyDamage(DamageInfo damageInfo)

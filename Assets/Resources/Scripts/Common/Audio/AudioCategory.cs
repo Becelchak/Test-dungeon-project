@@ -9,5 +9,6 @@ public enum AudioCategory
     Enemy = 2,
     Combat = 3,
     UI = 4,
-    Interaction = 5
+    Interaction = 5,
+    Footsteps = 6
 }

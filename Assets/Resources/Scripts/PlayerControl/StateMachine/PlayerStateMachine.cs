@@ -12,12 +12,14 @@ public class PlayerStateMachine : MonoBehaviour, IDialogueEventSubscriber, IPlay
     public IPlayerCombatService CombatService => _combat;
     private PlayerStateBase _currentState;
     private Coroutine _parryResetCoroutine;
+    
     public CharacterRotator charRotate;
     public Interactor interactor;
     public Animator playerAnimator;
     public PlayerAnimationController playerAnimationController;
     public WeaponIKController weaponIKController;
     public AimIKController aimIKController;
+    public PlayerStateBase CurrentState => _currentState;
 
     private void OnEnable()
     {

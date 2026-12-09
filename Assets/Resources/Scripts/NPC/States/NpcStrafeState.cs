@@ -5,6 +5,8 @@
 /// </summary>
 public class NpcStrafeState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private float _timer;
     private float _duration;
     private float _strafeSign;

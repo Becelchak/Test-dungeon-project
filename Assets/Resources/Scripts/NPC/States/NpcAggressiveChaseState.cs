@@ -6,6 +6,8 @@
 /// </summary>
 public class NpcAggressiveChaseState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private float _originalSpeed;
     private float _aggressiveSpeed;
 

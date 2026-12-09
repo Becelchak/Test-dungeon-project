@@ -4,6 +4,8 @@ using Random = UnityEngine.Random;
 
 public class NpcStaggerState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private double timer = 0f;
     public NpcStaggerState(NpcStateMachine machine) : base(machine) { }
 

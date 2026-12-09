@@ -78,7 +78,18 @@ public class WeaponDamageSource : MonoBehaviour
         }
 
         var target = other.GetComponentInParent<IDamageable>();
-        if (target == null) return;
+        if (target == null)
+        {
+            // Не damageable — проверяется ударяемая поверхность
+            // (стены, двери, ящики, механизмы уровня)
+            var surface = other.GetComponentInParent<HittableSurface>();
+            if (surface != null)
+            {
+                ServiceLocator.Instance?.GetService<IAudioService>()
+                    ?.PlayAt(surface.ResolveCueId(), other.ClosestPoint(transform.position));
+            }
+            return;
+        }
 
         Transform owner = ResolveOwner();
 

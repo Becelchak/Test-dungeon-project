@@ -5,6 +5,8 @@
 /// </summary>
 public class NpcAttackState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private float _timer;
 
     public NpcAttackState(NpcStateMachine machine) : base(machine) { }

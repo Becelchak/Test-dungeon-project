@@ -15,6 +15,13 @@ public abstract class NpcBaseState
         Data = machine.Controller != null ? machine.Controller.Data : null;
     }
 
+    /// <summary>
+    /// Признак боевого состояния: NPC активно участвует в бою
+    /// (преследование, атака, блок, стамеск, отход и т.п.).
+    /// Используется для музыкальной подсистемы и прочей боевой логики.
+    /// </summary>
+    public virtual bool IsCombat => false;
+
     public virtual void Enter()
     {
         TimeEntered = Time.time;

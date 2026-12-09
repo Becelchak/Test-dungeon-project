@@ -153,7 +153,7 @@ public class NpcPerception : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            // Пропускаем собственные коллайдеры
+            // Пропуск собственных коллайдеров
             if (hit.transform.root == transform.root) continue;
 
             // Если первым препятствием является сама цель или её часть — LOS есть

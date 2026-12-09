@@ -6,6 +6,8 @@
 /// </summary>
 public class NpcChaseState : NpcBaseState
 {
+    public override bool IsCombat => true;
+
     private float _targetLostTimer;
 
     public NpcChaseState(NpcStateMachine machine) : base(machine) { }

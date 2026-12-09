@@ -18,6 +18,10 @@ public class NpcStateMachine : MonoBehaviour, IParryEventSubscriber
     public NavMeshAgent Agent { get; private set; }
 
     private NpcBaseState _currentState;
+    private bool _wasInCombat;
+
+    /// <summary>Текущее состояние NPC (для диагностики и внешних систем).</summary>
+    public NpcBaseState CurrentState => _currentState;
 
     public void Initialize(NpcController controller)
     {
@@ -55,6 +59,15 @@ public class NpcStateMachine : MonoBehaviour, IParryEventSubscriber
         _currentState?.Exit();
         _currentState = newState;
         _currentState?.Enter();
+
+        // Уведомление подписчиков при смене боевого статуса
+        bool inCombat = _currentState?.IsCombat ?? false;
+        if (inCombat != _wasInCombat)
+        {
+            _wasInCombat = inCombat;
+            EventBus.RaiseEvent<INpcCombatStateChangedSubscriber>(
+                s => s.OnNpcCombatStateChanged(new NpcCombatStateChangedEvent(this, inCombat)));
+        }
     }
 
     public void OnParryEvent(ParrySuccessEvent parryEvent)
@@ -70,6 +83,13 @@ public class NpcStateMachine : MonoBehaviour, IParryEventSubscriber
 
     void OnDestroy()
     {
+        // NPC уничтожен в бою — снять боевой статус
+        if (_wasInCombat)
+        {
+            _wasInCombat = false;
+            EventBus.RaiseEvent<INpcCombatStateChangedSubscriber>(
+                s => s.OnNpcCombatStateChanged(new NpcCombatStateChangedEvent(this, false)));
+        }
         EventBus.Unsubscribe(this);
     }
 }

@@ -41,6 +41,10 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
     private bool _isMoving;
     private bool _isRunning;
 
+    private readonly FootstepEmitter _footsteps = new FootstepEmitter();
+    private PlayerStateMachine _stateMachine;
+    private float _runSpeedReference = 7f;
+
     public Transform Hips 
     {
         get { return hips; }
@@ -83,6 +87,10 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
 
         var input = ServiceLocator.Instance.GetService<IInputService>();
         input?.EnableAllInput();
+
+        _stateMachine = playerObject.GetComponentInParent<PlayerStateMachine>();
+        if (_stateMachine == null)
+            _stateMachine = FindObjectOfType<PlayerStateMachine>();
     }
 
     public void Start()
@@ -90,6 +98,8 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
         playerProfileService = ServiceLocator.Instance.GetService<IPlayerProfileService>();
         _characterStatsService = ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
         jumpForce = _characterStatsService?.CurrentStats?.JumpForce ?? playerProfileService.CurrentProfile.jumpForce;
+        _runSpeedReference = _characterStatsService?.CurrentStats?.RunSpeed
+            ?? playerProfileService.CurrentProfile.speedRun;
     }
 
     public void Jump()
@@ -157,6 +167,14 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
         _verticalVelocity += gravity * Time.fixedDeltaTime;
         Vector3 finalMove = (_horizontalMove + Vector3.up * _verticalVelocity) * Time.fixedDeltaTime;
         charController.Move(finalMove);
+
+        // Звуки шагов: только на земле, в состоянии движения и при реальном перемещении
+        bool canStep = _isGrounded
+            && _currentSpeed > _footsteps.minSpeed
+            && _moveDirection.sqrMagnitude > 0.001f
+            && (_stateMachine == null || _stateMachine.CurrentState is PlayerMoveState);
+        _footsteps.Update(transform.position, _currentSpeed, _runSpeedReference,
+            canStep, playerObject.transform);
     }
 
     protected override Type GetServiceType() => typeof(IPlayerMovementService);

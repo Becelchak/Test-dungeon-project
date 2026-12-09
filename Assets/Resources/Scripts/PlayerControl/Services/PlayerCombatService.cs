@@ -20,12 +20,16 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
     private IPlayerProfileService _profileService;
     private IEquipmentService _equipmentService;
     private ICharacterStatsCalculator _characterStatsCalculator;
+    private IAudioService _audioService;
+    private IMusicService _musicService;
     private WeaponIKController _weaponIKController;
     private Animator _animatorController;
     private PlayerAnimationController _playerAnimationController;
 
     private IPlayerProfileService ProfileService => _profileService ??= ServiceLocator.Instance.GetService<IPlayerProfileService>();
     private IEquipmentService EquipmentService => _equipmentService ??= ServiceLocator.Instance.GetService<IEquipmentService>();
+    private IAudioService AudioService => _audioService ??= ServiceLocator.Instance.GetService<IAudioService>();
+    private IMusicService MusicService => _musicService ??= ServiceLocator.Instance.GetService<IMusicService>();
     private ICharacterStatsCalculator CharacterStatsCalculator => _characterStatsCalculator ??= ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
     private WeaponIKController WeaponIK => _weaponIKController ??= UnityEngine.Object.FindObjectOfType<WeaponIKController>();
     private Animator PlayerAnimator => WeaponIK?.PlayerAnimator;
@@ -108,8 +112,8 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
 
             // Звук получения урона + сигнал боевой активности для музыки
             var playerPos = WeaponIK != null ? WeaponIK.transform.position : transform.position;
-            ServiceLocator.Instance?.GetService<IAudioService>()?.PlayAt("player_hurt", playerPos);
-            ServiceLocator.Instance?.GetService<IMusicService>()?.NotifyCombatActivity();
+            AudioService.PlayAt("player_hurt", playerPos);
+            MusicService.NotifyCombatActivity();
 
             if (ProfileService.CurrentProfile.health <= 0)
             {

@@ -68,6 +68,9 @@ public class PlayerAttackState : PlayerStateBase
         _stateMachine.playerAnimator.SetInteger("WeaponType", (int)weapon.weaponType);
         _stateMachine.playerAnimator.SetBool("Block", false);
 
+        // Звук замаха — только при реальном старте атаки (не на каждый ввод)
+        ServiceLocator.Instance.GetService<IAudioService>()?.Play("weapon_swing");
+
         _attackTimer = 0f;
         _hasAttacked = false;
     }
