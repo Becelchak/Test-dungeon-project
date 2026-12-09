@@ -1,9 +1,9 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Эмиттер звуков шагов для одного передвигающегося объекта
-/// (игрок или NPC). Хранит аккумулятор дистанции и по её
-/// накоплении проигрывает шаг через IAudioService.
+/// (игрок или NPC). Хранит аккумулятор дистанции и по его
+/// накоплению проигрывает шаг через IAudioService.
 ///
 /// Накопление инвертировано относительно реальной длины шага:
 /// чем выше скорость, тем чаще шаги (короткий strideLength),
@@ -15,11 +15,14 @@ using UnityEngine;
 public class FootstepEmitter
 {
     [Tooltip("Дистанция между шагами на медленной скорости (м)")]
-    public float strideSlow = 2.0f;
+    public float strideSlow = 2.25f;
+
     [Tooltip("Дистанция между шагами на максимальной скорости (м)")]
-    public float strideFast = 1.1f;
+    public float strideFast = 1.025f;
+
     [Tooltip("Скорость, ниже которой шаги не играются (м/с)")]
     public float minSpeed = 0.4f;
+
     [Tooltip("Дальность raycast'а определения поверхности (м)")]
     public float rayDistance = 2.5f;
 
@@ -60,7 +63,7 @@ public class FootstepEmitter
             return;
 
         string cueId = CueFor(surface);
-        float volumeScale = Mathf.Lerp(0.5f, 1f, speed01);
+        float volumeScale = Mathf.Lerp(0.125f, 1f, speed01);
 
         ServiceLocator.Instance?.GetService<IAudioService>()
             ?.PlayAt(cueId, hitPoint, volumeScale);
@@ -88,8 +91,10 @@ public class FootstepEmitter
             var marker = hit.collider.GetComponentInParent<FootstepSurface>();
             if (marker != null)
                 surface = marker.surfaceType;
+
             return true;
         }
+
         return false;
     }
 
@@ -98,11 +103,11 @@ public class FootstepEmitter
     {
         switch (type)
         {
-            case SurfaceType.Wood:   return "step_wood";
-            case SurfaceType.Stone:  return "step_stone";
-            case SurfaceType.Metal:  return "step_metal";
-            case SurfaceType.Flesh:  return "step_flesh";
-            default:                 return "step_generic";
+            case SurfaceType.Wood: return "step_wood";
+            case SurfaceType.Stone: return "step_stone";
+            case SurfaceType.Metal: return "step_metal";
+            case SurfaceType.Flesh: return "step_flesh";
+            default: return "step_generic";
         }
     }
 }

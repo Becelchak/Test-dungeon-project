@@ -1,0 +1,13 @@
+﻿{
+  "weaponId": "polearm_03",
+  "damage": 48.5,
+  "range": 3.5,
+  "attackDuration": 1.85,
+  "perfectBlockWindow": 0.11,
+  "blockDamageReduction": 0.25,
+  "parryWindow": 0.105,
+  "parryStaminaCost": 31,
+  "attackStaminaCost": 28,
+  "weakAttackSpeedMultiplier": 2.45,
+  "weakAttackDamageMultiplier": 0.65
+}

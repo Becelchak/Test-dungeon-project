@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb97a34184cf54e4791a379d957b8dc8, type: 3}
+  m_Name: Parry_dagger
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  itemId: dagger_01
+  displayName: "\u041F\u0430\u0440\u0438\u0440\u0443\u044E\u0437\u0438\u0439 \u043A\u0438\u043D\u0436\u0430\u043B"
+  description: "\u041A\u0438\u043D\u0436\u0430\u043B \u0441 \u043F\u043E\u0437\u043E\u043B\u043E\u0442\u043E\u0439.
+    \u0412\u044B\u0433\u043B\u044F\u0434\u0438\u0442 \u043D\u0435 \u0441\u0442\u043E\u043B\u044C
+    \u0433\u0440\u043E\u0437\u043D\u043E, \u0441\u043A\u043E\u043B\u044C\u043A\u043E
+    \u044D\u043B\u0435\u0433\u0430\u043D\u0442\u043D\u043E. \u041E\u0434\u043D\u0430\u043A\u043E
+    \u0432 \u0440\u0443\u043A\u0430\u0445 \u0443\u043C\u0435\u043B\u043E\u0433\u043E
+    \u0444\u0435\u0445\u0442\u043E\u0432\u0430\u043B\u044C\u0449\u0438\u043A\u0430
+    - \u044D\u0442\u043E \u0433\u0440\u043E\u0437\u043D\u043E\u0435 \u043E\u0440\u0443\u0436\u0438\u0435."
+  icon: {fileID: -1138937469, guid: 24b3a6cc9595c384687caa3f8af777a7, type: 3}
+  itemType: 0
+  rarity: 2
+  isStackable: 0
+  maxStackSize: 1
+  weaponType: 0
+  handling: 0
+  attacks:
+  - {fileID: 11400000, guid: fbd9e9e4f99a58543bd41adc10bfa1f1, type: 2}
+  weaponPrefab: {fileID: 2877628006083599242, guid: 5ed6956d4606b9848a265751498682bf, type: 3}
+  bladeLocalDirection: {x: 0, y: 1, z: 0}
+  weaponHolderOffset: {x: -0.0259, y: 0.003, z: 0.0261}
+  weaponHolderRotationOffsetEuler: {x: 355.0688, y: 347.48392, z: 279.0745}
+  weaponHolderAttackOffset: {x: -0.0214, y: -0.0056, z: -0.0026}
+  weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: -180}
+  blockAnimationClip: {fileID: 0}
+  parryAnimationClip: {fileID: 0}
+  hitAnimationClip: {fileID: 0}
+  deathAnimationClip: {fileID: 0}
+  rightHandPositionOffset: {x: 0, y: 0, z: 0}
+  rightHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  leftHandPositionOffset: {x: 0, y: 0, z: 0}
+  leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  jsonFile: {fileID: 4900000, guid: 5d1a3d98cd82c0143bf4052cd0baf9cc, type: 3}
+  stats:
+    weaponId: dagger_01
+    damage: 10.865
+    range: 0.55
+    attackDuration: 0.7
+    perfectBlockWindow: 0.105
+    blockDamageReduction: 0.085
+    parryWindow: 0.35
+    parryStaminaCost: 12
+    attackStaminaCost: 5
+    weakAttackSpeedMultiplier: 1.26
+    weakAttackDamageMultiplier: 0.785

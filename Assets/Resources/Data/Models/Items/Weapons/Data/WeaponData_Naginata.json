@@ -1,0 +1,13 @@
+﻿{
+  "weaponId": "great_sword_03",
+  "damage": 8.35,
+  "range": 3.75,
+  "attackDuration": 1.159,
+  "perfectBlockWindow": 0.1,
+  "blockDamageReduction": 0.11,
+  "parryWindow": 0.135,
+  "parryStaminaCost": 14,
+  "attackStaminaCost": 18,
+  "weakAttackSpeedMultiplier": 2.45,
+  "weakAttackDamageMultiplier": 0.914
+}

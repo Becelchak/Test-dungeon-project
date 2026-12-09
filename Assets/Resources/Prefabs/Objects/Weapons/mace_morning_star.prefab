@@ -189,7 +189,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -210,6 +210,7 @@ MonoBehaviour:
   IsActive: 0
   BaseDamage: 1
   DamageType: 2
+  _ownerOverride: {fileID: 0}
 --- !u!4 &6472421384983548522 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af6018de04b617e45a0b2bad6defe30a, type: 3}

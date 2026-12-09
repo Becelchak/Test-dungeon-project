@@ -173,7 +173,7 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
             && _currentSpeed > _footsteps.minSpeed
             && _moveDirection.sqrMagnitude > 0.001f
             && (_stateMachine == null || _stateMachine.CurrentState is PlayerMoveState);
-        _footsteps.Update(transform.position, _currentSpeed, _runSpeedReference,
+        _footsteps.Update(transform.position, _currentSpeed, _runSpeedReference * 1.75f,
             canStep, playerObject.transform);
     }
 

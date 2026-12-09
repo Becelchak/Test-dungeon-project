@@ -1,0 +1,13 @@
+﻿{
+  "weaponId": "dagger_01",
+  "damage": 10.865,
+  "range": 0.55,
+  "attackDuration": 0.7,
+  "perfectBlockWindow": 0.105,
+  "blockDamageReduction": 0.085,
+  "parryWindow": 0.35,
+  "parryStaminaCost": 12,
+  "attackStaminaCost": 5,
+  "weakAttackSpeedMultiplier": 1.26,
+  "weakAttackDamageMultiplier": 0.785
+}

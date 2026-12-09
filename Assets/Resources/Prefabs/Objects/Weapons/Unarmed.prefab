@@ -156,3 +156,4 @@ MonoBehaviour:
   IsActive: 0
   BaseDamage: 0
   DamageType: 2
+  _ownerOverride: {fileID: 0}

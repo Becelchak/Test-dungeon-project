@@ -1,0 +1,13 @@
+﻿{
+  "weaponId": "sword_02",
+  "damage": 25,
+  "range": 2.1,
+  "attackDuration": 1.9,
+  "perfectBlockWindow": 0.15,
+  "blockDamageReduction": 0.185,
+  "parryWindow": 0.195,
+  "parryStaminaCost": 22,
+  "attackStaminaCost": 15,
+  "weakAttackSpeedMultiplier": 1.5,
+  "weakAttackDamageMultiplier": 0.65
+}

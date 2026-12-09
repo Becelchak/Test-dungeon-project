@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffa36f6b19929c64888d137399c37605, type: 3}
   m_Name: TwoHand slash attack
   m_EditorClassIdentifier: Assembly-CSharp::AttackDefinition
-  clip: {fileID: 7400000, guid: f25378b62a59e5b4a9f75268ac22c86e, type: 2}
+  clip: {fileID: 7400000, guid: b12c72829dc808847b7ef7b3d0022c9a, type: 2}
   type: 0
-  slashBodyAimWeight: 0.4
+  slashBodyAimWeight: 0.895
   thrustImpactStart: 0.2
   thrustImpactEnd: 0.6
   thrustWeightRamp: 0.1
