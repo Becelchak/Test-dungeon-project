@@ -17,7 +17,7 @@ MonoBehaviour:
   description: "\u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u043B\u044E\u0431\u043E\u0433\u043E
     \u043B\u0435\u0441\u043E\u0440\u0443\u0431\u0430. \u041B\u0435\u0437\u0432\u0438\u0435
     \u0437\u0430\u0442\u0443\u043F\u0438\u043B\u043E\u0441\u044C."
-  icon: {fileID: -1138937469, guid: 24b3a6cc9595c384687caa3f8af777a7, type: 3}
+  icon: {fileID: -1087716096, guid: 10ea2b989eee6c040a8586d52828fbc9, type: 3}
   itemType: 0
   rarity: 0
   isStackable: 0
