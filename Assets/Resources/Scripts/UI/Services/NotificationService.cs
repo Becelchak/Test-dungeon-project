@@ -6,10 +6,13 @@ public class NotificationService : BaseService, INotificationService,
     IXPChangedEventSubscriber, ILevelUpEventSubscriber, IInventoryChangedEventSubscriber
 {
     protected override Type GetServiceType() => typeof(INotificationService);
+    private IAudioService _audioService;
+    private IAudioService Audio => _audioService ??= ServiceLocator.Instance.GetService<IAudioService>();
 
     private void Start()
     {
         EventBus.Subscribe(this);
+        _audioService = ServiceLocator.Instance.GetService<AudioService>();
     }
 
     private void OnDestroy()
@@ -33,6 +36,7 @@ public class NotificationService : BaseService, INotificationService,
     {
         Notify(NotificationType.LevelUp, "Повышение уровня",
             $"Вы достигли {evt.NewLevel} уровня! +{evt.SkillPointsGranted} очко навыков");
+        Audio.Play("ui_level_up");
     }
 
     public void OnInventoryChanged(InventoryChangedEvent evt)

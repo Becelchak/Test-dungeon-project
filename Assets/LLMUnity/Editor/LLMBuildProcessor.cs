@@ -17,6 +17,14 @@ namespace LLMUnity
         // called before the build
         public void OnPreprocessBuild(BuildReport report)
         {
+            // Если нативные библиотеки LlamaLib не включены в проект
+            // (напр. вынесены для облегчённого билда) — пропускаем копирование.
+            if (!System.IO.Directory.Exists(LLMUnitySetup.libraryPath))
+            {
+                Debug.Log("[LLMUnity] LlamaLib не найден — сборка LLM пропущена.");
+                return;
+            }
+
             Application.logMessageReceived += OnBuildError;
             LLMBuilder.Build(report.summary.platform);
             AssetDatabase.Refresh();

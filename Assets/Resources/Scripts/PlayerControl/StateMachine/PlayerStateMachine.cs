@@ -35,7 +35,12 @@ public class PlayerStateMachine : MonoBehaviour, IDialogueEventSubscriber, IPlay
     {
         _input = ServiceLocator.Instance.GetService<IInputService>();
         _movement = ServiceLocator.Instance.GetService<IPlayerMovementService>();
-        _movement.Initialize();
+        if (_movement == null)
+            _movement = FindObjectOfType<PlayerMovementService>();
+        if (_movement == null)
+            Debug.LogError("[PlayerStateMachine] PlayerMovementService не найден!");
+        else
+            _movement.Initialize();
         _equipment = ServiceLocator.Instance.GetService<IEquipmentService>();
         _combat = ServiceLocator.Instance.GetService<IPlayerCombatService>();
         if (_combat == null)
@@ -49,6 +54,12 @@ public class PlayerStateMachine : MonoBehaviour, IDialogueEventSubscriber, IPlay
     }
     private void Start()
     {
+        _input ??= ServiceLocator.Instance?.GetService<IInputService>();
+        if (_input == null)
+        {
+            Debug.LogError("[PlayerStateMachine] IInputService не найден — ввод игрока не будет работать!");
+            return;
+        }
         _input.OnMove += HandleMoveInput;
         _input.OnAttack += HandleAttackInput;
         _input.OnSprint += HandleSprintInput;
@@ -63,7 +74,7 @@ public class PlayerStateMachine : MonoBehaviour, IDialogueEventSubscriber, IPlay
 
     private void Update()
     {
-        Vector2 currentInput = _input.GetMovementInput();
+        Vector2 currentInput = _input?.GetMovementInput() ?? Vector2.zero;
         _currentState?.HandleMovement(currentInput);
         _currentState?.Update();
     }

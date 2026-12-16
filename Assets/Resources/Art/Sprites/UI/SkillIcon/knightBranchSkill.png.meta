@@ -145,7 +145,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_1
+      name: Glorybound
       rect:
         serializedVersion: 2
         x: 284
@@ -167,7 +167,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_2
+      name: Swordsman
       rect:
         serializedVersion: 2
         x: 474
@@ -189,7 +189,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_3
+      name: One-on-One
       rect:
         serializedVersion: 2
         x: 669
@@ -211,7 +211,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_4
+      name: Blademaster
       rect:
         serializedVersion: 2
         x: 866
@@ -233,7 +233,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_5
+      name: Bask in Glory
       rect:
         serializedVersion: 2
         x: 1057
@@ -255,10 +255,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_6
+      name: Veteran
       rect:
         serializedVersion: 2
-        x: 1255
+        x: 1256
         y: 387
         width: 158
         height: 164
@@ -277,7 +277,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_7
+      name: Ironclad
       rect:
         serializedVersion: 2
         x: 1433
@@ -299,7 +299,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_8
+      name: Emissary
       rect:
         serializedVersion: 2
         x: 1625
@@ -321,7 +321,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: knightBranchSkill_9
+      name: Unyielding
       rect:
         serializedVersion: 2
         x: 1625
@@ -358,16 +358,16 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
+      Bask in Glory: -460508616
+      Blademaster: 474782340
+      Emissary: 599604130
+      Glorybound: 114391330
+      Ironclad: -130830822
+      One-on-One: -1947825022
+      Swordsman: 1399418614
+      Unyielding: 2133962109
+      Veteran: -1571772914
       knightBranchSkill_0: 1314540233
-      knightBranchSkill_1: 114391330
-      knightBranchSkill_2: 1399418614
-      knightBranchSkill_3: -1947825022
-      knightBranchSkill_4: 474782340
-      knightBranchSkill_5: -460508616
-      knightBranchSkill_6: -1571772914
-      knightBranchSkill_7: -130830822
-      knightBranchSkill_8: 599604130
-      knightBranchSkill_9: 2133962109
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

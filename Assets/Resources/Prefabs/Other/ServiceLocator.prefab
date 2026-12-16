@@ -89,6 +89,7 @@ MonoBehaviour:
   loadingScreenPrefab: {fileID: 5692849397523290970, guid: 43f8f9b681a2bd2468ad17b492e4c003, type: 3}
   contextMenuPrefab: {fileID: 3544921645370448186, guid: 0718350d8d87ebd46b536191e8d356c1, type: 3}
   skillsPanelPrefab: {fileID: 4110767285360399435, guid: 823c92b05f9fb804986aa430c958e837, type: 3}
+  gameMenuPrefab: {fileID: 245217524599623619, guid: 8aeb19fd3017f124fb15929ccddd63db, type: 3}
 --- !u!114 &3564217031261235031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,9 +290,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AimingService
   aimLayers:
     serializedVersion: 2
-    m_Bits: 27200
-  maxDistance: 20
+    m_Bits: 158208
+  ignoredAimLayers:
+    serializedVersion: 2
+    m_Bits: 65
   playerTransform: {fileID: 0}
+  maxDistance: 15
+  fallbackEyeHeight: 1.6
   debugDraw: 1
   debugLog: 0
 --- !u!114 &8987473824016791238

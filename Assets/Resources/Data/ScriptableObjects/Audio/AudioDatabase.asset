@@ -124,11 +124,21 @@ MonoBehaviour:
     maxDistance: 500
     minRetriggerInterval: 0.1
     loop: 0
+  - id: ui_level_up
+    clips:
+    - {fileID: 8300000, guid: b386d924008777c428efa008e529d12e, type: 3}
+    category: 4
+    volume: 0.45
+    pitchRange: {x: 0.92, y: 1.08}
+    spatial: 1
+    maxDistance: 15
+    minRetriggerInterval: 0.08
+    loop: 0
   - id: ambience_dungeon
     clips:
     - {fileID: 8300000, guid: 4b6a682530a68674e98b76d6c4788ba0, type: 3}
     category: 0
-    volume: 0.15
+    volume: 0.115
     pitchRange: {x: 1, y: 1}
     spatial: 1
     maxDistance: 500

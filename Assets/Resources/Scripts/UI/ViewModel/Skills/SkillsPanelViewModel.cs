@@ -1,7 +1,6 @@
 ﻿﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public enum SkillsTabType
@@ -20,10 +19,10 @@ public class SkillsPanelViewModel : BaseViewModel
         get => _currentTab;
         set
         {
-            if (SetProperty(ref _currentTab, value))
-            {
-                OnTabChanged();
-            }
+            if (_currentTab == value) return;
+            _currentTab = value;
+            LoadBranches();
+            OnPropertyChanged(nameof(CurrentTab));
         }
     }
 
@@ -77,6 +76,8 @@ public class SkillsPanelViewModel : BaseViewModel
         _progressionService = ServiceLocator.Instance.GetService<IProgressionService>();
         _profileService = ServiceLocator.Instance.GetService<IPlayerProfileService>();
 
+        CacheBranchData();
+        LoadArchetype();
         CurrentTab = SkillsTabType.Common;
 
         if (_progressionService != null)
@@ -88,8 +89,6 @@ public class SkillsPanelViewModel : BaseViewModel
         }
 
         RefreshProgression();
-        CacheBranchData();
-        LoadArchetype();
         LoadBranches();
     }
 
@@ -238,11 +237,6 @@ public class SkillsPanelViewModel : BaseViewModel
         }
 
         Branches.Add(branchVm);
-    }
-
-    private void OnTabChanged()
-    {
-        LoadBranches();
     }
 
     private void OnNodeUnlocked(SkillNodeData node)

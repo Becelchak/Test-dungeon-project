@@ -17,18 +17,46 @@ public abstract class PlayerStateBase : MonoBehaviour
 
     protected float _timeEnteredState;
 
+    /// <summary>
+    /// Ленивая перерегистрация сервисов: при смене сцены состояние
+    /// может создаться до того, как сервисы новой сцены зарегистрировались.
+    /// </summary>
+    protected IInputService InputService =>
+        _inputService ??= ServiceLocator.Instance?.GetService<IInputService>();
+    protected IPlayerMovementService MovementService =>
+        _movementService ??= ServiceLocator.Instance?.GetService<IPlayerMovementService>();
+    protected PlayerProfileService PlayerStats =>
+        _playerStats ??= ServiceLocator.Instance?.GetService<IPlayerProfileService>() as PlayerProfileService;
+    protected ICharacterStatsCalculator CharacterStats =>
+        _characterStatsService ??= ServiceLocator.Instance?.GetService<ICharacterStatsCalculator>();
+
     public PlayerStateBase(PlayerStateMachine stateMachine, IPlayerMovementService movementService)
     {
         _stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
-        _movementService = movementService ?? throw new ArgumentNullException(nameof(movementService));
-        _inputService = ServiceLocator.Instance.GetService<IInputService>();
-        _movementService = (PlayerMovementService) ServiceLocator.Instance.GetService<IPlayerMovementService>();
-        _playerStats = (PlayerProfileService)ServiceLocator.Instance.GetService<IPlayerProfileService>();
-        _characterStatsService = ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
+        _movementService = movementService ?? ServiceLocator.Instance?.GetService<IPlayerMovementService>();
+        _inputService = ServiceLocator.Instance?.GetService<IInputService>();
+        _playerStats = ServiceLocator.Instance?.GetService<IPlayerProfileService>() as PlayerProfileService;
+        _characterStatsService = ServiceLocator.Instance?.GetService<ICharacterStatsCalculator>();
+    }
+
+    /// <summary>
+    /// Повторное получение сервисов, если на момент создания состояния
+    /// они ещё не были зарегистрированы (переход между сценами).
+    /// Вызывается из Enter() — до любой логики состояния.
+    /// </summary>
+    protected void EnsureServices()
+    {
+        var locator = ServiceLocator.Instance;
+        if (locator == null) return;
+        _inputService ??= locator.GetService<IInputService>();
+        _movementService ??= locator.GetService<IPlayerMovementService>();
+        _playerStats ??= locator.GetService<IPlayerProfileService>() as PlayerProfileService;
+        _characterStatsService ??= locator.GetService<ICharacterStatsCalculator>();
     }
 
     public virtual void Enter()
     {
+        EnsureServices();
         _timeEnteredState = Time.time;
         Debug.Log($"Вошли в состояние: {GetType().Name}");
 

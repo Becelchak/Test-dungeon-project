@@ -1,6 +1,7 @@
 ﻿﻿using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 [Serializable]
 public struct LayerContainer
@@ -24,6 +25,7 @@ public class WindowService : BaseService, IWindowService
     private Dictionary<Type, GameObject> _openWindows = new Dictionary<Type, GameObject>();
     private readonly Dictionary<UILayer, Transform> _cachedContainers = new();
     private Transform _windowsParent;
+    private Transform _persistentUILayer;
 
     protected override Type GetServiceType() => typeof(IWindowService);
 
@@ -34,6 +36,32 @@ public class WindowService : BaseService, IWindowService
         {
             _windowsParent = GameObject.Find("Canvas UI")?.transform;
         }
+        EnsurePersistentLayer();
+        _cachedContainers[UILayer.LoadingScreen] = _persistentUILayer;
+    }
+
+    /// <summary>
+    /// Персистентный canvas для окон, которые должны переживать
+    /// смену сцены (экран загрузки). WindowService находится на
+    /// DontDestroyOnLoad-объекте ServiceLocator, поэтому дочерний
+    /// canvas тоже не уничтожается при LoadSceneMode.Single.
+    /// </summary>
+    private void EnsurePersistentLayer()
+    {
+        if (_persistentUILayer != null) return;
+
+        var go = new GameObject("PersistentUILayer");
+        go.transform.SetParent(transform, false);
+
+        var canvas = go.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 30000;
+
+        var scaler = go.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+
+        _persistentUILayer = go.transform;
     }
 
     public void RegisterSceneLayers(List<LayerContainer> newLayers)
@@ -48,11 +76,17 @@ public class WindowService : BaseService, IWindowService
             }
         }
 
+        // Персистентный слой не перекрывается сценовыми регистрациями
+        if (_persistentUILayer == null) EnsurePersistentLayer();
+        _cachedContainers[UILayer.LoadingScreen] = _persistentUILayer;
+
         Debug.Log($"[WindowService] Успешно зарегистрировано слоев для новой сцены: {_cachedContainers.Count}");
     }
     public void UnregisterSceneLayers()
     {
         _cachedContainers.Clear();
+        if (_persistentUILayer != null)
+            _cachedContainers[UILayer.LoadingScreen] = _persistentUILayer;
     }
 
     public GameObject ShowWindow<TViewModel>(UILayer layer, Action<TViewModel> onBeforeBind = null) where TViewModel : class, IViewModel
@@ -130,8 +164,7 @@ public class WindowService : BaseService, IWindowService
         if (type == typeof(ContextMenuViewModel)) return contextMenuPrefab;
         if (type == typeof(SkillsPanelViewModel)) return skillsPanelPrefab;
         if (type == typeof(GameMenuViewModel)) return gameMenuPrefab;
-        //TO DO: Переписать на ViewModel
-        if (type == typeof(LoadingScreenUI)) return loadingScreenPrefab;
+        if (type == typeof(LoadingScreenViewModel)) return loadingScreenPrefab;
 
         Debug.LogError($"[WindowService] Не найден префаб для типа ViewModel: {type.Name}");
         return null;

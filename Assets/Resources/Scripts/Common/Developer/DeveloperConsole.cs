@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DeveloperConsole : MonoBehaviour
 {
@@ -34,11 +35,21 @@ public class DeveloperConsole : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(_toggleKey))
+        var kb = Keyboard.current;
+
+        // Новый Input System — основной источник (стабилен в билдах),
+        // старый Input — fallback.
+        bool togglePressed = Input.GetKeyDown(_toggleKey)
+            || (kb != null && kb.backquoteKey.wasPressedThisFrame);
+        bool enterPressed = Input.GetKeyDown(KeyCode.KeypadEnter)
+            || Input.GetKeyDown(KeyCode.Return)
+            || (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame));
+
+        if (togglePressed)
         {
             ToggleVisibility();
         }
-        if (Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Return))
+        if (enterPressed)
             SubmitCommand();
     }
 

@@ -148,12 +148,13 @@ public class PlayerProfileService : BaseService, IPlayerProfileService, IPerfect
         profile.currentLevel = UnityEngine.Random.RandomRange(1, 40);
         profile.currentXP = 0;
         profile.unspentSkillPoints = 0;
-        profile.health = UnityEngine.Random.RandomRange(1, 250);
+        // Сначала максимумы, затем текущие значения — не выше максимума
         profile.maxHealth = UnityEngine.Random.RandomRange(10, 250);
-        profile.mana = UnityEngine.Random.RandomRange(0, 200);
-        profile.maxMana = UnityEngine.Random.RandomRange(0, 200);
-        profile.stamina = UnityEngine.Random.RandomRange(0, 200);
+        profile.health = UnityEngine.Random.RandomRange(1f, profile.maxHealth);
+        profile.maxMana = UnityEngine.Random.RandomRange(10, 200);
+        profile.mana = UnityEngine.Random.RandomRange(0f, profile.maxMana);
         profile.maxStamina = UnityEngine.Random.RandomRange(10, 200);
+        profile.stamina = UnityEngine.Random.RandomRange(0f, profile.maxStamina);
         profile.strength = UnityEngine.Random.RandomRange(0, 20);
         profile.intelligence = UnityEngine.Random.RandomRange(0, 20);
         profile.agility = UnityEngine.Random.RandomRange(0, 20);

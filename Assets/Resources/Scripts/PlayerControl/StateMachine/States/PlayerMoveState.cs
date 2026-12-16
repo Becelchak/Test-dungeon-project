@@ -19,12 +19,12 @@ public class PlayerMoveState : PlayerStateBase
         _stateMachine.aimIKController?.SetAttackMode(null);
         _isBlocking = _stateMachine.CombatService.IsBlocking;
         _stateMachine.playerAnimator.SetBool("Block", _isBlocking);
-        speedMove = _playerStats.CurrentProfile.speedMove;
-        var cameraService = ServiceLocator.Instance.GetService<ICameraService>();
+        speedMove = PlayerStats?.CurrentProfile?.speedMove ?? 0f;
+        var cameraService = ServiceLocator.Instance?.GetService<ICameraService>();
         cameraService?.SetFollowMode();
-        Vector2 input = _inputService.GetMovementInput();
-        _movementService.UpdateMovementInput(input);
-        _movementService.IsRunning = false;
+        Vector2 input = InputService?.GetMovementInput() ?? Vector2.zero;
+        MovementService?.UpdateMovementInput(input);
+        if (MovementService != null) MovementService.IsRunning = false;
     }
 
     public override void Update()

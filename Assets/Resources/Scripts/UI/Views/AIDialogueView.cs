@@ -2,7 +2,6 @@
 using UnityEngine.UI;
 using UnityEngine;
 using System.ComponentModel;
-using UnityEditor;
 using System.Collections;
 
 public class AIDialogueView : BaseView<AIDialogueViewModel>, IUIWindow

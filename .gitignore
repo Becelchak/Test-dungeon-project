@@ -10,7 +10,10 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/[Pp]rofiler[Cc]aptures/
+/[Aa]ssets/[Nn]on[Ss]orted[Aa]sset/
 *.log
+*.rsp
 
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data

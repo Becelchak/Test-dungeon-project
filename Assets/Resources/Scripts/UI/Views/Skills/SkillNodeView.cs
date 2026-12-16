@@ -53,7 +53,7 @@ public class SkillNodeView : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
         if (iconImage == null)
             iconImage = gameObject.GetComponent<Image>();
-        else
+        if (iconImage != null)
             iconImage.sprite = viewModel.Icon;
 
         UpdateStatus();

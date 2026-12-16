@@ -2605,7 +2605,7 @@ GameObject:
   - component: {fileID: 918494969}
   - component: {fileID: 918494970}
   - component: {fileID: 918494971}
-  m_Layer: 0
+  m_Layer: 16
   m_Name: Portal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14303,7 +14303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb91364267280604d96f72fa3194ed0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortalInteractable
-  sceneToLoad: DungeonGenerationScene
+  sceneToLoad: CombatTestScene
   loadDelay: 0.5
 --- !u!41 &918494969
 OcclusionPortal:
@@ -15137,27 +15137,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.953529
+      value: 5.3361917
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.325013
+      value: -6.3745813
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8886526
+      value: 0.9204609
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.45858097
+      value: 0.39083475
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -1.7052535e-16
+      value: -1.2288442e-23
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 8.7998035e-17
+      value: 5.2177666e-24
       objectReference: {fileID: 0}
     - target: {fileID: 1355964269001901361, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -15173,27 +15173,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.953529
+      value: 5.3361917
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.325013
+      value: -6.3745813
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8886527
+      value: 0.9204609
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.45858094
+      value: 0.39083475
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -7.259457e-17
+      value: -1.4862764e-23
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -1.01775336e-16
+      value: 1.12805934e-23
       objectReference: {fileID: 0}
     - target: {fileID: 1902326576903506916, guid: bb3b98a326319264894723d2dbeecad0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

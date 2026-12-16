@@ -946,6 +946,7 @@ GameObject:
   - component: {fileID: 8914535622883531747}
   - component: {fileID: 611026739007629265}
   - component: {fileID: 1482010844765463358}
+  - component: {fileID: 2366072292949055036}
   - component: {fileID: 4075783719935607994}
   - component: {fileID: 4266365569806672567}
   - component: {fileID: 7198102466524562770}
@@ -1109,6 +1110,24 @@ MonoBehaviour:
   characterRotator: {fileID: 0}
   weightLerpSpeed: 8
   leftHandWeight: 0
+  drawDebug: 0
+--- !u!114 &2366072292949055036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059599363719763803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a955246465535ff44a1096c1dad4a837, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeadLookController
+  yawLimit: 30
+  pitchLimit: 15
+  maxWeight: 0.5
+  weightLerpSpeed: 6
+  neckShare: 0.245
   drawDebug: 0
 --- !u!114 &4075783719935607994
 MonoBehaviour:
@@ -2157,7 +2176,7 @@ MonoBehaviour:
       m_Length: 1
       m_Item0:
         transform: {fileID: 3955523930448748184}
-        weight: 0
+        weight: 0.35
       m_Item1:
         transform: {fileID: 0}
         weight: 0
@@ -2180,11 +2199,11 @@ MonoBehaviour:
         transform: {fileID: 0}
         weight: 0
     m_Offset: {x: 0, y: 0, z: 0}
-    m_MinLimit: -45
-    m_MaxLimit: 45
+    m_MinLimit: -25
+    m_MaxLimit: 25
     m_AimAxis: 4
     m_UpAxis: 2
-    m_WorldUpType: 1
+    m_WorldUpType: 2
     m_WorldUpObject: {fileID: 6341591428559835364}
     m_WorldUpAxis: 2
     m_MaintainOffset: 1

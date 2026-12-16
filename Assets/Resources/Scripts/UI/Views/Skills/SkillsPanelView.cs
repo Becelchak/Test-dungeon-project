@@ -125,19 +125,14 @@ public class SkillsPanelView : BaseView<SkillsPanelViewModel>
         archetypeBranchPanel.blocksRaycasts = !showCommon;
         archetypeBranchPanel.alpha = !showCommon ? 1: 0;
 
-        if (showCommon)
-        {
-            BindCommonBranches();
-        }
-        else
-        {
-            BindArchetypeBranch();
-        }
+        BindCommonBranches();
+        BindArchetypeBranch();
     }
 
     private void BindCommonBranches()
     {
         if (ViewModel == null || commonBranchViews == null) return;
+        if (ViewModel.CurrentTab != SkillsTabType.Common) return;
 
         for (int i = 0; i < commonBranchViews.Count && i < ViewModel.Branches.Count; i++)
         {
@@ -148,6 +143,7 @@ public class SkillsPanelView : BaseView<SkillsPanelViewModel>
     private void BindArchetypeBranch()
     {
         if (ViewModel == null || archetypeBranchView == null) return;
+        if (ViewModel.CurrentTab != SkillsTabType.Archetype) return;
 
         if (ViewModel.Branches.Count > 0)
         {

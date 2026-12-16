@@ -22,6 +22,7 @@ public class WeaponDamageSource : MonoBehaviour
     private Transform _owner;
     private bool _ownerResolved;
     private HashSet<IDamageable> _hitTargets = new HashSet<IDamageable>();
+    private HashSet<HittableSurface> _hitSurfaces = new HashSet<HittableSurface>();
 
     /// <summary>
     /// Определяет владельца оружия: явный override, иначе ближайший IDamageable
@@ -60,7 +61,11 @@ public class WeaponDamageSource : MonoBehaviour
     /// <summary>
     /// Сбрасывает список уже поражённых целей. Вызывается при начале новой атаки.
     /// </summary>
-    public void ResetHits() => _hitTargets.Clear();
+    public void ResetHits()
+    {
+        _hitTargets.Clear();
+        _hitSurfaces.Clear();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -83,8 +88,10 @@ public class WeaponDamageSource : MonoBehaviour
             // Не damageable — проверяется ударяемая поверхность
             // (стены, двери, ящики, механизмы уровня)
             var surface = other.GetComponentInParent<HittableSurface>();
-            if (surface != null)
+            if (surface != null && _hitSurfaces.Add(surface))
             {
+                // Один взмах — один звук на объект поверхности,
+                // даже если клинок задел несколько её коллайдеров
                 ServiceLocator.Instance?.GetService<IAudioService>()
                     ?.PlayAt(surface.ResolveCueId(), other.ClosestPoint(transform.position));
             }

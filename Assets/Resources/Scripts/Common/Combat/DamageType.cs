@@ -1,5 +1,4 @@
-﻿using UnityEditor.EditorTools;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Типы урона, используемые в боевой системе.

@@ -1,5 +1,4 @@
-﻿﻿using UnityEditor.Experimental.GraphView;
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Приёмник урона игрока. Реализует IDamageable и перенаправляет урон

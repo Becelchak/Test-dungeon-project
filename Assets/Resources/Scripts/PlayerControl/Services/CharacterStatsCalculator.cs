@@ -185,10 +185,41 @@ public class CharacterStatsCalculator : BaseService, ICharacterStatsCalculator
         ApplySpecialMechanics(profile, stats);
 
         CurrentStats = stats;
+
+        // Виталы не должны превышать пересчитанный максимум
+        // (актуально после смены архетипа, экипировки, модификаторов)
+        ClampVitals(profile, stats);
+
         OnStatsChanged?.Invoke(CurrentStats);
         EventBus.RaiseEvent<IStatsChangedEventSubscriber>(
             s => s.OnStatsChanged(new StatsChangedEvent(stats))
         );
+    }
+
+    /// <summary>
+    /// Клампит текущие здоровье/стамину/ману до пересчитанных максимумов
+    /// и оповещает UI, если значение изменилось.
+    /// </summary>
+    private void ClampVitals(PlayerProfile profile, FinalPlayerStats stats)
+    {
+        bool healthChanged = profile.health != Mathf.Clamp(profile.health, 0f, stats.MaxHealth);
+        profile.health = Mathf.Clamp(profile.health, 0f, stats.MaxHealth);
+
+        bool staminaChanged = profile.stamina != Mathf.Clamp(profile.stamina, 0f, stats.MaxStamina);
+        profile.stamina = Mathf.Clamp(profile.stamina, 0f, stats.MaxStamina);
+
+        bool manaChanged = profile.mana != Mathf.Clamp(profile.mana, 0f, stats.MaxMana);
+        profile.mana = Mathf.Clamp(profile.mana, 0f, stats.MaxMana);
+
+        if (healthChanged)
+            EventBus.RaiseEvent<IHealthChangedEventSubscriber>(
+                s => s.OnHealthChanged(new HealthChangedEvent(profile.health, stats.MaxHealth)));
+        if (staminaChanged)
+            EventBus.RaiseEvent<IStaminaChangedEventSubscriber>(
+                s => s.OnStaminaChanged(new StaminaChangedEvent(profile.stamina, stats.MaxStamina)));
+        if (manaChanged)
+            EventBus.RaiseEvent<IManaChangedEventSubscriber>(
+                s => s.OnManaChanged(new ManaChangedEvent(profile.mana, stats.MaxMana)));
     }
 
     private void ApplyModifierServiceModifiers(FinalPlayerStats stats)

@@ -1,11 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using UnityEditor;
 using UnityEngine;
-#if UNITY_EDITOR
 using UnityEngine.ProBuilder;
-#endif
 
 [CreateAssetMenu(fileName = "RoomPrefab", menuName = "Dungeon/RoomPrefab")]
 public class RoomPrefab : ScriptableObject
@@ -74,7 +71,9 @@ public class RoomPrefab : ScriptableObject
             center = minPoint + (size / 2f); // Центр тоже очень важен для OverlapsAny!
         }
 
-        EditorUtility.SetDirty(this);
+#if UNITY_EDITOR
+        UnityEditor.EditorUtility.SetDirty(this);
+#endif
     }
 //#endif
 }

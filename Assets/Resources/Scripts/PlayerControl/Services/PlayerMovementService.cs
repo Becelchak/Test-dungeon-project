@@ -187,6 +187,15 @@ public class PlayerMovementService : BaseService, IPlayerMovementService
 
     public void CalculateMovementDirection()
     {
+        // Камера могла быть недоступна в момент Initialize (смена сцены)
+        if (playerCamera == null)
+            playerCamera = Camera.main;
+        if (playerCamera == null)
+        {
+            _moveDirection = Vector3.zero;
+            return;
+        }
+
         Vector3 cameraForward = playerCamera.transform.forward;
         Vector3 cameraRight = playerCamera.transform.right;
 

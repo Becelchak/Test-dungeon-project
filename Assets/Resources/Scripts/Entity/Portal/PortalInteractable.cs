@@ -8,22 +8,18 @@ public class PortalInteractable : MonoBehaviour, IInteractable
     [SerializeField] private float loadDelay = 0.5f;
     private bool canInteract = true;
     private SceneLoadingService sceneLoader;
-    private IWindowService windowsService;
 
     public Transform Transform => transform;
 
     public void Start()
     {
         sceneLoader = (SceneLoadingService) ServiceLocator.Instance.GetService<ISceneLoadingService>();
-        windowsService = ServiceLocator.Instance.GetService<IWindowService>();
-
     }
 
     public async void Interact(GameObject interactor, string optionId = "default")
     {
         ServiceLocator.Instance.GetService<IInputService>()?.DisableAllInput();
         canInteract = false;
-        windowsService.ShowWindow<DialogueLogViewModel>(UILayer.SystemMenu);
         // Гарантируем запись сохранения перед выгрузкой сцены
         ServiceLocator.Instance.GetService<ISaveService>()?.ForceSave();
         await sceneLoader.LoadSceneAsync(sceneToLoad, false);

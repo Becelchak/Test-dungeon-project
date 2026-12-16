@@ -27,7 +27,11 @@ public class SceneLoadingService : BaseService, ISceneLoadingService
 
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
-        // Оповещаем UI
+        // Показ плашки загрузки
+        ServiceLocator.Instance?.GetService<IWindowService>()
+            ?.ShowWindow<LoadingScreenViewModel>(UILayer.LoadingScreen);
+
+        // Оповещение UI
         EventBus.RaiseEvent<ISceneLoadStartedSubscriber>(s => s.OnSceneLoadStarted(sceneName));
 
         _currentOperation = SceneManager.LoadSceneAsync(sceneName);
@@ -62,8 +66,6 @@ public class SceneLoadingService : BaseService, ISceneLoadingService
             }
         }
 
-        // Гарантируем минимальное время показа экрана загрузки.
-        // ignoreTimeScale — пауза (меню игры) не должна вешать загрузку.
         float remaining = (float)(minDisplayTime - stopwatch.Elapsed.TotalSeconds);
         if (remaining > 0f)
             await UniTask.Delay(TimeSpan.FromSeconds(remaining), ignoreTimeScale: true);
@@ -76,27 +78,10 @@ public class SceneLoadingService : BaseService, ISceneLoadingService
         onComplete?.Invoke();
     }
 
-    //private async UniTask TrackProgressAsync(Action<float> onProgress)
-    //{
-    //    while (_currentOperation.progress < 0.9f)
-    //    {
-    //        float progress = Mathf.Clamp01(_currentOperation.progress / 0.9f);
-
-    //        onProgress?.Invoke(progress);
-    //        EventBus.RaiseEvent<ISceneLoadProgressSubscriber>(s => s.OnSceneLoadProgress(progress));
-
-    //        await UniTask.Yield();
-    //    }
-
-    //    onProgress?.Invoke(1f);
-    //    EventBus.RaiseEvent<ISceneLoadProgressSubscriber>(s => s.OnSceneLoadProgress(1f));
-
-    //    //_currentOperation.allowSceneActivation = true;
-    //    await _currentOperation;
-    //}
-
     public void CancelLoading()
     {
         _currentOperation = null;
+        ServiceLocator.Instance?.GetService<IWindowService>()
+            ?.CloseWindow<LoadingScreenViewModel>();
     }
 }

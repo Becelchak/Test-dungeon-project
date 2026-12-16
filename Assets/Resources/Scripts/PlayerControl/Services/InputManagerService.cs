@@ -158,10 +158,32 @@ public class InputManagerService : BaseService, IInputService
         }
     }
 
+    private bool _moveReadErrorLogged;
+
     public Vector2 GetMovementInput()
     {
-        if (_moveAction == null) return Vector2.zero;
-        return _moveAction.ReadValue<Vector2>();
+        if (_moveAction == null)
+        {
+            // Действие могло потеряться после Disable/Enable ассета (переход между сценами)
+            _moveAction = _inputActions?.FindAction("Move");
+            if (_moveAction == null) return Vector2.zero;
+        }
+        try
+        {
+            var value = _moveAction.ReadValue<Vector2>();
+            _moveReadErrorLogged = false;
+            return value;
+        }
+        catch (System.Exception e)
+        {
+            if (!_moveReadErrorLogged)
+            {
+                _moveReadErrorLogged = true;
+                Debug.LogWarning($"[InputManagerService] GetMovementInput failed: {e.GetType().Name}: {e.Message}");
+            }
+            _moveAction = null; // следующее чтение перерезолвит действие
+            return Vector2.zero;
+        }
     }
 
     public Vector3 GetMouseWorldDirection(Camera cam, Transform playerTransfrom, float planeY = 0f)

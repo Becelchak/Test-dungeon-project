@@ -30,9 +30,8 @@ MonoBehaviour:
   weaponType: 3
   handling: 2
   attacks:
-  - {fileID: 11400000, guid: 43314f9fa964a644992321fda961d456, type: 2}
-  - {fileID: 11400000, guid: 809fee94b1c047048b0c213e44189bc9, type: 2}
   - {fileID: 11400000, guid: 7082706cc9bf9fa439ce5e681a3c0186, type: 2}
+  - {fileID: 11400000, guid: 809fee94b1c047048b0c213e44189bc9, type: 2}
   weaponPrefab: {fileID: 5865054790211506130, guid: a70b096d97fdd094390732af6c50661f, type: 3}
   bladeLocalDirection: {x: 0, y: 1, z: 0}
   weaponHolderOffset: {x: 0.226, y: 0.099, z: 0.353}

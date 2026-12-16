@@ -180,4 +180,5 @@ public enum UILayer
     Dialogue = 50,
     ContextMenu = 60,
     SystemMenu = 100,
+    LoadingScreen = 200,
 }
