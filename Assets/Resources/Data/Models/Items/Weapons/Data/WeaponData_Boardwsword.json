@@ -5,6 +5,7 @@
   "attackDuration": 1.7,
   "perfectBlockWindow": 0.1,
   "blockDamageReduction": 0.12,
+  "blockStaminaCost": 9,
   "parryWindow": 0.18,
   "parryStaminaCost": 20,
   "attackStaminaCost": 10,

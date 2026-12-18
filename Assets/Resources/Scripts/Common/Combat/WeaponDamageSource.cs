@@ -117,6 +117,11 @@ public class WeaponDamageSource : MonoBehaviour
         if(hitbox != null)
             Debug.Log($"Удар пришелся по {hitbox.HitboxType} {target.Transform.name}!");
 
+        // Piercer: без Capability_MultyTargetDamage каждый доп. враг в одном взмахе
+        // снижает урон на MultiTargetFalloffPerExtra (умножается за каждую цель сверх первой)
+        int hitIndex = _hitTargets.Count + 1;
+        multiplier *= GetMultiTargetFalloff(hitIndex);
+
         var info = new DamageInfo
         {
             BaseDamage = BaseDamage,
@@ -135,6 +140,26 @@ public class WeaponDamageSource : MonoBehaviour
         // Звук попадания в точке контакта
         ServiceLocator.Instance?.GetService<IAudioService>()
             ?.PlayAt("combat_hit", info.HitPoint);
+    }
+
+    private float GetMultiTargetFalloff(int hitIndex)
+    {
+        if (hitIndex <= 1) return 1f;
+
+        // Штраф действует только для оружия игрока
+        Transform owner = ResolveOwner();
+        if (owner == null || owner.GetComponentInParent<PlayerDamageReceiver>() == null) return 1f;
+
+        var stats = ServiceLocator.Instance?.GetService<ICharacterStatsCalculator>()?.CurrentStats;
+        if (stats == null) return 1f;
+
+        // Навык Piercer снимает штраф полностью
+        if (stats.HasCapability(ModifierTarget.Capability_MultyTargetDamage)) return 1f;
+
+        // Величина штрафа — стат MultiTargetDamageFalloff (база 0.8 = -20% за цель),
+        // модифицируется навыками и снаряжением
+        float falloff = Mathf.Clamp(stats.MultiTargetDamageFalloff, 0f, 1f);
+        return Mathf.Pow(falloff, hitIndex - 1);
     }
 
     /// <summary>

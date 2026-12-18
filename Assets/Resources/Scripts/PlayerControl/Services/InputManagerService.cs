@@ -15,6 +15,7 @@ public class InputManagerService : BaseService, IInputService
     public event Action<int> OnSwitchWeaponSlot;
     public event Action<bool> OnBlock;
     public event Action OnParry;
+    public event Action OnChangeCombatStyle;
     public event Action OnOpenInventory;
     public event Action OnOpenSkills;
     public event Action OnCancel;
@@ -30,6 +31,7 @@ public class InputManagerService : BaseService, IInputService
     public InputAction _switchWeaponSlotAction { get; set; }
     public InputAction _blockAction { get; set; }
     public InputAction _parryAction { get; set; }
+    public InputAction _changeCombatStyleAction { get; set; }
     public InputAction _openInventory {  get; set; }
     public InputAction _openSkills { get; set; }
     public InputAction _closeAction { get; set; }
@@ -125,6 +127,16 @@ public class InputManagerService : BaseService, IInputService
         if (_parryAction != null)
         {
             _parryAction.performed += ctx => OnParry?.Invoke();
+        }
+
+        _changeCombatStyleAction = _inputActions.FindAction("ChangeCombatStyle");
+        if (_changeCombatStyleAction != null)
+        {
+            _changeCombatStyleAction.performed += ctx =>
+            {
+                if (_gameplayInputBlocked) return;
+                else OnChangeCombatStyle?.Invoke();
+            };
         }
 
         _openInventory = _inputActions.FindAction("OpenInventory");

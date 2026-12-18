@@ -43,7 +43,18 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances:
+  - stanceName: "\u0420\u0443\u0431\u044F\u0449\u0430\u044F \u0441\u0432\u0435\u0440\u0445\u0443"
+    damageType: 0
+    attacks:
+    - {fileID: 11400000, guid: 43314f9fa964a644992321fda961d456, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 519d6c036ed59a04cb3c84759ab8e6c9, type: 3}
+  isThrowable: 0
   stats:
     weaponId: great_sword_03
     damage: 8.35
@@ -54,5 +65,6 @@ MonoBehaviour:
     parryWindow: 0.135
     parryStaminaCost: 14
     attackStaminaCost: 18
+    blockStaminaCost: 7
     weakAttackSpeedMultiplier: 2.45
     weakAttackDamageMultiplier: 0.914

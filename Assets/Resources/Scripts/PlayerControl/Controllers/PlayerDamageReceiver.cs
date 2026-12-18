@@ -22,6 +22,15 @@ public class PlayerDamageReceiver : MonoBehaviour, IDamageable
     {
         if (damageInfo.FinalDamage <= 0) return;
 
+        // Навык Stronghold: урон по конечностям снижен на LimbDamageModifier
+        var statsCalc = ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
+        var stats = statsCalc?.CurrentStats;
+        if (stats != null && stats.LimbDamageModifier != 0f
+            && (damageInfo.HitboxType == HitboxType.Arms || damageInfo.HitboxType == HitboxType.Legs))
+        {
+            damageInfo.BaseDamage *= 1f + stats.LimbDamageModifier;
+        }
+
         var combatService = ServiceLocator.Instance.GetService<IPlayerCombatService>();
         if (combatService != null)
         {

@@ -267,6 +267,8 @@ public class CharacterStatsCalculator : BaseService, ICharacterStatsCalculator
         stats.PierceDamageModifier = _modifierService.GetValue(ModifierTarget.PierceDamageModifier, 0f);
         stats.SlashDamageModifier = _modifierService.GetValue(ModifierTarget.SlashDamageModifier, 0f);
         stats.BluntDamageModifier = _modifierService.GetValue(ModifierTarget.BluntDamageModifier, 0f);
+        stats.LimbDamageModifier = _modifierService.GetValue(ModifierTarget.LimbDamageModifier, 0f);
+        stats.MultiTargetDamageFalloff = _modifierService.GetValue(ModifierTarget.MultiTargetDamageFalloff, stats.MultiTargetDamageFalloff);
 
         // ═══ AttackSpeed — база 1 (норма). +0.1 = +10% скорости ═══
         stats.AttackSpeed = _modifierService.GetValue(ModifierTarget.AttackSpeed, stats.AttackSpeed);
@@ -275,6 +277,9 @@ public class CharacterStatsCalculator : BaseService, ICharacterStatsCalculator
         stats.Armor = Mathf.RoundToInt(_modifierService.GetValue(ModifierTarget.Armor, stats.Armor));
         stats.BlockPercent = _modifierService.GetValue(ModifierTarget.BlockPercent, stats.BlockPercent);
         stats.BlockFlat = Mathf.RoundToInt(_modifierService.GetValue(ModifierTarget.BlockFlat, stats.BlockFlat));
+        stats.PerfectBlockStaminaRestore = _modifierService.GetValue(ModifierTarget.PerfectBlockStaminaRestore, stats.PerfectBlockStaminaRestore);
+        stats.RiposteDamageAfterParry = _modifierService.GetValue(ModifierTarget.RiposteDamageAfterParry, 0f);
+        stats.RiposteDamageAfterPerfectBlock = _modifierService.GetValue(ModifierTarget.RiposteDamageAfterPerfectBlock, 0f);
 
         // ═══ Costs — база 0 ═══
         stats.ManaCostPercent = _modifierService.GetValue(ModifierTarget.ManaCostPercent, 0f);

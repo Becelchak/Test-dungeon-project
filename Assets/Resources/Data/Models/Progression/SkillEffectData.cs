@@ -66,7 +66,10 @@ public enum ModifierTarget
     BlockPercent = 151,
     BlockFlat = 152,
     LimbDamageModifier = 153,
-    // 153..174 → reserve
+    PerfectBlockStaminaRestore = 154,
+    RiposteDamageAfterParry = 155,
+    RiposteDamageAfterPerfectBlock = 156,
+    // 157..174 → reserve
 
     // ─── Cost modifiers (175..199) ───
     ManaCostPercent = 175,
@@ -94,7 +97,7 @@ public enum ModifierTarget
     PierceDamageModifier = 255,
     SlashDamageModifier = 256,
     BluntDamageModifier = 257,
-    // 255..349 → reserve
+    MultiTargetDamageFalloff = 258,
 
     // ═══════════════════════════════════════════════════════════════════
     // CAPABILITY BLOCK — 350..449

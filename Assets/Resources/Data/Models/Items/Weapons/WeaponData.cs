@@ -46,8 +46,26 @@ public class WeaponData : ItemData
     public Vector3 leftHandRotationOffsetEuler;
     public Vector3 twoHandedAttackPositionOffset;
 
+    [Header("Combat Stances")]
+    [Tooltip("Бoевые стойки оружия (тип урона, атаки, поза). " +
+             "Первая — базовая. Пусто = только базовые поля оружия. " +
+             "Переключение требует навык CombatStyle.")]
+    public List<WeaponStance> stances = new List<WeaponStance>();
+
+    /// <summary>Возвращает стойку по индексу или null, если стоек нет.</summary>
+    public WeaponStance GetStance(int index)
+    {
+        if (stances == null || stances.Count == 0 || index < 0 || index >= stances.Count)
+            return null;
+        return stances[index];
+    }
+
     [Header("Data Source (JSON)")]
     [SerializeField] private TextAsset jsonFile;
+
+    [Header("Throwable")]
+    [Tooltip("Можно ли бросить это оружие. Для метательного оружия применяется TrowDamage.")]
+    public bool isThrowable;
 
     [Header("Runtime Stats (Loaded from JSON)")]
     [SerializeField] private WeaponStats stats;

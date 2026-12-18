@@ -11,6 +11,10 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
     [Tooltip("Индекс активного оружейного слота (0..2)")]
     [SerializeField] private int _activeWeaponSlotIndex = 0;
     private int _previousWeaponSlotIndex = 0;
+
+    [Header("Боевая стойка")]
+    [SerializeField] private int _activeStanceIndex = 0;
+    private WeaponData _stanceWeapon; // оружие, для которого выбран индекс стойки
     private bool IsDead;
     [Header("Тестирование")]
     [SerializeField] private bool isDebuggeMode;
@@ -48,9 +52,27 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
         }
     }
 
+    /// <summary>
+    /// Активная стойка текущего оружия. null — у оружия нет стоек
+    /// или оружие сменилось (индекс сбрасывается на 0).
+    /// </summary>
+    public WeaponStance ActiveStance
+    {
+        get
+        {
+            var weapon = CurrentWeapon;
+            if (weapon == null || weapon.stances == null || weapon.stances.Count == 0)
+                return null;
+            if (_stanceWeapon != weapon)
+                return weapon.GetStance(0); // оружие сменилось — базовая стойка
+            return weapon.GetStance(_activeStanceIndex) ?? weapon.GetStance(0);
+        }
+    }
+
     public event Action<EquipmentSlotType, ItemData> OnEquipmentChanged;
     public event Action<WeaponData> OnWeaponChanged;
     public event Action<WeaponData> OnShieldChanged;
+    public event Action OnCombatStyleChanged;
     private ICharacterStatsCalculator _characterStatsCalculator;
     private ICharacterStatsCalculator CharacterStatsCalculator => _characterStatsCalculator ??= ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
     private ISaveService _saveService;
@@ -85,7 +107,10 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
         _characterStatsCalculator = ServiceLocator.Instance.GetService<ICharacterStatsCalculator>();
         ServiceLocator.Instance.GetService<ISaveService>()?.RegisterModule(this);
         if (input != null)
+        {
             input.OnSwitchWeaponSlot += HandleSwitchWeaponSlot;
+            input.OnChangeCombatStyle += HandleChangeCombatStyle;
+        }
     }
 
     private void OnDestroy()
@@ -94,7 +119,10 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
         {
             var input = ServiceLocator.Instance.GetService<IInputService>();
             if (input != null)
+            {
                 input.OnSwitchWeaponSlot -= HandleSwitchWeaponSlot;
+                input.OnChangeCombatStyle -= HandleChangeCombatStyle;
+            }
         }
         base.OnDestroy();
     }
@@ -103,6 +131,36 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
     {
         if(IsDead) return;
         SetActiveWeaponSlot(slotIndex);
+    }
+
+    private void HandleChangeCombatStyle()
+    {
+        CycleCombatStyle();
+    }
+
+    /// <summary>
+    /// Переключает боевую стойку текущего оружия по кругу.
+    /// Требует навык CombatStyle (Capability_CombatStyleChange) и ≥2 стоек у оружия.
+    /// </summary>
+    public void CycleCombatStyle()
+    {
+        if (IsDead) return;
+
+        var weapon = CurrentWeapon;
+        if (weapon == null || weapon.stances == null || weapon.stances.Count < 2)
+            return;
+
+        if (CharacterStatsCalculator?.CurrentStats == null
+            || !CharacterStatsCalculator.CurrentStats.HasCapability(ModifierTarget.Capability_CombatStyleChange))
+        {
+            Debug.Log("[EquipmentService] Вы не умеете менять боевую стойку (нужен навык CombatStyle).");
+            return;
+        }
+
+        _stanceWeapon = weapon;
+        _activeStanceIndex = (_activeStanceIndex + 1) % weapon.stances.Count;
+        OnCombatStyleChanged?.Invoke();
+        Debug.Log($"[EquipmentService] Стойка оружия: {weapon.stances[_activeStanceIndex].stanceName} ({_activeStanceIndex + 1}/{weapon.stances.Count})");
     }
 
     private void InitializeSlots()
@@ -276,6 +334,7 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
         {
             activeWeaponSlotIndex = _activeWeaponSlotIndex,
             previousWeaponSlotIndex = _previousWeaponSlotIndex,
+            activeStanceIndex = _stanceWeapon == CurrentWeapon ? _activeStanceIndex : 0,
             slots = _slots.Select(s => new SlotSaveData
             {
                 slotType = s.slotType,
@@ -328,6 +387,8 @@ public class EquipmentService : BaseService, IEquipmentService, ISaveModule
 
         _activeWeaponSlotIndex = Mathf.Clamp(saveData.activeWeaponSlotIndex, 0, 2);
         _previousWeaponSlotIndex = Mathf.Clamp(saveData.previousWeaponSlotIndex, 0, 2);
+        _activeStanceIndex = Mathf.Max(0, saveData.activeStanceIndex);
+        _stanceWeapon = CurrentWeapon;
 
         foreach (var slot in _slots)
             OnEquipmentChanged?.Invoke(slot.slotType, slot.Item);

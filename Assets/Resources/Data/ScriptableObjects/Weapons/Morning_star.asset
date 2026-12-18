@@ -45,7 +45,18 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances:
+  - stanceName: "\u0414\u0440\u043E\u0431\u044F\u0449\u0430\u044F"
+    damageType: 2
+    attacks:
+    - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: b4e130ff547f7724bb87496a475aff49, type: 3}
+  isThrowable: 0
   stats:
     weaponId: mace_01
     damage: 10.2
@@ -56,5 +67,6 @@ MonoBehaviour:
     parryWindow: 0.15
     parryStaminaCost: 8
     attackStaminaCost: 8
+    blockStaminaCost: 5
     weakAttackSpeedMultiplier: 1.85
     weakAttackDamageMultiplier: 0.45

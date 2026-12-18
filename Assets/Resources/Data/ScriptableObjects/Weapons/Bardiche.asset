@@ -44,7 +44,18 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 270, y: 33.020004, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances:
+  - stanceName: "\u041A\u043E\u043B\u044E\u0449\u0430\u044F"
+    damageType: 1
+    attacks:
+    - {fileID: 11400000, guid: 54cd0450cf08ebd4a8a7189f589faa9b, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 8c1fbfa2d74345144987d2b5061f9d14, type: 3}
+  isThrowable: 0
   stats:
     weaponId: polearm_01
     damage: 38
@@ -55,5 +66,6 @@ MonoBehaviour:
     parryWindow: 0.12
     parryStaminaCost: 35
     attackStaminaCost: 22
+    blockStaminaCost: 15
     weakAttackSpeedMultiplier: 2.2
     weakAttackDamageMultiplier: 0.85

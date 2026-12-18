@@ -24,6 +24,16 @@ public interface IEquipmentService
     WeaponData CurrentShield { get; }
 
     /// <summary>
+    /// Активная боевая стойка текущего оружия (null — у оружия нет стоек).
+    /// </summary>
+    WeaponStance ActiveStance { get; }
+
+    /// <summary>
+    /// Вызывается при смене боевая стойки оружия.
+    /// </summary>
+    event Action OnCombatStyleChanged;
+
+    /// <summary>
     /// Вызывается при изменении любого слота экипировки.
     /// </summary>
     event Action<EquipmentSlotType, ItemData> OnEquipmentChanged;
@@ -42,6 +52,12 @@ public interface IEquipmentService
     /// Выбрать активный оружейный слот (0..2).
     /// </summary>
     void SetActiveWeaponSlot(int index);
+
+    /// <summary>
+    /// Переключить боевую стойку текущего оружия на следующую (по кругу).
+    /// Требует навык CombatStyle и наличие стоек у оружия.
+    /// </summary>
+    void CycleCombatStyle();
 
     /// <summary>
     /// Экипировать предмет в указанный слот.

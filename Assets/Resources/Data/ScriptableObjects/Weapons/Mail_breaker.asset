@@ -43,7 +43,18 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances:
+  - stanceName: "\u041A\u043E\u043B\u044E\u0449\u0430\u044F"
+    damageType: 1
+    attacks:
+    - {fileID: 11400000, guid: fbd9e9e4f99a58543bd41adc10bfa1f1, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 4032d5548de22c94faa89d5a0d5f40a5, type: 3}
+  isThrowable: 0
   stats:
     weaponId: dagger_02
     damage: 6.125
@@ -54,5 +65,6 @@ MonoBehaviour:
     parryWindow: 0.095
     parryStaminaCost: 3
     attackStaminaCost: 6.5
+    blockStaminaCost: 3
     weakAttackSpeedMultiplier: 1.145
     weakAttackDamageMultiplier: 0.855

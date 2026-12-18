@@ -60,6 +60,11 @@ public class PlayerAttackState : PlayerStateBase
         _stateMachine.CombatService.SetWeaponDamageSource(true, _isWeakAttack);
 
         _attackDuration = weapon.Stats.attackDuration * (_isWeakAttack ? weapon.Stats.weakAttackSpeedMultiplier : 1f);
+
+        // AttackSpeed: 1 = норма, >1 — быстрее (навык Maelstorm и др.)
+        var stats = _characterStatsService?.CurrentStats;
+        if (stats != null && stats.AttackSpeed > 0.01f)
+            _attackDuration /= stats.AttackSpeed;
         float nativeClipLength = _stateMachine.playerAnimationController.GetCurrentAttackClipLength();
         float calculatedSpeed = nativeClipLength / Mathf.Max(_attackDuration, 0.001f);
 

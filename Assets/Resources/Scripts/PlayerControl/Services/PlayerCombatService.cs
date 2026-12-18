@@ -17,6 +17,11 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
     public bool IsDead { get; private set; }
     public bool IsGodMode { get; set; }
 
+    // Nemesis: бонус к урону следующей атаки после парирования/идеального блока.
+    // Сгорает при первой же атаке (без таймера).
+    private bool _parryRipostePending;
+    private bool _perfectBlockRipostePending;
+
     private IPlayerProfileService _profileService;
     private IEquipmentService _equipmentService;
     private ICharacterStatsCalculator _characterStatsCalculator;
@@ -94,6 +99,7 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
         if (IsParrying && Time.time - ParryStartTime <= ParryWindow)
         {
             IsParrying = false;
+            _parryRipostePending = true;
             Debug.Log("[PlayerCombatService] Парирование успешно! Урон нивелирован.");
             var playerRoot = WeaponIK != null ? WeaponIK.gameObject : gameObject;
             EventBus.RaiseEvent<IParryEventSubscriber>(x => x.OnParryEvent(new ParrySuccessEvent(playerRoot, source)));
@@ -140,6 +146,7 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
         else if (Time.time - BlockStartTime <= window && CharacterStatsCalculator.HasCapability(ModifierTarget.Capability_PerfectBlock))
         {
             finalDamage = 0;
+            _perfectBlockRipostePending = true;
             Debug.Log($"[PlayerCombatService] Идеальный блок ({blocker?.displayName ?? "без оружия"})! Урон полностью нивелирован.");
             EventBus.RaiseEvent<IPerfectBlockEventSubscriber>(
                 s => s.OnPerfectBlock(new PerfectBlockEvent(source, blocker))
@@ -159,6 +166,18 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
             finalDamage = Mathf.RoundToInt(currentDamage * (1f - Mathf.Clamp01(reduction)));
             // Гарант того, что урон не будет полностью нивелирован
             finalDamage = Math.Max(finalDamage, 1);
+
+            // Стоимость блокирования урона (навык Stronghold снижает её на 50%)
+            if (blocker is WeaponData blockerWeapon && blockerWeapon.Stats != null)
+            {
+                var stats = CharacterStatsCalculator?.CurrentStats;
+                float blockCost = blockerWeapon.Stats.blockStaminaCost;
+                if (stats != null)
+                    blockCost *= Mathf.Max(0f, 1f + stats.StaminaDefenceCost);
+                if (blockCost > 0f)
+                    ProfileService?.ModifyStamina(-Mathf.RoundToInt(blockCost));
+            }
+
             Debug.Log($"[PlayerCombatService] Обычный блок ({blocker?.displayName ?? "без оружия"}). Урон снижен с {damage} до {finalDamage}.");
         }
     }
@@ -181,7 +200,14 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
         if (IsDead) return false;
 
         var weapon = EquipmentService.CurrentWeapon;
+        var playerStats = CharacterStatsCalculator?.CurrentStats;
         float cost = weapon?.Stats?.attackStaminaCost ?? 0f;
+
+        // Модификаторы стоимости атаки (навык Acrobat и др.).
+        // StaminaAttackCost/StaminaCostPercent — дробные модификаторы (напр. -0.25 = -25%).
+        if (playerStats != null)
+            cost *= Mathf.Max(0f, (1f + playerStats.StaminaAttackCost) * (1f + playerStats.StaminaCostPercent));
+
         float stamina = ProfileService?.CurrentProfile?.stamina ?? 0;
 
         if (stamina >= cost)
@@ -236,6 +262,14 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
                 //source.BaseDamage += playerStats.TrowDamage;
                 break;
         }
+        // Метательное оружие (навык Deathgrip): бонусный урон броска (TrowDamage — доля, напр. +0.20)
+        if (weapon != null && weapon.isThrowable)
+            multiplier += playerStats.TrowDamage;
+        // Тип урона от активной боевой стойки (если у оружия есть стойки)
+        var stance = EquipmentService?.ActiveStance;
+        if (stance != null)
+            source.DamageType = stance.damageType;
+
         switch (source.DamageType)
         {
             case DamageType.Slashing:
@@ -250,9 +284,14 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
         }
         if (weapon != null && weapon.Stats != null)
         {
-            float damage = weapon.Stats.damage;
             if (isWeakAttack)
-                multiplier *= weapon.Stats.weakAttackDamageMultiplier + playerStats.LowStaminaOutgoingDamagePercent;
+            {
+                // LowStaminaOutgoingDamagePercent — доля снимаемого штрафа слабой атаки
+                // (навык CorrectMove: -0.25 → штраф 50% снижается до 37.5%, итог 62.5% урона)
+                float weakMult = weapon.Stats.weakAttackDamageMultiplier;
+                float relief = Mathf.Clamp01(-playerStats.LowStaminaOutgoingDamagePercent);
+                multiplier *= weakMult + (1f - weakMult) * relief;
+            }
         }
 
         if (isAttack)
@@ -260,7 +299,34 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
 
         source.IsActive = isAttack;
 
+        // Nemesis: атака после парирования ×2, после идеального блока ×2.5.
+        // Бонус одноразовый — сгорает на этой атаке.
+        multiplier *= ConsumeRiposteMultiplier();
+
         source.BaseDamage = source.BaseDamage * multiplier + playerStats.OutgoingDamageFlat;
+    }
+
+    /// <summary>
+    /// Возвращает и сбрасывает накопленный riposte-бонус (навык Nemesis).
+    /// Идеальный блок приоритетнее парирования.
+    /// </summary>
+    private float ConsumeRiposteMultiplier()
+    {
+        var stats = CharacterStatsCalculator?.CurrentStats;
+        float mult = 1f;
+
+        // Величины берутся из статов (ModifierTarget.RiposteDamageAfter*) —
+        // навык Nemesis и снаряжение могут их менять
+        if (_perfectBlockRipostePending
+            && stats != null && stats.HasCapability(ModifierTarget.Capability_PerfectBlockDamageUp))
+            mult += stats.RiposteDamageAfterPerfectBlock;
+        else if (_parryRipostePending
+            && stats != null && stats.HasCapability(ModifierTarget.Capability_ParryDamageUp))
+            mult += stats.RiposteDamageAfterParry;
+
+        _parryRipostePending = false;
+        _perfectBlockRipostePending = false;
+        return mult;
     }
 
     /// <summary>

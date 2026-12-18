@@ -44,7 +44,28 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances:
+  - stanceName: "\u0420\u0443\u0431\u044F\u0449\u0430\u044F"
+    damageType: 0
+    attacks:
+    - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
+    - {fileID: 11400000, guid: 0b7ba1077bb84dd4485001f467ff3239, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  - stanceName: "\u041A\u043E\u043B\u044E\u0449\u0430\u044F"
+    damageType: 1
+    attacks:
+    - {fileID: 11400000, guid: fbd9e9e4f99a58543bd41adc10bfa1f1, type: 2}
+    overrideWeaponPose: 0
+    weaponHolderOffset: {x: 0, y: 0, z: 0}
+    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 528769e105dea0e488a27f1afaae8c4d, type: 3}
+  isThrowable: 0
   stats:
     weaponId: sword_03
     damage: 20
@@ -55,5 +76,6 @@ MonoBehaviour:
     parryWindow: 0.195
     parryStaminaCost: 14
     attackStaminaCost: 12
+    blockStaminaCost: 9
     weakAttackSpeedMultiplier: 1.55
     weakAttackDamageMultiplier: 0.35

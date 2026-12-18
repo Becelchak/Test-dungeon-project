@@ -66,6 +66,7 @@ public class WeaponIKController : MonoBehaviour
 
         _equipment.OnWeaponChanged += OnWeaponChanged;
         _equipment.OnShieldChanged += OnShieldChanged;
+        _equipment.OnCombatStyleChanged += OnCombatStyleChanged;
         OnWeaponChanged(_equipment.CurrentWeapon);
     }
 
@@ -86,6 +87,7 @@ public class WeaponIKController : MonoBehaviour
         {
             _equipment.OnWeaponChanged -= OnWeaponChanged;
             _equipment.OnShieldChanged -= OnShieldChanged;
+            _equipment.OnCombatStyleChanged -= OnCombatStyleChanged;
         }
     }
 
@@ -162,15 +164,26 @@ public class WeaponIKController : MonoBehaviour
     {
         if (weaponTransform == null || _currentWeaponData == null) return;
 
+        // Стойка может переопределять позу оружия (WeaponStance.overrideWeaponPose)
+        var stance = _equipment?.ActiveStance;
+        bool useStancePose = stance != null && stance.overrideWeaponPose;
+
         Vector3 targetPos = useCombatPose
-            ? _currentWeaponData.weaponHolderAttackOffset
-            : _currentWeaponData.weaponHolderOffset;
+            ? (useStancePose ? stance.weaponHolderAttackOffset : _currentWeaponData.weaponHolderAttackOffset)
+            : (useStancePose ? stance.weaponHolderOffset : _currentWeaponData.weaponHolderOffset);
         Quaternion targetRot = Quaternion.Euler(useCombatPose
-            ? _currentWeaponData.weaponHolderAttackRotationOffsetEuler
-            : _currentWeaponData.weaponHolderRotationOffsetEuler);
+            ? (useStancePose ? stance.weaponHolderAttackRotationOffsetEuler : _currentWeaponData.weaponHolderAttackRotationOffsetEuler)
+            : (useStancePose ? stance.weaponHolderRotationOffsetEuler : _currentWeaponData.weaponHolderRotationOffsetEuler));
 
         weaponTransform.localPosition = targetPos;
         weaponTransform.localRotation = targetRot;
+    }
+
+    private void OnCombatStyleChanged()
+    {
+        // Пере-применить текущую позу с оффсетами новой стойки
+        if (_currentWeaponObject != null)
+            SetPose(_currentPose, instantly: false);
     }
 
     private void OnWeaponChanged(WeaponData weapon)

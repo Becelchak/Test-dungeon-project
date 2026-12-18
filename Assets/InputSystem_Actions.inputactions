@@ -131,6 +131,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ChangeCombatStyle",
+                    "type": "Button",
+                    "id": "3c704772-adc1-4f26-8c9e-5574e70e2a04",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -578,7 +587,7 @@
                     "name": "",
                     "id": "5eb75917-4408-4a7a-9dd3-957332a7c50c",
                     "path": "<Keyboard>/r",
-                    "interactions": "",
+                    "interactions": "Tap",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Parry",
@@ -602,8 +611,19 @@
                     "path": "<Keyboard>/alt",
                     "interactions": "Tap",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Roll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5192d4f5-5fe6-4c3e-bf22-bf34b9c8d484",
+                    "path": "<Keyboard>/f",
+                    "interactions": "Tap",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChangeCombatStyle",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -41,7 +41,9 @@ MonoBehaviour:
   leftHandPositionOffset: {x: 0, y: 0, z: 0}
   leftHandRotationOffsetEuler: {x: 0, y: 0, z: 0}
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
+  stances: []
   jsonFile: {fileID: 4900000, guid: 85c264457ae54104e8a2b5ce739f9018, type: 3}
+  isThrowable: 0
   stats:
     weaponId: hands_01
     damage: 0.5
@@ -52,5 +54,6 @@ MonoBehaviour:
     parryWindow: 0.1
     parryStaminaCost: 2
     attackStaminaCost: 2
+    blockStaminaCost: 2
     weakAttackSpeedMultiplier: 1.55
     weakAttackDamageMultiplier: 0.5

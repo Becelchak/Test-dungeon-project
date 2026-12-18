@@ -324,11 +324,13 @@ public class PlayerProfileService : BaseService, IPlayerProfileService, IPerfect
     }
     public void OnPerfectBlock(PerfectBlockEvent evt)
     {
-        if (evt.Weapon.weaponType == WeaponType.Shield)
-        {
-            ModifyStamina((int)evt.Weapon.Stats.attackStaminaCost);
-        }
-
+        // Идеальный блок восстанавливает стамину.
+        // Величина — стат PerfectBlockStaminaRestore (ModifierTarget),
+        // база 15, модифицируется навыками и снаряжением.
+        var stats = _characterStatsCalculator?.CurrentStats;
+        float restore = stats?.PerfectBlockStaminaRestore ?? 15f;
+        if (restore > 0f)
+            ModifyStamina(Mathf.RoundToInt(restore));
     }
 
     public void OnRequestEquipFromInventory(ItemData item, EquipmentSlotType targetSlot)

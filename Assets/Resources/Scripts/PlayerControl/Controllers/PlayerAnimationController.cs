@@ -187,14 +187,20 @@ public class PlayerAnimationController : MonoBehaviour
     /// </summary>
     public AttackDefinition TriggerRandomAttack(WeaponData weapon)
     {
-        if (weapon == null || weapon.attacks == null || weapon.attacks.Count == 0)
+        // Приоритет — атаки активной боевой стойки, иначе базовые WeaponData.attacks
+        var stance = equipment?.ActiveStance;
+        var attacks = (stance != null && stance.attacks != null && stance.attacks.Count > 0)
+            ? stance.attacks
+            : weapon?.attacks;
+
+        if (weapon == null || attacks == null || attacks.Count == 0)
         {
             Debug.LogWarning($"[PlayerAnimationController] У оружия нет атак: {weapon?.name}");
             return null;
         }
 
-        int randomIndex = Random.Range(0, weapon.attacks.Count);
-        var attack = weapon.attacks[randomIndex];
+        int randomIndex = Random.Range(0, attacks.Count);
+        var attack = attacks[randomIndex];
 
         if (attack == null || attack.clip == null)
         {

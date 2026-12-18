@@ -18,6 +18,11 @@ public class EquipmentSaveData
     /// Индекс предыдущего активного оружейного слота.
     /// </summary>
     public int previousWeaponSlotIndex;
+
+    /// <summary>
+    /// Индекс активной боевой стойки текущего оружия.
+    /// </summary>
+    public int activeStanceIndex;
 }
 
 [Serializable]

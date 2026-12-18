@@ -26,6 +26,9 @@ public class WeaponStats
     [Tooltip("Стоимость обычной атаки в единицах стамины.")]
     public float attackStaminaCost = 10f;
 
+    [Tooltip("Стоимость блокирования одного удара в единицах стамины (навык Stronghold снижает её).")]
+    public float blockStaminaCost = 10f;
+
     [Tooltip("Множитель скорости атаки при нехватке стамины. Значение 2 = атака в 2 раза медленнее.")]
     public float weakAttackSpeedMultiplier = 2.5f;
 
