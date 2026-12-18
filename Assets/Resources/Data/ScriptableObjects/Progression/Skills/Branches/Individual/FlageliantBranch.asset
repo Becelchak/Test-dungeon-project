@@ -15,5 +15,13 @@ MonoBehaviour:
   branchId: flagelliant
   displayName: "\u0424\u043B\u0430\u0433\u0435\u043B\u043B\u044F\u043D\u0442"
   description: 
+  icon: {fileID: 0}
   branch: 9
-  nodeIds: []
+  nodeIds:
+  - chaplain
+  - churcheducation
+  - fieryfaith
+  - lifeagainstallodds
+  - lightofclaracism
+  - steadfastradiance
+  - stigmataofignicism

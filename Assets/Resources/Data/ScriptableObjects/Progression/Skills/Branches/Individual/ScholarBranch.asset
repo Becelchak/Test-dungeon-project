@@ -15,5 +15,12 @@ MonoBehaviour:
   branchId: scholar
   displayName: "\u0421\u0445\u043E\u043B\u0430\u0441\u0442"
   description: 
+  icon: {fileID: 0}
   branch: 10
-  nodeIds: []
+  nodeIds:
+  - archivist
+  - goetia
+  - inquisitivemind
+  - intellectualgiant
+  - occultism
+  - pragmatist

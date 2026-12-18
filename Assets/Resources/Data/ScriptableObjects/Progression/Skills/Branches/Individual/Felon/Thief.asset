@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e422dd6767bcbfb4ebbb332b6ca68394, type: 3}
+  m_Name: Thief
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNodeData
+  nodeId: thief
+  displayName: "\u0412\u043E\u0440"
+  description: "\u0412\u0437\u043B\u043E\u043C \u0437\u0430\u043C\u043A\u043E\u0432
+    \u0438\u043B\u0438 \u0441\u043D\u044F\u0442\u0438\u0435 \u043B\u043E\u0432\u0443\u0448\u0435\u043A
+    \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442\u0441\u044F \u043D\u0430 35%"
+  loreText: 
+  icon: {fileID: -47413755, guid: 02f5362ad6517d64dbbbe65c2c032424, type: 3}
+  requiredNodes:
+  - nimblehands
+  cost: 1
+  branch: 8
+  effects: []
+  minInsightLevel: 1
+  requiredTraits: []

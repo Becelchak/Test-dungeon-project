@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e422dd6767bcbfb4ebbb332b6ca68394, type: 3}
+  m_Name: Marauder
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNodeData
+  nodeId: marauder
+  displayName: "\u041C\u0430\u0440\u043E\u0434\u0435\u0440"
+  description: "+35% \u043A \u0448\u0430\u043D\u0441\u0443 \u0432\u044B\u043F\u0430\u0434\u0435\u043D\u0438\u044F
+    \u043B\u0443\u0442\u0430 \u0441 \u0433\u0443\u043C\u0430\u043D\u043E\u0438\u0434\u043E\u0432.
+    \u041F\u043E\u0432\u044B\u0448\u0430\u0435\u0442 \u0448\u0430\u043D\u0441\u044B
+    \u043D\u0430\u0439\u0442\u0438 \u0440\u0435\u0434\u043A\u0438\u0439 \u043B\u0443\u0442"
+  loreText: "\u041C\u0435\u0440\u0442\u0432\u044B\u043C \u0437\u043E\u043B\u043E\u0442\u043E
+    \u043D\u0438 \u043A \u0447\u0435\u043C\u0443"
+  icon: {fileID: -565617047, guid: 02f5362ad6517d64dbbbe65c2c032424, type: 3}
+  requiredNodes: []
+  cost: 1
+  branch: 8
+  effects: []
+  minInsightLevel: 1
+  requiredTraits: []

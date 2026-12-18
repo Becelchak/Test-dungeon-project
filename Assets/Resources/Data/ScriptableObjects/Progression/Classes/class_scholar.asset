@@ -15,4 +15,4 @@ MonoBehaviour:
   ClassBaseHP: 45
   ClassBaseMana: 80
   ClassBaseStamina: 50
-  baseJumpHeight: 2
+  baseJumpHeight: 1

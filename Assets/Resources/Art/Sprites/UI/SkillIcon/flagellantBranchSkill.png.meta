@@ -145,7 +145,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_1
+      name: Church Education
       rect:
         serializedVersion: 2
         x: 265
@@ -167,7 +167,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_2
+      name: Stigmata of Ignicism
       rect:
         serializedVersion: 2
         x: 465
@@ -189,7 +189,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_3
+      name: Fiery Faith
       rect:
         serializedVersion: 2
         x: 669
@@ -211,10 +211,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_4
+      name: Life Against All Odds
       rect:
         serializedVersion: 2
-        x: 868
+        x: 869
         y: 70
         width: 158
         height: 164
@@ -233,7 +233,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_5
+      name: Light of Claracism
       rect:
         serializedVersion: 2
         x: 1073
@@ -255,7 +255,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_6
+      name: Chaplain
       rect:
         serializedVersion: 2
         x: 1265
@@ -277,7 +277,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: flagellantBranchSkill_7
+      name: Steadfast Radiance
       rect:
         serializedVersion: 2
         x: 1445
@@ -314,14 +314,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
+      Chaplain: 1634678710
+      Church Education: -1804294217
+      Fiery Faith: -956479713
+      Life Against All Odds: 1921513416
+      Light of Claracism: -452762179
+      Steadfast Radiance: 1818373218
+      Stigmata of Ignicism: 256380511
       flagellantBranchSkill_0: -393752205
-      flagellantBranchSkill_1: -1804294217
-      flagellantBranchSkill_2: 256380511
-      flagellantBranchSkill_3: -956479713
-      flagellantBranchSkill_4: 1921513416
-      flagellantBranchSkill_5: -452762179
-      flagellantBranchSkill_6: 1634678710
-      flagellantBranchSkill_7: 1818373218
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

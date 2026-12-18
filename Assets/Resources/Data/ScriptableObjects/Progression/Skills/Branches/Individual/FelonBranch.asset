@@ -15,5 +15,12 @@ MonoBehaviour:
   branchId: felon
   displayName: "\u041F\u0440\u0435\u0441\u0442\u0443\u043F\u043D\u0438\u043A"
   description: 
+  icon: {fileID: 0}
   branch: 8
-  nodeIds: []
+  nodeIds:
+  - backstabber
+  - butcher
+  - cutthroat
+  - marauder
+  - nimblehands
+  - thief

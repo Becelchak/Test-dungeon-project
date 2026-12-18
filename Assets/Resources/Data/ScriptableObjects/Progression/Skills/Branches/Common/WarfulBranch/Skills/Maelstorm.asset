@@ -24,6 +24,6 @@ MonoBehaviour:
   cost: 1
   branch: 1
   effects:
-  - {fileID: 11400000, guid: 8f89c8d5de374c6469085fbccfa94f86, type: 2}
+  - {fileID: 11400000, guid: 7074878bb190468c8d18abfec030c237, type: 2}
   minInsightLevel: 1
   requiredTraits: []

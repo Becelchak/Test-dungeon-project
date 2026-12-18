@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e422dd6767bcbfb4ebbb332b6ca68394, type: 3}
+  m_Name: Emissary
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNodeData
+  nodeId: emissary
+  displayName: "\u042D\u043C\u0438\u0441\u0441\u0430\u0440"
+  description: "+35 \u043A \u0432\u044B\u043D\u043E\u0441\u043B\u0438\u0432\u043E\u0441\u0442\u0438;
+    \n-10% \u043A \u0443\u0440\u043E\u043D\u0443 \u043F\u0440\u0438 \u0441\u0442\u043E\u044F\u043D\u0438\u0438
+    \u043D\u0430 \u043C\u0435\u0441\u0442\u0435"
+  loreText: "\u0414\u0415\u0420\u0416\u0410\u0422\u042C \u0421\u0422\u0420\u041E-\u041E-\u041E-\u041E\u0419!"
+  icon: {fileID: 599604130, guid: 4198717b4893b4a4683e1464f2b8712b, type: 3}
+  requiredNodes:
+  - ironclad
+  cost: 1
+  branch: 11
+  effects: []
+  minInsightLevel: 1
+  requiredTraits: []
