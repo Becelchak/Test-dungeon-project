@@ -64,7 +64,7 @@ MonoBehaviour:
     weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
     weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 5d1a3d98cd82c0143bf4052cd0baf9cc, type: 3}
-  isThrowable: 0
+  isThrowable: 1
   stats:
     weaponId: dagger_01
     damage: 10.865

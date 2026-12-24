@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2945100057197273104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3556458674263374957}
+  m_Layer: 10
+  m_Name: RightGrip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3556458674263374957
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2945100057197273104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2527898858192426002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3248277923767119133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1533165307960277139}
+  m_Layer: 10
+  m_Name: BladeEdge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1533165307960277139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3248277923767119133}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: -0.00721, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2527898858192426002}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 90}
 --- !u!1001 &2638651861322806265
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74,7 +136,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3556458674263374957}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1533165307960277139}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
       insertIndex: -1
@@ -86,6 +154,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5394716846298060581}
   m_SourcePrefab: {fileID: 100100000, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
+--- !u!4 &2527898858192426002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
+  m_PrefabInstance: {fileID: 2638651861322806265}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2909103475434229416 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8010e22c430cec1458ec29548dcfe7ec, type: 3}
@@ -155,3 +228,4 @@ MonoBehaviour:
   BaseDamage: 1
   DamageType: 0
   _ownerOverride: {fileID: 0}
+  affectsCharacters: 1

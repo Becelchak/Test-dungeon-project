@@ -1,7 +1,7 @@
 ﻿{
   "weaponId": "dagger_02",
   "damage": 6.125,
-  "range": 0.85,
+  "range": 1.05,
   "attackDuration": 0.8,
   "perfectBlockWindow": 0.101,
   "blockDamageReduction": 0.085,

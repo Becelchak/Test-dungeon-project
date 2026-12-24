@@ -36,7 +36,7 @@ MonoBehaviour:
   weaponHolderOffset: {x: -0.185, y: 0.008, z: 0.315}
   weaponHolderRotationOffsetEuler: {x: 295.82788, y: 65.76255, z: 15.794695}
   weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
-  weaponHolderAttackRotationOffsetEuler: {x: 0, y: -250, z: 0}
+  weaponHolderAttackRotationOffsetEuler: {x: 0, y: -180, z: 0}
   blockAnimationClip: {fileID: 0}
   parryAnimationClip: {fileID: 0}
   hitAnimationClip: {fileID: 0}
@@ -48,27 +48,9 @@ MonoBehaviour:
   twoHandedAttackPositionOffset: {x: 0, y: 0, z: 0}
   stances:
   - stanceName: "\u041A\u043E\u043B\u044E\u0449\u0430\u044F"
-    damageType: 0
+    damageType: 1
     attacks:
     - {fileID: 11400000, guid: 54cd0450cf08ebd4a8a7189f589faa9b, type: 2}
-    overrideWeaponPose: 0
-    weaponHolderOffset: {x: 0, y: 0, z: 0}
-    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
-    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
-    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
-  - stanceName: "\u0420\u0443\u0431\u044F\u0449\u0430\u044F"
-    damageType: 0
-    attacks:
-    - {fileID: 11400000, guid: 43314f9fa964a644992321fda961d456, type: 2}
-    overrideWeaponPose: 0
-    weaponHolderOffset: {x: 0, y: 0, z: 0}
-    weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
-    weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
-    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
-  - stanceName: "\u0414\u0440\u043E\u0431\u044F\u0449\u0430\u044F"
-    damageType: 2
-    attacks:
-    - {fileID: 11400000, guid: 7082706cc9bf9fa439ce5e681a3c0186, type: 2}
     overrideWeaponPose: 0
     weaponHolderOffset: {x: 0, y: 0, z: 0}
     weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}

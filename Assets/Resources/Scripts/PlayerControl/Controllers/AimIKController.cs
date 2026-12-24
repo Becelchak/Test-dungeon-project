@@ -11,11 +11,10 @@ public class AimIKController : MonoBehaviour
     [Header("IK Settings")]
     [SerializeField] private float weightLerpSpeed = 8f;
 
-    [Header("Left Hand IK (Idle only)")]
-    [Range(0f, 1f)]
-    [Tooltip("IK левой руки к рукояти для двуручного ВНЕ атаки. " +
-             "В атаке левой управляет thrust-impact IK (если Thrust).")]
-    [SerializeField] private float leftHandWeight = 1f;
+    [Header("Body Aim Smoothing")]
+    [Tooltip("Время сглаживания вертикального наклона корпуса (сек). " +
+             "AimPoint скачет при смене поверхностей прицела — без сглаживания корпус дёргается.")]
+    [SerializeField] private float bodyAimSmoothTime = 0.1f;
 
     [Header("Debug")]
     [SerializeField] private bool drawDebug = true;
@@ -31,6 +30,11 @@ public class AimIKController : MonoBehaviour
     private float _targetWeight;
     [Tooltip("Прогресс анимации атаки из состояния атаки PlayerAttackState")]
     private float _attackProgress;
+
+    // Сглаженный вертикальный наклон корпуса — сырой pitch из AimPoint
+    // скачет при смене поверхностей прицеливания (враг/стена/уровень глаз)
+    private float _smoothedPitchDeg;
+    private float _pitchSmoothVelocity;
 
     [Tooltip("Единый объект прицеливания")]
     private Transform _weaponAimTarget;
@@ -109,10 +113,203 @@ public class AimIKController : MonoBehaviour
         {
             _weaponAimTarget.position = _aiming.AimPoint;
         }
+
+        UpdateWeaponAim();
+
+        // Отладочные метки: точка прицеливания и кончик оси клинка
+        bool aimingNow = _currentAttack != null && _currentWeight > 0.01f
+            && weaponIK != null && weaponIK.CurrentPose == WeaponIKController.WeaponPose.Attack;
+        if (aimingNow)
+        {
+            Vector3 aimPos = _weaponAimTarget != null ? _weaponAimTarget.position : _aiming.AimPoint;
+            CombatDebugMarkers.SetPersistent("aim", aimPos, Color.cyan, "AIM");
+
+            var wObj = weaponIK.CurrentWeaponObject;
+            if (wObj != null && _currentWeapon != null)
+            {
+                ResolveWeaponAxes(wObj.transform, out Vector3 dbgBlade, out Vector3 dbgEdge);
+                CombatDebugMarkers.SetPersistent("blade",
+                    wObj.transform.position + wObj.transform.TransformDirection(dbgBlade) * 0.8f,
+                    Color.magenta, "BLADE");
+                if (dbgEdge.sqrMagnitude > 0.0001f)
+                    CombatDebugMarkers.SetPersistent("edge",
+                        wObj.transform.position + wObj.transform.TransformDirection(dbgEdge) * 0.8f,
+                        Color.blue, "EDGE");
+                else
+                    CombatDebugMarkers.RemovePersistent("edge");
+            }
+        }
+        else
+        {
+            CombatDebugMarkers.RemovePersistent("aim");
+            CombatDebugMarkers.RemovePersistent("blade");
+            CombatDebugMarkers.RemovePersistent("edge");
+        }
+    }
+
+    /// <summary>
+    /// Оси оружия в его локальном пространстве.
+    /// Если на префабе есть дочерний «BladeEdge» — ось клинка берётся из
+    /// отрезка RightGrip→BladeEdge, ось кромки — из BladeEdge.right (+X).
+    /// Иначе fallback: bladeLocalDirection из WeaponData, кромка отсутствует.
+    /// </summary>
+    private void ResolveWeaponAxes(Transform wt, out Vector3 bladeLocal, out Vector3 edgeLocal)
+    {
+        bladeLocal = _currentWeapon.bladeLocalDirection;
+        if (bladeLocal.sqrMagnitude < 0.0001f) bladeLocal = Vector3.up;
+        bladeLocal.Normalize();
+        edgeLocal = Vector3.zero;
+
+        Transform edge = wt.Find("BladeEdge");
+        if (edge == null) return;
+
+        Transform grip = wt.Find("RightGrip");
+        if (grip != null)
+        {
+            Vector3 g = wt.InverseTransformPoint(grip.position);
+            Vector3 e = wt.InverseTransformPoint(edge.position);
+            Vector3 axis = e - g;
+            if (axis.sqrMagnitude > 0.0001f) bladeLocal = axis.normalized;
+        }
+
+        edgeLocal = wt.InverseTransformDirection(edge.right);
+        if (edgeLocal.sqrMagnitude > 0.0001f) edgeLocal.Normalize();
+        else edgeLocal = Vector3.zero;
+    }
+
+    /// <summary>
+    /// Процедурная доводка оружия к цели в окне импакта.
+    /// Thrust: ось клинка (bladeLocalDirection) целится в AimPoint.
+    /// Slash: клинок доводится перпендикулярно радиусу к цели — дуга проходит через AimPoint.
+    /// </summary>
+    private void UpdateWeaponAim()
+    {
+        if (_currentAttack == null || _currentWeight < 0.01f) return;
+        if (weaponIK == null || weaponIK.CurrentPose != WeaponIKController.WeaponPose.Attack) return;
+
+        var weaponObj = weaponIK.CurrentWeaponObject;
+        if (weaponObj == null || _currentWeapon == null) return;
+
+        Transform wt = weaponObj.transform;
+        ResolveWeaponAxes(wt, out Vector3 bladeLocal, out Vector3 edgeLocal);
+
+        Vector3 aimPoint = _weaponAimTarget != null ? _weaponAimTarget.position : _aiming.AimPoint;
+
+        Vector3 bladeWorld = wt.TransformDirection(bladeLocal).normalized;
+        Vector3 toAim = aimPoint - wt.position;
+        if (toAim.sqrMagnitude < 0.04f) return; // слишком близко — не дёргаем оружие
+
+        Vector3 desiredBladeDir;
+        Vector3 flatToAim = toAim; flatToAim.y = 0f;
+        Vector3 flatToAimDir = flatToAim.sqrMagnitude > 0.01f ? flatToAim.normalized : toAim.normalized;
+
+        if (_currentAttack.type == MeleeAttackType.Thrust)
+        {
+            desiredBladeDir = toAim.normalized;
+        }
+        else if (_currentAttack.bladeAimMode == BladeAimMode.Direct)
+        {
+            // Рубка/удар сверху: ось клинка целится в точку прицела напрямую
+            desiredBladeDir = toAim.normalized;
+        }
+        else
+        {
+            // Slash Tangent: клинок перпендикулярен радиусу на цель (дуга через AimPoint)
+            if (flatToAim.sqrMagnitude < 0.01f) return;
+            desiredBladeDir = Vector3.Cross(Vector3.up, flatToAimDir);
+            // Выбираем знак, ближайший к текущему клинку, чтобы не было разворота на 180°
+            if (Vector3.Dot(bladeWorld, desiredBladeDir) < 0f) desiredBladeDir = -desiredBladeDir;
+        }
+
+        float windowW = ComputeWeaponAimWindow(_currentAttack);
+        float w = _currentWeight * _currentAttack.weaponAimWeight * windowW;
+        if (w < 0.01f) return;
+
+        // Шаг 1: минимальная дуга оси клинка (как раньше)
+        Quaternion deltaBlade = Quaternion.FromToRotation(bladeWorld, desiredBladeDir);
+        Quaternion delta = deltaBlade;
+
+        // Шаг 2: доводка кромки — roll вокруг оси клинка.
+        // Желаемая кромка: направление на цель, спроецированное перпендикулярно оси.
+        // edgeAimWeight смешивает roll: 0 — только ось, 1 — кромка точно на цель.
+        float edgeWeight = _currentAttack.edgeAimWeight;
+        if (edgeWeight > 0.001f && edgeLocal.sqrMagnitude > 0.0001f)
+        {
+            Vector3 edgeWorld = wt.TransformDirection(edgeLocal).normalized;
+            Vector3 edgeAfter = (deltaBlade * edgeWorld).normalized;
+
+            // Желаемое направление кромки по режиму атаки
+            Vector3 edgeTarget;
+            switch (_currentAttack.edgeMode)
+            {
+                case EdgeAimMode.Forward: edgeTarget = flatToAimDir; break;
+                case EdgeAimMode.Down:    edgeTarget = Vector3.down; break;
+                case EdgeAimMode.Up:      edgeTarget = Vector3.up; break;
+                default:                  edgeTarget = toAim.normalized; break;
+            }
+
+            Vector3 e1 = Vector3.ProjectOnPlane(edgeAfter, desiredBladeDir);
+            Vector3 e2 = Vector3.ProjectOnPlane(edgeTarget, desiredBladeDir);
+            if (e1.sqrMagnitude > 0.001f && e2.sqrMagnitude > 0.001f)
+            {
+                e1.Normalize();
+                e2.Normalize();
+                float roll = Vector3.SignedAngle(e1, e2, desiredBladeDir);
+                delta = Quaternion.AngleAxis(roll * edgeWeight, desiredBladeDir) * deltaBlade;
+            }
+        }
+
+        // Клэмп по углу: длинное оружие не должно выворачиваться целиком
+        float aimAngle = Quaternion.Angle(Quaternion.identity, delta);
+        float maxAngle = _currentAttack.maxWeaponAimAngle;
+        if (aimAngle > maxAngle && aimAngle > 0.01f)
+            w *= maxAngle / aimAngle;
+        if (w < 0.01f) return;
+
+        Transform grip = wt.Find("RightGrip");
+        Vector3 pivot = grip != null ? grip.position : wt.position;
+
+        wt.rotation = Quaternion.Slerp(wt.rotation, delta * wt.rotation, w);
+
+        if (grip != null)
+        {
+            // Поворот сдвинул хват — возвращаем его в исходную точку
+            wt.position += pivot - grip.position;
+        }
+
+        if (drawDebug)
+        {
+            Debug.DrawRay(wt.position, bladeWorld * 0.8f, Color.magenta);
+            Debug.DrawRay(wt.position, desiredBladeDir * 0.8f, Color.cyan);
+            Debug.DrawLine(wt.position, aimPoint, Color.white);
+        }
+    }
+
+    /// <summary>Окно импакта для доводки оружия: Thrust — своё окно, Slash — своё.</summary>
+    private float ComputeWeaponAimWindow(AttackDefinition a)
+    {
+        if (a.type == MeleeAttackType.Thrust)
+            return ComputeThrustWeight(a, _attackProgress);
+
+        const float ramp = 0.1f;
+        float t = _attackProgress;
+        if (t < a.slashImpactStart - ramp) return 0f;
+        if (t < a.slashImpactStart)
+            return Mathf.SmoothStep(0f, 1f, (t - (a.slashImpactStart - ramp)) / ramp);
+        if (t < a.slashImpactEnd) return 1f;
+        if (t < a.slashImpactEnd + ramp)
+            return Mathf.SmoothStep(1f, 0f, (t - a.slashImpactEnd) / ramp);
+        return 0f;
     }
 
     private void OnAnimatorIK(int layerIndex)
     {
+        // IK pass включён на нескольких слоях (Base/Under body/Upper body) —
+        // OnAnimatorIK вызывается для каждого, а SetBoneLocalRotation применяет
+        // дельту к уже изменённой позе → pitch компаундился бы 3 раза за кадр.
+        // Вся IK-логика выполняется один раз — на базовом слое.
+        if (layerIndex != 0) return;
+
         if (_currentWeapon == null || _aiming == null) return;
 
         var weaponObj = weaponIK != null ? weaponIK.CurrentWeaponObject : null;
@@ -133,21 +330,18 @@ public class AimIKController : MonoBehaviour
             else if (_currentAttack.type == MeleeAttackType.Thrust)
                 ApplyThrustBodyAim();
         }
-
-        // ─── Левая рука в Idle (TwoHanded) ───
-        if (_currentWeapon.handling == WeaponHandling.BothHands
-            && !isAttacking && leftHandWeight > 0.01f && _currentWeight > 0.01f)
+        else
         {
-            Transform leftGrip = weaponObj.transform.Find("LeftGrip");
-            if (leftGrip != null)
-            {
-                float w = _currentWeight * leftHandWeight;
-                _animator.SetIKPositionWeight(AvatarIKGoal.LeftHand, w);
-                _animator.SetIKRotationWeight(AvatarIKGoal.LeftHand, w);
-                _animator.SetIKPosition(AvatarIKGoal.LeftHand, leftGrip.position);
-                _animator.SetIKRotation(AvatarIKGoal.LeftHand, leftGrip.rotation);
-            }
+            // Вне атаки сглаженный pitch возвращаем к нулю,
+            // чтобы следующий замах не начинался с устаревшего наклона
+            _smoothedPitchDeg = Mathf.Lerp(_smoothedPitchDeg, 0f, Time.deltaTime * 10f);
+            _pitchSmoothVelocity = 0f;
         }
+
+        // Левая рука двуручного оружия IK'ится Rigging-констрейнтами
+        // (TwoBoneIKConstraint в WeaponIKController) — отдельный AvatarIK здесь
+        // конфликтовал с ними: оба солвера тянули руку к одной точке
+        // с разными поворотами → «сломанные» руки после атаки.
     }
 
     /// <summary>
@@ -186,6 +380,12 @@ public class AimIKController : MonoBehaviour
         // pitch > 0 → цель выше; pitch < 0 → цель ниже
         float pitchDeg = Mathf.Atan2(toAim.y, horizontalDist) * Mathf.Rad2Deg;
         pitchDeg = Mathf.Clamp(pitchDeg, -50f, 50f);
+
+        // Сглаживание: AimPoint прыгает между поверхностями прицеливания
+        // (hitbox врага / стена / заморозка на уровне глаз) — сырой pitch
+        // дёргал бы корпус рывками. SmoothDamp держит наклон инерционным.
+        _smoothedPitchDeg = Mathf.SmoothDamp(_smoothedPitchDeg, pitchDeg,
+            ref _pitchSmoothVelocity, bodyAimSmoothTime);
 
         // Ось — горизонтальный «right» персонажа (перпендикуляр к model.forward)
         Vector3 modelFwd = characterRotator != null ? characterRotator.rotationModel.forward : transform.forward;
@@ -229,13 +429,13 @@ public class AimIKController : MonoBehaviour
             Debug.DrawRay(aimPoint + Vector3.left * 0.3f, Vector3.right * 0.6f, crossColor);
             Debug.DrawRay(aimPoint + Vector3.back * 0.3f, Vector3.forward * 0.6f, crossColor);
             
-            Debug.Log($"[{logPrefix}] Pitch: {pitchDeg:F2}°, HorizDist: {horizontalDist:F2}m, ToAimY: {toAim.y:F2}m, Weight: {w:F2}, AimPoint: {aimPoint}");
+            Debug.Log($"[{logPrefix}] Pitch: {_smoothedPitchDeg:F2}° (raw {pitchDeg:F2}°), HorizDist: {horizontalDist:F2}m, ToAimY: {toAim.y:F2}m, Weight: {w:F2}, AimPoint: {aimPoint}");
         }
 
         // Распределить наклон по цепочке костей
-        ApplyWorldPitchDelta(HumanBodyBones.Spine, pitchDeg * 0.5f, rightAxis, w);
-        ApplyWorldPitchDelta(HumanBodyBones.Chest, pitchDeg * 0.4f, rightAxis, w);
-        ApplyWorldPitchDelta(HumanBodyBones.UpperChest, pitchDeg * 0.3f, rightAxis, w);
+        ApplyWorldPitchDelta(HumanBodyBones.Spine, _smoothedPitchDeg * 0.5f, rightAxis, w);
+        ApplyWorldPitchDelta(HumanBodyBones.Chest, _smoothedPitchDeg * 0.4f, rightAxis, w);
+        ApplyWorldPitchDelta(HumanBodyBones.UpperChest, _smoothedPitchDeg * 0.3f, rightAxis, w);
     }
 
     /// <summary>Поворот кости вокруг МИРОВОЙ оси на angleDeg, с блендом по weight.</summary>

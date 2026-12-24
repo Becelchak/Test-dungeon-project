@@ -34,6 +34,9 @@ public class AimingService : BaseService, IAimingService
     /// </summary>
     public bool IsEyeLevelAim { get; private set; }
 
+    /// <summary>NpcHitbox под курсором — определяет зону попадания по прицелу.</summary>
+    public NpcHitbox AimedHitbox { get; private set; }
+
     protected override System.Type GetServiceType() => typeof(IAimingService);
 
     private void Start()
@@ -74,6 +77,7 @@ public class AimingService : BaseService, IAimingService
 
         HasTarget = false;
         IsEyeLevelAim = false;
+        AimedHitbox = null;
         AimPoint = ray.origin + ray.direction * maxDistance;
         bool aimedAtTarget = false;
         bool hasGeometryHit = hits.Length > 0 || ignoredHits.Length > 0;
@@ -83,11 +87,13 @@ public class AimingService : BaseService, IAimingService
         {
             if (hit.transform.root == playerTransform.root) continue;
 
-            if (hit.collider.GetComponent<NpcHitbox>() != null)
+            var hitbox = hit.collider.GetComponent<NpcHitbox>();
+            if (hitbox != null)
             {
                 AimPoint = hit.point;
                 HasTarget = true;
                 aimedAtTarget = true;
+                AimedHitbox = hitbox;
                 break;
             }
         }

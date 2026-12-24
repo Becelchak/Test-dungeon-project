@@ -1,7 +1,7 @@
 ﻿{
   "weaponId": "sword_01",
   "damage": 17.5,
-  "range": 1.25,
+  "range": 2.35,
   "attackDuration": 1.7,
   "perfectBlockWindow": 0.1,
   "blockDamageReduction": 0.12,

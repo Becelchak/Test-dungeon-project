@@ -15,5 +15,12 @@ MonoBehaviour:
   branchId: convict
   displayName: "\u041A\u0430\u0442\u043E\u0440\u0436\u043D\u0438\u043A"
   description: 
+  icon: {fileID: 0}
   branch: 7
-  nodeIds: []
+  nodeIds:
+  - callousedhands
+  - familysaving
+  - gravedigger
+  - peasantlevy
+  - ratlike
+  - simpleton

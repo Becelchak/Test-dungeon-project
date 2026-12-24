@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackDefinition
   clip: {fileID: 7400000, guid: 474fb88c4064eff4fa186baa2e8ece05, type: 2}
   type: 0
+  thrustImpactStart: 0
+  thrustImpactEnd: 0.05
+  thrustWeightRamp: 0.05
   slashBodyAimWeight: 0.5
-  thrustImpactStart: 0.2
-  thrustImpactEnd: 0.95
-  thrustWeightRamp: 0.5
+  slashImpactStart: 0.38
+  slashImpactEnd: 0.8
+  hitArcAngle: 110
+  weaponAimWeight: 0.7
+  maxWeaponAimAngle: 60
+  edgeAimWeight: 0.675
+  bladeAimMode: 1
+  edgeMode: 2

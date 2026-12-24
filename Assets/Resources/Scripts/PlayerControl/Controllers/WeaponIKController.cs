@@ -1,5 +1,6 @@
 ﻿using UnityEngine.Animations.Rigging;
 using UnityEngine;
+using System.Collections;
 using System.Linq;
 
 public class WeaponIKController : MonoBehaviour
@@ -152,7 +153,16 @@ public class WeaponIKController : MonoBehaviour
                 _currentWeaponObject.transform.SetParent(desiredParent, worldPositionStays: true);
         }
 
-        ApplyWeaponTransform(_currentWeaponObject.transform, useCombatPose);
+        // Плавный возврат в Idle после атаки — оружие доезжает до idle-оффсета
+        // за idleReturnDuration вместо мгновенного снапа (дёргалось в руке).
+        // Parry/Block остаются мгновенными — боевые реакции не должны лагать.
+        // У двуручного оружия при выходе из атаки меняется РОДИТЕЛЬ
+        // (рука → бедро), и lerp локального трансформа в новом пространстве
+        // рассинхронизирует IK-цели с видимым оружием — поэтому для BothHands
+        // поза применяется мгновенно, как в блоке (проверенный рабочий путь).
+        bool smoothReturn = !instantly && _currentPose == WeaponPose.Idle
+            && _currentWeaponData.handling != WeaponHandling.BothHands;
+        ApplyWeaponTransform(_currentWeaponObject.transform, _currentPose, smoothReturn);
 
         if (rigBuilder != null) rigBuilder.Build();
 
@@ -160,23 +170,114 @@ public class WeaponIKController : MonoBehaviour
         SetIKWeights(rightWeight, leftWeight, instantly);
     }
 
-    private void ApplyWeaponTransform(Transform weaponTransform, bool useCombatPose)
+    private void ApplyWeaponTransform(Transform weaponTransform, WeaponPose pose, bool smooth = false)
     {
         if (weaponTransform == null || _currentWeaponData == null) return;
 
+        GetWeaponPoseTarget(pose, out Vector3 targetPos, out Quaternion targetRot);
+
+        if (smooth)
+            StartWeaponPoseTransition(weaponTransform, targetPos, targetRot);
+        else
+        {
+            weaponTransform.localPosition = targetPos;
+            weaponTransform.localRotation = targetRot;
+        }
+    }
+
+    /// <summary>Вычисляет локальные оффсеты позы (idle/combat/block) с учётом активной стойки.</summary>
+    private void GetWeaponPoseTarget(WeaponPose pose, out Vector3 localPos, out Quaternion localRot)
+    {
         // Стойка может переопределять позу оружия (WeaponStance.overrideWeaponPose)
         var stance = _equipment?.ActiveStance;
         bool useStancePose = stance != null && stance.overrideWeaponPose;
+        bool isBothHands = _currentWeaponData.handling == WeaponHandling.BothHands;
+        bool combatPose = pose == WeaponPose.Attack
+            || (isBothHands && (pose == WeaponPose.Block || pose == WeaponPose.Parry));
 
-        Vector3 targetPos = useCombatPose
+        // Отдельная поза для блока — для оружия с «неправильной» осью клинка
+        // (модель смотрит по Y, а не по Z): без неё меч в блоке переворачивается.
+        if (pose == WeaponPose.Block)
+        {
+            if (stance != null && stance.overrideWeaponPose && stance.useBlockWeaponPose)
+            {
+                localPos = stance.weaponHolderBlockOffset;
+                localRot = Quaternion.Euler(stance.weaponHolderBlockRotationOffsetEuler);
+                return;
+            }
+            if (_currentWeaponData.useBlockWeaponPose)
+            {
+                localPos = _currentWeaponData.weaponHolderBlockOffset;
+                localRot = Quaternion.Euler(_currentWeaponData.weaponHolderBlockRotationOffsetEuler);
+                return;
+            }
+        }
+
+        localPos = combatPose
             ? (useStancePose ? stance.weaponHolderAttackOffset : _currentWeaponData.weaponHolderAttackOffset)
             : (useStancePose ? stance.weaponHolderOffset : _currentWeaponData.weaponHolderOffset);
-        Quaternion targetRot = Quaternion.Euler(useCombatPose
+        localRot = Quaternion.Euler(combatPose
             ? (useStancePose ? stance.weaponHolderAttackRotationOffsetEuler : _currentWeaponData.weaponHolderAttackRotationOffsetEuler)
             : (useStancePose ? stance.weaponHolderRotationOffsetEuler : _currentWeaponData.weaponHolderRotationOffsetEuler));
+    }
 
-        weaponTransform.localPosition = targetPos;
-        weaponTransform.localRotation = targetRot;
+    /// <summary>
+    /// Ранний возврат оружия к idle-оффсетам — вызывается из PlayerAttackState
+    /// сразу после окна импакта. Оружие «садится» в руку во время follow-through
+    /// анимации, не дожидаясь конца клипа.
+    /// _currentPose не меняется: IK-веса и родитель остаются боевыми до Exit.
+    /// </summary>
+    public void BeginIdleReturn()
+    {
+        if (_currentWeaponObject == null || _currentWeaponData == null) return;
+        if (_currentPose == WeaponPose.Idle) return;
+        if (_transitionCoroutine != null) return; // возврат уже идёт
+
+        // У двуручного оружия в idle другой родитель (weaponIdleParent) —
+        // локальные оси в руке не совпадают с idle-оффсетами.
+        // Ранний возврат для него сделает Exit → SetPose(Idle).
+        if (_currentWeaponData.handling == WeaponHandling.BothHands && weaponIdleParent != null) return;
+
+        GetWeaponPoseTarget(WeaponPose.Idle, out Vector3 pos, out Quaternion rot);
+        _transitionCoroutine = StartCoroutine(WeaponPoseTransition(_currentWeaponObject.transform, pos, rot));
+    }
+
+    /// <summary>
+    /// Плавный переход локального трансформа оружия к целевой позе.
+    /// Используется для возврата в Idle: оружие «доезжает» до оффсета
+    /// в руке за idleReturnDuration вместо видимого рывка.
+    /// </summary>
+    private void StartWeaponPoseTransition(Transform weaponTransform, Vector3 targetPos, Quaternion targetRot)
+    {
+        if (_transitionCoroutine != null) StopCoroutine(_transitionCoroutine);
+        _transitionCoroutine = StartCoroutine(WeaponPoseTransition(weaponTransform, targetPos, targetRot));
+    }
+
+    private IEnumerator WeaponPoseTransition(Transform weaponTransform, Vector3 targetPos, Quaternion targetRot)
+    {
+        Vector3 fromPos = weaponTransform.localPosition;
+        Quaternion fromRot = weaponTransform.localRotation;
+        float duration = Mathf.Max(0.01f, idleReturnDuration);
+        float t = 0f;
+
+        while (t < duration)
+        {
+            // Оружие могло быть уничтожено/сменено — прерываемся
+            if (weaponTransform == null) yield break;
+
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / duration));
+            weaponTransform.localPosition = Vector3.LerpUnclamped(fromPos, targetPos, k);
+            weaponTransform.localRotation = Quaternion.SlerpUnclamped(fromRot, targetRot, k);
+            yield return null;
+        }
+
+        if (weaponTransform != null)
+        {
+            weaponTransform.localPosition = targetPos;
+            weaponTransform.localRotation = targetRot;
+        }
+        _transitionCoroutine = null;
     }
 
     private void OnCombatStyleChanged()
@@ -220,6 +321,11 @@ public class WeaponIKController : MonoBehaviour
         _currentWeaponObject = Instantiate(weapon.weaponPrefab, targetHolder);
         _currentWeaponObject.transform.localPosition = weapon.weaponHolderOffset;
         _currentWeaponObject.transform.localRotation = Quaternion.Euler(weapon.weaponHolderRotationOffsetEuler);
+
+        // Урон персонажам наносит rule-based resolver (PlayerCombatService.BeginMeleeSwing),
+        // коллайдер оружия остаётся только для поверхностей уровня
+        foreach (var src in _currentWeaponObject.GetComponentsInChildren<WeaponDamageSource>(true))
+            src.affectsCharacters = false;
 
         Transform rightGripTransform = _currentWeaponObject.transform.Find("RightGrip");
         Transform leftGripTransform = _currentWeaponObject.transform.Find("LeftGrip");

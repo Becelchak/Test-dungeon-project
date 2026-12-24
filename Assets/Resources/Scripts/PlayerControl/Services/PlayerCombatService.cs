@@ -1,13 +1,15 @@
 ﻿using EventBusSystem;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
-using static Unity.VisualScripting.Member;
 
 /// <summary>
 /// Реализация боевого сервиса игрока. Управляет блоком, идеальным блоком и получением урона.
 /// </summary>
 public class PlayerCombatService : BaseService, IPlayerCombatService
 {
+    [SerializeField] private bool isDebug;
+    public bool IsDebug => isDebug;
     public bool IsBlocking { get; private set; }
     public float BlockStartTime { get; private set; }
 
@@ -21,6 +23,17 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
     // Сгорает при первой же атаке (без таймера).
     private bool _parryRipostePending;
     private bool _perfectBlockRipostePending;
+
+    // ---- Rule-based melee swing (заменяет коллайдер оружия для персонажей) ----
+    private AttackDefinition _swingAttack;
+    private WeaponData _swingWeapon;
+    private float _swingBaseDamage;
+    private DamageType _swingDamageType;
+    private float _swingRange;
+    private float _swingArcDeg;
+    private readonly HashSet<IDamageable> _swingHitTargets = new HashSet<IDamageable>();
+    private readonly HashSet<HittableSurface> _swingHitSurfaces = new HashSet<HittableSurface>();
+    private readonly Collider[] _swingHitBuffer = new Collider[32];
 
     private IPlayerProfileService _profileService;
     private IEquipmentService _equipmentService;
@@ -238,53 +251,74 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
     public void SetWeaponDamageSource(bool isAttack, bool isWeakAttack = false)
     {
         var source = WeaponIK?.CurrentWeaponDamageSource;
-        var playerStats = CharacterStatsCalculator.CurrentStats;
-        source.BaseDamage = playerStats.AttackDamage;
         if (source == null)
         {
             Debug.LogWarning("[PlayerCombatService] Не найден WeaponDamageSource на текущем runtime-оружии. Убедись, что на префабе оружия есть компонент WeaponDamageSource с триггер-коллайдером.");
             return;
         }
 
-        var weapon = EquipmentService.CurrentWeapon;
-        float multiplier = 1f + playerStats.OutgoingDamagePercent;
-        switch (weapon.handling)
-        {
-            case WeaponHandling.RightHand:
-            case WeaponHandling.LeftHand:
-                source.BaseDamage += playerStats.OneHandDamage;
-                break;
-            case WeaponHandling.BothHands:
-                source.BaseDamage += playerStats.TwoHandDamage;
-                break;
-            case WeaponHandling.OffHand:
-                // Безоружным?
-                //source.BaseDamage += playerStats.TrowDamage;
-                break;
-        }
-        // Метательное оружие (навык Deathgrip): бонусный урон броска (TrowDamage — доля, напр. +0.20)
-        if (weapon != null && weapon.isThrowable)
-            multiplier += playerStats.TrowDamage;
-        // Тип урона от активной боевой стойки (если у оружия есть стойки)
-        var stance = EquipmentService?.ActiveStance;
-        if (stance != null)
-            source.DamageType = stance.damageType;
+        ComputeMeleeDamage(EquipmentService?.CurrentWeapon, isWeakAttack,
+            out float baseDamage, out DamageType damageType);
+        source.BaseDamage = baseDamage;
+        source.DamageType = damageType;
 
-        switch (source.DamageType)
+        if (isAttack)
+            source.ResetHits();
+
+        source.IsActive = isAttack;
+    }
+
+    /// <summary>
+    /// Расчёт исходящего урона игрока: статы, тип оружия, стойка, тип урона,
+    /// слабая атака, метательное оружие и riposte-бонус (Nemesis).
+    /// Riposte-бонус сгорает при каждом вызове — вызывать ровно один раз на замах.
+    /// </summary>
+    private void ComputeMeleeDamage(WeaponData weapon, bool isWeakAttack,
+        out float baseDamage, out DamageType damageType)
+    {
+        var playerStats = CharacterStatsCalculator?.CurrentStats;
+        baseDamage = playerStats != null ? playerStats.AttackDamage : 0f;
+        damageType = DamageType.True;
+        float multiplier = playerStats != null ? 1f + playerStats.OutgoingDamagePercent : 1f;
+
+        if (weapon != null)
         {
-            case DamageType.Slashing:
-                multiplier += playerStats.SlashDamageModifier;
-                break;
-            case DamageType.Piercing:
-                multiplier += playerStats.PierceDamageModifier;
-                break;
-            case DamageType.Blunt:
-                multiplier += playerStats.BluntDamageModifier;
-                break;
+            switch (weapon.handling)
+            {
+                case WeaponHandling.RightHand:
+                case WeaponHandling.LeftHand:
+                    if (playerStats != null) baseDamage += playerStats.OneHandDamage;
+                    break;
+                case WeaponHandling.BothHands:
+                    if (playerStats != null) baseDamage += playerStats.TwoHandDamage;
+                    break;
+                case WeaponHandling.OffHand:
+                    break;
+            }
+            // Метательное оружие (навык Deathgrip): бонусный урон броска (TrowDamage — доля, напр. +0.20)
+            if (weapon.isThrowable && playerStats != null)
+                multiplier += playerStats.TrowDamage;
+            // Тип урона от активной боевой стойки (если у оружия есть стойки)
+            var stance = EquipmentService?.ActiveStance;
+            if (stance != null)
+                damageType = stance.damageType;
         }
-        if (weapon != null && weapon.Stats != null)
+
+        if (playerStats != null)
         {
-            if (isWeakAttack)
+            switch (damageType)
+            {
+                case DamageType.Slashing:
+                    multiplier += playerStats.SlashDamageModifier;
+                    break;
+                case DamageType.Piercing:
+                    multiplier += playerStats.PierceDamageModifier;
+                    break;
+                case DamageType.Blunt:
+                    multiplier += playerStats.BluntDamageModifier;
+                    break;
+            }
+            if (isWeakAttack && weapon != null && weapon.Stats != null)
             {
                 // LowStaminaOutgoingDamagePercent — доля снимаемого штрафа слабой атаки
                 // (навык CorrectMove: -0.25 → штраф 50% снижается до 37.5%, итог 62.5% урона)
@@ -292,18 +326,206 @@ public class PlayerCombatService : BaseService, IPlayerCombatService
                 float relief = Mathf.Clamp01(-playerStats.LowStaminaOutgoingDamagePercent);
                 multiplier *= weakMult + (1f - weakMult) * relief;
             }
+            // Nemesis: атака после парирования ×2, после идеального блока ×2.5.
+            // Бонус одноразовый — сгорает на этой атаке.
+            multiplier *= ConsumeRiposteMultiplier();
+            baseDamage = baseDamage * multiplier + playerStats.OutgoingDamageFlat;
         }
+    }
 
-        if (isAttack)
-            source.ResetHits();
+    /// <summary>
+    /// Начало замаха: считает урон один раз, запоминает параметры атаки
+    /// и включает коллайдер оружия только для поверхностей уровня.
+    /// </summary>
+    public void BeginMeleeSwing(AttackDefinition attack, WeaponData weapon, bool isWeakAttack)
+    {
+        _swingAttack = attack;
+        _swingWeapon = weapon;
+        _swingHitTargets.Clear();
+        _swingHitSurfaces.Clear();
+        ComputeMeleeDamage(weapon, isWeakAttack, out _swingBaseDamage, out _swingDamageType);
+        _swingRange = weapon?.Stats?.range ?? 2f;
+        _swingArcDeg = attack != null ? attack.hitArcAngle : 120f;
 
-        source.IsActive = isAttack;
+        // Коллайдер оружия не активируется: и персонажи, и поверхности уровня
+        // обрабатываются rule-based проверкой в окне импакта (UpdateMeleeSwing)
 
-        // Nemesis: атака после парирования ×2, после идеального блока ×2.5.
-        // Бонус одноразовый — сгорает на этой атаке.
-        multiplier *= ConsumeRiposteMultiplier();
+        var pos = WeaponIK != null ? WeaponIK.transform.position : transform.position;
+        var aiming = ServiceLocator.Instance.GetService<IAimingService>();
+        Vector3 dir = aiming != null ? aiming.AimDirection : (WeaponIK != null ? WeaponIK.transform.forward : transform.forward);
+        CombatDebugMarkers.SetSwingZone(pos + Vector3.up * 0.9f, _swingRange, _swingArcDeg, dir);
+    }
 
-        source.BaseDamage = source.BaseDamage * multiplier + playerStats.OutgoingDamageFlat;
+    /// <summary>
+    /// Тикает каждый кадр атаки с нормализованным прогрессом клипа (0..1).
+    /// В окне импакта проверяет попадания по правилу: радиус + дуга + приоритет хитбокса.
+    /// </summary>
+    public void UpdateMeleeSwing(float normalizedProgress)
+    {
+        if (_swingAttack == null) return;
+        if (!IsInImpactWindow(_swingAttack, normalizedProgress)) return;
+        DoMeleeHitCheck();
+    }
+
+    /// <summary>Конец замаха: сброс состояния и отладочной зоны.</summary>
+    public void EndMeleeSwing()
+    {
+        _swingAttack = null;
+        _swingWeapon = null;
+        _swingHitTargets.Clear();
+        _swingHitSurfaces.Clear();
+        CombatDebugMarkers.ClearSwingZone();
+
+        var source = WeaponIK?.CurrentWeaponDamageSource;
+        if (source != null) source.IsActive = false;
+    }
+
+    private static bool IsInImpactWindow(AttackDefinition attack, float t)
+    {
+        float start, end;
+        if (attack.type == MeleeAttackType.Thrust)
+        {
+            start = attack.thrustImpactStart;
+            end = attack.thrustImpactEnd;
+        }
+        else
+        {
+            start = attack.slashImpactStart;
+            end = attack.slashImpactEnd;
+        }
+        return t >= start && t <= end;
+    }
+
+    /// <summary>
+    /// Проверка попаданий в окне импакта: OverlapSphere радиуса оружия,
+    /// фильтр по дистанции и дуге от направления прицела, приоритет хитбокса —
+    /// прицеленный > торс (неточный прицел) > первый найденный.
+    /// </summary>
+    private void DoMeleeHitCheck()
+    {
+        var weaponIK = WeaponIK;
+        if (weaponIK == null) return;
+
+        Vector3 pos = weaponIK.transform.position;
+        var aiming = ServiceLocator.Instance.GetService<IAimingService>();
+
+        Vector3 aimDir = aiming != null ? aiming.AimDirection : weaponIK.transform.forward;
+        aimDir.y = 0f;
+        if (aimDir.sqrMagnitude < 0.001f) aimDir = weaponIK.transform.forward;
+        aimDir.Normalize();
+
+        Vector3 center = pos + Vector3.up * 0.9f;
+        int count = Physics.OverlapSphereNonAlloc(center, _swingRange, _swingHitBuffer,
+            ~0, QueryTriggerInteraction.Collide);
+        Transform playerRoot = weaponIK.transform.root;
+        Vector3 aimPoint = aiming != null ? aiming.AimPoint : (pos + aimDir * _swingRange);
+        float maxDist = _swingRange + 0.2f;
+        float halfArc = _swingArcDeg * 0.5f;
+
+        for (int i = 0; i < count; i++)
+        {
+            var col = _swingHitBuffer[i];
+            if (col == null) continue;
+
+            // --- Персонажи (IDamageable): урон по правилу радиус+дуга+хитбокс ---
+            var target = col.GetComponentInParent<IDamageable>();
+            if (target != null && target.IsAlive)
+            {
+                Transform t = target.Transform;
+                bool isSelf = t == playerRoot || t.IsChildOf(playerRoot) || playerRoot.IsChildOf(t);
+                if (!isSelf && !_swingHitTargets.Contains(target))
+                {
+                    Vector3 toTarget = t.position - pos;
+                    toTarget.y = 0f;
+                    float dist = toTarget.magnitude;
+                    bool inArc = _swingArcDeg >= 359f
+                        || (dist > 0.001f && Vector3.Angle(aimDir, toTarget / dist) <= halfArc);
+                    if (dist >= 0.001f && dist <= maxDist && inArc)
+                    {
+                        NpcHitbox hitbox = ResolveHitbox(target, aiming?.AimedHitbox, aimPoint);
+                        Collider hbCol = hitbox != null ? hitbox.GetComponent<Collider>() : null;
+                        Vector3 hitPoint = hbCol != null ? hbCol.ClosestPoint(aimPoint) : t.position + Vector3.up * 0.9f;
+
+                        float hitMult = (hitbox != null ? hitbox.DamageMultiplier : 1f) * GetMeleeFalloff(_swingHitTargets.Count + 1);
+
+                        var info = new DamageInfo
+                        {
+                            BaseDamage = _swingBaseDamage,
+                            DamageMultiplier = hitMult,
+                            DamageType = _swingDamageType,
+                            Attacker = playerRoot,
+                            HitboxType = hitbox != null ? hitbox.HitboxType : HitboxType.Torso,
+                            HitPoint = hitPoint,
+                        };
+                        target.ApplyDamage(info);
+                        _swingHitTargets.Add(target);
+
+                        // Звук попадания — тот же cue-id, что был в WeaponDamageSource
+                        AudioService?.PlayAt("combat_hit", hitPoint);
+
+                        CombatDebugMarkers.AddHit(hitPoint, Color.red,
+                            $"HIT {target.Transform.name} | {_swingBaseDamage * hitMult:F0} {_swingDamageType} | {(hitbox != null ? hitbox.HitboxType.ToString() : "?")} | {target.Transform.name}");
+                    }
+                }
+                continue; // у damageable-коллайдера поверхность не проверяем
+            }
+
+            // --- Поверхности уровня (HittableSurface): тот же rule-based проход ---
+            // Трубы, столы, ящики и пр. — один взмах = один удар по объекту.
+            var surface = col.GetComponentInParent<HittableSurface>();
+            if (surface == null) continue;
+            if (surface.transform.IsChildOf(playerRoot)) continue;
+            if (_swingHitSurfaces.Contains(surface)) continue;
+
+            // Контрольная точка и маркер — от ПРИЦЕЛА (как у NPC-хитбоксов):
+            // ближайшая точка коллайдера к AimPoint. Поверхность в зоне замаха
+            // получает удар, а метка ложится туда, куда смотрел игрок.
+            Vector3 surfPoint = col.ClosestPoint(aimPoint);
+            Vector3 toSurf = surfPoint - pos;
+            toSurf.y = 0f;
+            float surfDist = toSurf.magnitude;
+            if (surfDist < 0.001f || surfDist > maxDist) continue;
+            if (_swingArcDeg < 359f && Vector3.Angle(aimDir, toSurf / surfDist) > halfArc) continue;
+
+            _swingHitSurfaces.Add(surface);
+            AudioService?.PlayAt(surface.ResolveCueId(), surfPoint);
+            CombatDebugMarkers.AddHit(surfPoint, new Color(0.6f, 0.6f, 0.6f),
+                $"SURFACE {surface.name}");
+        }
+    }
+
+    /// <summary>
+    /// Выбор хитбокса цели: прицеленный NpcHitbox этой цели > торс > первый.
+    /// Неточный прицел (AimedHitbox == null или чужой) → торс, как в ТЗ:
+    /// в спешке игрок бьёт по центруmass, а не по конечностям.
+    /// </summary>
+    private static NpcHitbox ResolveHitbox(IDamageable target, NpcHitbox aimed, Vector3 aimPoint)
+    {
+        if (aimed != null && IsHitboxOf(aimed, target))
+            return aimed;
+
+        var boxes = target.Transform.GetComponentsInChildren<NpcHitbox>();
+        if (boxes.Length == 0) return null;
+        foreach (var b in boxes)
+            if (b.HitboxType == HitboxType.Torso)
+                return b;
+        return boxes[0];
+    }
+
+    private static bool IsHitboxOf(NpcHitbox hitbox, IDamageable target)
+    {
+        Transform ht = hitbox.transform;
+        Transform tt = target.Transform;
+        return ht == tt || ht.IsChildOf(tt) || tt.IsChildOf(ht);
+    }
+
+    /// <summary>Штраф за мультихит — та же формула, что в WeaponDamageSource.</summary>
+    private float GetMeleeFalloff(int hitIndex)
+    {
+        if (hitIndex <= 1) return 1f;
+        var stats = CharacterStatsCalculator?.CurrentStats;
+        if (stats == null || stats.HasCapability(ModifierTarget.Capability_MultyTargetDamage)) return 1f;
+        return Mathf.Pow(Mathf.Clamp(stats.MultiTargetDamageFalloff, 0f, 1f), hitIndex - 1);
     }
 
     /// <summary>

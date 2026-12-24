@@ -34,4 +34,10 @@ public class WeaponStance
     public Vector3 weaponHolderAttackOffset;
     [Tooltip("Поворот модели оружия внутри WeaponHolder на время атаки, Euler (только если overrideWeaponPose)")]
     public Vector3 weaponHolderAttackRotationOffsetEuler;
+
+    [Header("Block Pose")]
+    [Tooltip("Своя поза оружия в блоке для этой стойки. Требует overrideWeaponPose + useBlockWeaponPose")]
+    public bool useBlockWeaponPose;
+    public Vector3 weaponHolderBlockOffset;
+    public Vector3 weaponHolderBlockRotationOffsetEuler;
 }

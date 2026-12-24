@@ -10,11 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffa36f6b19929c64888d137399c37605, type: 3}
-  m_Name: TwoHand slash attack
+  m_Name: Naginata thurst attack
   m_EditorClassIdentifier: Assembly-CSharp::AttackDefinition
-  clip: {fileID: 7400000, guid: b12c72829dc808847b7ef7b3d0022c9a, type: 2}
-  type: 0
-  slashBodyAimWeight: 0.895
-  thrustImpactStart: 0.2
-  thrustImpactEnd: 0.6
-  thrustWeightRamp: 0.1
+  clip: {fileID: 7400000, guid: 909cf93470c7b21499a0ced39181e164, type: 2}
+  type: 1
+  thrustImpactStart: 0.65
+  thrustImpactEnd: 0.99
+  thrustWeightRamp: 0.4855
+  slashBodyAimWeight: 0
+  slashImpactStart: 0
+  slashImpactEnd: 0.05
+  hitArcAngle: 40
+  weaponAimWeight: 0.7
+  maxWeaponAimAngle: 60
+  edgeAimWeight: 0
+  bladeAimMode: 0
+  edgeMode: 0

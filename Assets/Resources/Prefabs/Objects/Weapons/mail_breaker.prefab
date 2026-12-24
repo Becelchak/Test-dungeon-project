@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4969427740701942289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1964933696357325932}
+  m_Layer: 10
+  m_Name: RightGrip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1964933696357325932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4969427740701942289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0.168, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2123871086162429038}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!1 &8006957783568314448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7785876934633036533}
+  m_Layer: 10
+  m_Name: BladeEdge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7785876934633036533
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006957783568314448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2123871086162429038}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1001 &1941958525648511877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34,11 +96,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       propertyPath: m_LocalRotation.y
@@ -50,7 +112,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 180
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -74,7 +136,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1964933696357325932}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7785876934633036533}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
       insertIndex: -1
@@ -137,8 +205,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.071610056, y: 2.1180975, z: 0.063499995}
-  m_Center: {x: 0.00089508615, y: -0.47625858, z: -0}
+  m_Size: {x: 0.071610056, y: 1.3413457, z: 0.063499995}
+  m_Center: {x: 0.00089508615, y: -0.77651024, z: 0}
 --- !u!114 &8931831862374204338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,3 +223,9 @@ MonoBehaviour:
   BaseDamage: 1
   DamageType: 1
   _ownerOverride: {fileID: 0}
+  affectsCharacters: 1
+--- !u!4 &2123871086162429038 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 42a652bdd1ccbc44c8d6cfe46b6abc91, type: 3}
+  m_PrefabInstance: {fileID: 1941958525648511877}
+  m_PrefabAsset: {fileID: 0}

@@ -29,7 +29,7 @@ MonoBehaviour:
   attacks:
   - {fileID: 11400000, guid: fbd9e9e4f99a58543bd41adc10bfa1f1, type: 2}
   weaponPrefab: {fileID: 1599430069739003604, guid: 68cdd58c921632347b4ec58d379c394b, type: 3}
-  bladeLocalDirection: {x: 0, y: 1, z: 0}
+  bladeLocalDirection: {x: 0, y: -1, z: 0}
   weaponHolderOffset: {x: -0.1036, y: 0.0023, z: 0.0334}
   weaponHolderRotationOffsetEuler: {x: 354.34442, y: 17.6958, z: 265.13104}
   weaponHolderAttackOffset: {x: -0.0003, y: 0.1262, z: 0.0344}

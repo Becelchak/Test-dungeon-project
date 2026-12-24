@@ -27,14 +27,13 @@ MonoBehaviour:
   maxStackSize: 1
   weaponType: 1
   handling: 0
-  attacks:
-  - {fileID: 11400000, guid: 0992f37d2a23ccb40bb4ddaa6f945a50, type: 2}
+  attacks: []
   weaponPrefab: {fileID: 686466943887150555, guid: 028831148d7ccd845916ddb0304e4a1a, type: 3}
-  bladeLocalDirection: {x: 0, y: 0, z: -1}
+  bladeLocalDirection: {x: 0, y: 0, z: 1}
   weaponHolderOffset: {x: 0, y: 0, z: 0}
   weaponHolderRotationOffsetEuler: {x: 180, y: 0, z: 75}
   weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
-  weaponHolderAttackRotationOffsetEuler: {x: 180, y: 0, z: 75}
+  weaponHolderAttackRotationOffsetEuler: {x: -45, y: -15, z: 0}
   blockAnimationClip: {fileID: 7400000, guid: e2eb3a8372b01fc4a8ae92fe3fc7b56b, type: 2}
   parryAnimationClip: {fileID: 7400000, guid: 9b1baa5128016c4499b787387b551567, type: 2}
   hitAnimationClip: {fileID: 0}
@@ -48,25 +47,24 @@ MonoBehaviour:
   - stanceName: "\u0420\u0443\u0431\u044F\u0449\u0430\u044F"
     damageType: 0
     attacks:
-    - {fileID: 11400000, guid: 0b7ba1077bb84dd4485001f467ff3239, type: 2}
     - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
     overrideWeaponPose: 0
     weaponHolderOffset: {x: 0, y: 0, z: 0}
     weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
     weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
-    weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    weaponHolderAttackRotationOffsetEuler: {x: -45, y: 75, z: 0}
   jsonFile: {fileID: 4900000, guid: 635af29185aabd84cbdc2a3d20fa1aa8, type: 3}
   isThrowable: 0
   stats:
     weaponId: sword_scimitar_02
     damage: 9.5
     range: 2.05
-    attackDuration: 0.8
+    attackDuration: 1.125
     perfectBlockWindow: 0.1
     blockDamageReduction: 0.08
     parryWindow: 0.2
-    parryStaminaCost: 18
-    attackStaminaCost: 15
+    parryStaminaCost: 12
+    attackStaminaCost: 8
     blockStaminaCost: 8
     weakAttackSpeedMultiplier: 1.65
     weakAttackDamageMultiplier: 0.35

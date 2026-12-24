@@ -28,8 +28,7 @@ MonoBehaviour:
   maxStackSize: 1
   weaponType: 6
   handling: 0
-  attacks:
-  - {fileID: 11400000, guid: 0992f37d2a23ccb40bb4ddaa6f945a50, type: 2}
+  attacks: []
   weaponPrefab: {fileID: 5951920708512008400, guid: 2d0e8099286a2b14fa81b189a8ed255f, type: 3}
   bladeLocalDirection: {x: 0, y: 1, z: 0}
   weaponHolderOffset: {x: -0.1, y: 0, z: 0}
@@ -49,7 +48,7 @@ MonoBehaviour:
   - stanceName: "\u0414\u0440\u043E\u0431\u044F\u0449\u0430\u044F"
     damageType: 2
     attacks:
-    - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
+    - {fileID: 11400000, guid: b4485f127067d1043bd2ad77645b2fd5, type: 2}
     overrideWeaponPose: 0
     weaponHolderOffset: {x: 0, y: 0, z: 0}
     weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}

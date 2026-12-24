@@ -29,6 +29,14 @@ public class WeaponData : ItemData
     [Tooltip("Поворот модели оружия внутри WeaponHolder на время атаки (Euler).")]
     public Vector3 weaponHolderAttackRotationOffsetEuler;
 
+    [Header("Weapon Holder Offset (Block)")]
+    [Tooltip("Своя поза оружия в блоке. Включите флаг и настройте оффсеты — " +
+             "нужно для оружия, чья ось клинка отличается от остальных " +
+             "(например, модель смотрит клинком по Y, а не по Z).")]
+    public bool useBlockWeaponPose;
+    public Vector3 weaponHolderBlockOffset;
+    public Vector3 weaponHolderBlockRotationOffsetEuler;
+
     [Header("Animation Clips")]
     public AnimationClip blockAnimationClip;
     public AnimationClip parryAnimationClip;

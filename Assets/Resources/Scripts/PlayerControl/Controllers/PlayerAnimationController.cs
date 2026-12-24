@@ -15,6 +15,19 @@ public class PlayerAnimationController : MonoBehaviour
     private AnimatorOverrideController overrideController;
 
     private bool isRunning;
+    private int _legsLayerIndex = -1;
+    private int _actionLayerIndex = -1;
+    private int _actionIdleStateHash;
+    private float _actionLayerWeight;
+    private const float ActionLayerFadeTime = 0.12f;
+
+    // Слой "Upper body" (блок/парирование): весом управляет код, а не стейт-машина —
+    // слой должен быть виден только пока активно блокирование или парирование
+    private int _upperBodyLayerIndex = -1;
+    private float _upperBodyWeight;
+    private float _upperBodyParryUntil = -1f;
+    private bool _upperBodyBlocking;
+    private const float UpperBodyFadeTime = 0.12f;
 
     private ICharacterStatsCalculator _characterStatsService;
 
@@ -56,6 +69,68 @@ public class PlayerAnimationController : MonoBehaviour
         animator.SetFloat("ForwardVelocity", forward);
         animator.SetFloat("RightVelocity", right);
         animator.SetFloat("Speed", Mathf.Clamp01(movement._currentSpeed / runSpeed));
+    }
+
+    private void Update()
+    {
+        UpdateActionLayerWeight();
+        UpdateUpperBodyLayerWeight();
+    }
+
+    /// <summary>
+    /// Вес слоя "Upper body": 1 пока удерживается блок или играет клип парирования.
+    /// Появление парирования — мгновенное (защитная реакция), отпускание — плавное.
+    /// </summary>
+    private void UpdateUpperBodyLayerWeight()
+    {
+        if (animator == null)
+            return;
+
+        if (_upperBodyLayerIndex < 0)
+        {
+            _upperBodyLayerIndex = animator.GetLayerIndex("Upper body");
+            if (_upperBodyLayerIndex < 0)
+                return;
+        }
+
+        bool active = _upperBodyBlocking || Time.time < _upperBodyParryUntil;
+        float target = active ? 1f : 0f;
+        _upperBodyWeight = Mathf.MoveTowards(_upperBodyWeight, target, Time.deltaTime / UpperBodyFadeTime);
+        animator.SetLayerWeight(_upperBodyLayerIndex, _upperBodyWeight);
+    }
+
+    /// <summary>
+    /// Гасит слой "Full body action", когда он сидит в пустом дефолтном состоянии.
+    /// Пустой стейт с WD=0 НЕ прозрачен для гуманоидов (мышцы всё равно пишутся),
+    /// поэтому слой выключается весом. Во время атаки/блока/хита вес = 1.
+    /// </summary>
+    private void UpdateActionLayerWeight()
+    {
+        if (animator == null)
+            return;
+
+        if (_actionLayerIndex < 0)
+        {
+            _actionLayerIndex = animator.GetLayerIndex("Full body action");
+            _actionIdleStateHash = Animator.StringToHash("New State");
+            if (_actionLayerIndex < 0)
+                return;
+        }
+
+        var info = animator.GetCurrentAnimatorStateInfo(_actionLayerIndex);
+        bool inCombatState = info.shortNameHash != _actionIdleStateHash;
+
+        if (animator.IsInTransition(_actionLayerIndex))
+        {
+            // Во время перехода следуем за назначением: в бой — включаемся заранее,
+            // в пустышку — гаснем сразу, иначе переход будет мешать атаку с дефолт-позой
+            var next = animator.GetNextAnimatorStateInfo(_actionLayerIndex);
+            inCombatState = next.shortNameHash != _actionIdleStateHash;
+        }
+
+        float target = inCombatState ? 1f : 0f;
+        _actionLayerWeight = Mathf.MoveTowards(_actionLayerWeight, target, Time.deltaTime / ActionLayerFadeTime);
+        animator.SetLayerWeight(_actionLayerIndex, _actionLayerWeight);
     }
 
     private void OnWeaponChanged(WeaponData weapon)
@@ -162,8 +237,14 @@ public class PlayerAnimationController : MonoBehaviour
     /// </summary>
     public void TriggerParry()
     {
-        if (animator != null)
-            animator.SetTrigger("Parry");
+        if (animator == null)
+            return;
+        animator.SetTrigger("Parry");
+
+        // Верхний слой включается сразу и держится до конца клипа парирования —
+        // иначе короткий клип успевает отыграть на нулевом весе (парирование «не срабатывает»)
+        _upperBodyParryUntil = Time.time + GetCurrentParryClipLength();
+        _upperBodyWeight = 1f;
     }
 
     /// <summary>
@@ -253,8 +334,21 @@ public class PlayerAnimationController : MonoBehaviour
         if (animator == null)
             return;
         animator.SetBool("Block", isBlocking);
-        
+        _upperBodyBlocking = isBlocking;
+    }
 
+    /// <summary>
+    /// Устанавливает вес слоя ног ("Under body") — локомоушн-оверрайд поверх атаки.
+    /// Слой ищется по имени, индекс кэшируется.
+    /// </summary>
+    public void SetLegsLayerWeight(float weight)
+    {
+        if (animator == null)
+            return;
+        if (_legsLayerIndex < 0)
+            _legsLayerIndex = animator.GetLayerIndex("Under body");
+        if (_legsLayerIndex >= 0)
+            animator.SetLayerWeight(_legsLayerIndex, Mathf.Clamp01(weight));
     }
 
     /// <summary>

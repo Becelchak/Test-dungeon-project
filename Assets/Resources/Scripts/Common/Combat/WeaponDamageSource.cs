@@ -19,6 +19,10 @@ public class WeaponDamageSource : MonoBehaviour
     [Tooltip("Владелец оружия. Если не назначен — ищется автоматически: ближайший IDamageable среди родителей (NpcController для NPC, PlayerDamageReceiver для игрока).")]
     [SerializeField] private Transform _ownerOverride;
 
+    [Tooltip("false — коллайдер не бьёт персонажей (IDamageable), только поверхности уровня. " +
+             "Для оружия игрока: урон персонажам наносит rule-based resolver, коллайдер остаётся для стен/механизмов.")]
+    public bool affectsCharacters = true;
+
     private Transform _owner;
     private bool _ownerResolved;
     private HashSet<IDamageable> _hitTargets = new HashSet<IDamageable>();
@@ -82,7 +86,7 @@ public class WeaponDamageSource : MonoBehaviour
             }
         }
 
-        var target = other.GetComponentInParent<IDamageable>();
+        var target = affectsCharacters ? other.GetComponentInParent<IDamageable>() : null;
         if (target == null)
         {
             // Не damageable — проверяется ударяемая поверхность
@@ -90,10 +94,13 @@ public class WeaponDamageSource : MonoBehaviour
             var surface = other.GetComponentInParent<HittableSurface>();
             if (surface != null && _hitSurfaces.Add(surface))
             {
+                Vector3 surfacePoint = other.ClosestPoint(transform.position);
                 // Один взмах — один звук на объект поверхности,
                 // даже если клинок задел несколько её коллайдеров
                 ServiceLocator.Instance?.GetService<IAudioService>()
-                    ?.PlayAt(surface.ResolveCueId(), other.ClosestPoint(transform.position));
+                    ?.PlayAt(surface.ResolveCueId(), surfacePoint);
+                CombatDebugMarkers.AddHit(surfacePoint, new Color(0.6f, 0.6f, 0.6f),
+                    $"SURFACE {surface.name}");
             }
             return;
         }
@@ -137,6 +144,9 @@ public class WeaponDamageSource : MonoBehaviour
         target.ApplyDamage(info);
         _hitTargets.Add(target);
 
+        CombatDebugMarkers.AddHit(info.HitPoint, Color.red,
+            $"HIT {info.BaseDamage * info.DamageMultiplier:F0} {info.DamageType} {info.HitboxType} → {target.Transform.name}");
+
         // Звук попадания в точке контакта
         ServiceLocator.Instance?.GetService<IAudioService>()
             ?.PlayAt("combat_hit", info.HitPoint);
@@ -160,6 +170,43 @@ public class WeaponDamageSource : MonoBehaviour
         // модифицируется навыками и снаряжением
         float falloff = Mathf.Clamp(stats.MultiTargetDamageFalloff, 0f, 1f);
         return Mathf.Pow(falloff, hitIndex - 1);
+    }
+
+    /// <summary>
+    /// Scene view: габариты коллайдера источника урона.
+    /// Жёлтый — активен (урон сейчас наносится), серый — неактивен.
+    /// </summary>
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = IsActive ? new Color(1f, 0.85f, 0.1f, 0.9f) : new Color(0.5f, 0.5f, 0.5f, 0.35f);
+        var col = GetComponent<Collider>();
+        if (col == null) return;
+
+        if (col is BoxCollider box)
+        {
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawWireCube(box.center, box.size);
+            Gizmos.matrix = Matrix4x4.identity;
+        }
+        else if (col is SphereCollider sphere)
+        {
+            Gizmos.DrawWireSphere(transform.TransformPoint(sphere.center), sphere.radius);
+        }
+        else if (col is CapsuleCollider capsule)
+        {
+            Vector3 c = transform.TransformPoint(capsule.center);
+            Vector3 dir = capsule.direction == 0 ? transform.right
+                       : capsule.direction == 1 ? transform.up
+                       : transform.forward;
+            float half = Mathf.Max(0f, capsule.height * 0.5f - capsule.radius);
+            Gizmos.DrawWireSphere(c + dir * half, capsule.radius);
+            Gizmos.DrawWireSphere(c - dir * half, capsule.radius);
+            Gizmos.DrawLine(c + dir * half, c - dir * half);
+        }
+        else
+        {
+            Gizmos.DrawWireCube(col.bounds.center, col.bounds.size);
+        }
     }
 
     /// <summary>

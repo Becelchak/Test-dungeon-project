@@ -19,6 +19,10 @@ public interface IPlayerCombatService
 
     /// <summary>Текущее окно парирования в секундах.</summary>
     float ParryWindow { get; }
+    /// <summary>
+    /// Определяет отрисовку дебага меток боевой системы
+    /// </summary>
+    bool IsDebug { get; }
 
     /// <summary>Устанавливает состояние блока. Вызывается из PlayerStateMachine при нажатии/отпускании кнопки блока.</summary>
     void SetBlocking(bool isBlocking);
@@ -55,6 +59,18 @@ public interface IPlayerCombatService
     /// Пытается начать атаку. Расходует стамину и возвращает флаг слабой атаки.
     /// </summary>
     bool TryStartAttack(out bool isWeakAttack);
+
+    /// <summary>
+    /// Начало melee-замаха: считает урон и параметры зоны попадания (радиус/дуга).
+    /// Урон персонажам наносится через UpdateMeleeSwing в окне импакта.
+    /// </summary>
+    void BeginMeleeSwing(AttackDefinition attack, WeaponData weapon, bool isWeakAttack);
+
+    /// <summary>Тикает в окне импакта с нормализованным прогрессом клипа (0..1).</summary>
+    void UpdateMeleeSwing(float normalizedProgress);
+
+    /// <summary>Конец замаха: сброс hit-сета и коллайдера оружия.</summary>
+    void EndMeleeSwing();
 
     /// <summary>
     /// Воскрешает игрока (для консоли разработчика/респауна).

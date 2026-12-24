@@ -10,11 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffa36f6b19929c64888d137399c37605, type: 3}
-  m_Name: OneHand slash attack v2
+  m_Name: ShortSword slash attack v1
   m_EditorClassIdentifier: Assembly-CSharp::AttackDefinition
   clip: {fileID: 7400000, guid: 3d6c235c9dca42443abf4a49f84a0b91, type: 2}
   type: 0
+  thrustImpactStart: 0
+  thrustImpactEnd: 0.05
+  thrustWeightRamp: 0.05
   slashBodyAimWeight: 0.8
-  thrustImpactStart: 0.35
-  thrustImpactEnd: 0.4
-  thrustWeightRamp: 0.08
+  slashImpactStart: 0.35
+  slashImpactEnd: 0.4
+  hitArcAngle: 100
+  weaponAimWeight: 0.85
+  maxWeaponAimAngle: 70
+  edgeAimWeight: 0.875
+  bladeAimMode: 0
+  edgeMode: 0

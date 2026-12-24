@@ -74,8 +74,11 @@ public class NpcStateMachine : MonoBehaviour, IParryEventSubscriber
     {
         // targetParry — GameObject атакующего, чей удар был парирован.
         // Стаггер получает только тот NPC, который реально атаковал.
+        // Нельзя сравнивать transform.root: у NPC под общим родителем
+        // (спавнер/арена) root совпадает у всех → стаггерили всех сразу.
         if (parryEvent.targetParry == null || Controller == null) return;
-        if (parryEvent.targetParry.transform.root != Controller.transform.root) return;
+        Transform attacker = parryEvent.targetParry.transform;
+        if (attacker != Controller.transform && !attacker.IsChildOf(Controller.transform)) return;
 
         TransitionToState(new NpcStaggerState(this));
         Debug.Log($"[NpcStateMachine] {Controller.name} получил стаггер от парирования!");

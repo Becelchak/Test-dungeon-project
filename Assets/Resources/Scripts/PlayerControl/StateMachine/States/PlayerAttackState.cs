@@ -9,7 +9,13 @@ public class PlayerAttackState : PlayerStateBase
     private float _attackDuration;
     private bool _hasAttacked;
     private bool _isWeakAttack;
+    private bool _idleReturnStarted;
     private float _attackMoveSpeedMultiplier = 0.5f;
+
+    // Вариант ног фиксируется на весь замах: стоячая атака — полный клип
+    // (широкий замах), атака в движении — ноги из locomotion (узкая).
+    // Переключение только на старте атаки — без рывков посреди клипа.
+    private const float LegsMoveThreshold = 0.1f;
 
     public PlayerAttackState(PlayerStateMachine stateMachine, IPlayerMovementService movementService, bool isWeakAttack = false)
         : base(stateMachine, movementService)
@@ -57,7 +63,7 @@ public class PlayerAttackState : PlayerStateBase
         if (_stateMachine.weaponIKController != null)
             _stateMachine.weaponIKController.SetPose(WeaponIKController.WeaponPose.Attack, instantly: true);
 
-        _stateMachine.CombatService.SetWeaponDamageSource(true, _isWeakAttack);
+        _stateMachine.CombatService.BeginMeleeSwing(_currentAttack, weapon, _isWeakAttack);
 
         _attackDuration = weapon.Stats.attackDuration * (_isWeakAttack ? weapon.Stats.weakAttackSpeedMultiplier : 1f);
 
@@ -76,8 +82,15 @@ public class PlayerAttackState : PlayerStateBase
         // Звук замаха — только при реальном старте атаки (не на каждый ввод)
         ServiceLocator.Instance.GetService<IAudioService>()?.Play("weapon_swing");
 
+        // Ноги: вариант выбирается один раз по вводу на старте атаки
+        // и держится до конца замаха — mid-swing переключений нет
+        float moveMag = _inputService.GetMovementInput().magnitude;
+        _stateMachine.playerAnimationController.SetLegsLayerWeight(
+            moveMag > LegsMoveThreshold ? 1f : 0f);
+
         _attackTimer = 0f;
         _hasAttacked = false;
+        _idleReturnStarted = false;
     }
 
     public override void Update()
@@ -89,6 +102,15 @@ public class PlayerAttackState : PlayerStateBase
             ? Mathf.Clamp01(_attackTimer / _attackDuration)
             : 1f;
         _stateMachine.aimIKController.SetAttackProgress(progress);
+        _stateMachine.CombatService.UpdateMeleeSwing(progress);
+
+        // Сразу после окна импакта оружие начинает плавный возврат к idle-оффсетам —
+        // «садится» в руку во время follow-through, не дожидаясь конца клипа
+        if (!_idleReturnStarted && progress >= _currentAttack.ImpactEnd)
+        {
+            _idleReturnStarted = true;
+            _stateMachine.weaponIKController?.BeginIdleReturn();
+        }
 
         if (!_hasAttacked && _attackTimer > _attackDuration * 0.7f)
             _hasAttacked = true;
@@ -120,12 +142,13 @@ public class PlayerAttackState : PlayerStateBase
         }
 
         _stateMachine.playerAnimator.SetBool("Block", combatService.IsBlocking);
-        combatService.SetWeaponDamageSource(false);
+        combatService.EndMeleeSwing();
 
-        // Сброс IK-слоя атаки
+        // Сброс IK-слоя атаки и веса слоя ног
         _stateMachine.aimIKController.SetAimActive(false);
         _stateMachine.aimIKController.SetAttackMode(null);
         _stateMachine.aimIKController.SetAttackProgress(0f);
+        _stateMachine.playerAnimationController.SetLegsLayerWeight(0f);
 
         _currentAttack = null;
     }

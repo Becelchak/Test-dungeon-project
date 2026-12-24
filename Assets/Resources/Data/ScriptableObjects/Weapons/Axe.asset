@@ -24,15 +24,13 @@ MonoBehaviour:
   maxStackSize: 1
   weaponType: 2
   handling: 0
-  attacks:
-  - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
-  - {fileID: 11400000, guid: 0b7ba1077bb84dd4485001f467ff3239, type: 2}
-  weaponPrefab: {fileID: 2649247658443991742, guid: ba9214f3d5379484b89654239d9ff954, type: 3}
-  bladeLocalDirection: {x: 0, y: 1, z: 0}
-  weaponHolderOffset: {x: -0.398, y: -0.165, z: 0.071}
-  weaponHolderRotationOffsetEuler: {x: -63.692, y: 170.152, z: -62.217}
-  weaponHolderAttackOffset: {x: -0.128, y: 0.189, z: 0.433}
-  weaponHolderAttackRotationOffsetEuler: {x: 12.599, y: -254.431, z: -259.021}
+  attacks: []
+  weaponPrefab: {fileID: 7620149698955419932, guid: ba9214f3d5379484b89654239d9ff954, type: 3}
+  bladeLocalDirection: {x: 0, y: 0, z: 1}
+  weaponHolderOffset: {x: 0, y: 0, z: 0}
+  weaponHolderRotationOffsetEuler: {x: 0, y: 270, z: 180}
+  weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
+  weaponHolderAttackRotationOffsetEuler: {x: 312, y: 281, z: 88.99999}
   blockAnimationClip: {fileID: 0}
   parryAnimationClip: {fileID: 7400012, guid: af2aa3a4c7f4c1e4abf5c9a667a780ed, type: 3}
   hitAnimationClip: {fileID: 0}
@@ -46,8 +44,7 @@ MonoBehaviour:
   - stanceName: "\u0420\u0443\u0431\u044F\u0449\u0430\u044F"
     damageType: 0
     attacks:
-    - {fileID: 11400000, guid: 4363e91e20167b44ca4c840e5fdd66e7, type: 2}
-    - {fileID: 11400000, guid: 0b7ba1077bb84dd4485001f467ff3239, type: 2}
+    - {fileID: 11400000, guid: 1f1bccdc10d1ed44885b048fd080988b, type: 2}
     overrideWeaponPose: 0
     weaponHolderOffset: {x: 0, y: 0, z: 0}
     weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
