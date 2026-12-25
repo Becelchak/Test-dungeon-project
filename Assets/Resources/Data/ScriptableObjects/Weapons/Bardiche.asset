@@ -28,13 +28,16 @@ MonoBehaviour:
   weaponType: 7
   handling: 2
   attacks:
-  - {fileID: 11400000, guid: 54cd0450cf08ebd4a8a7189f589faa9b, type: 2}
+  - {fileID: 11400000, guid: 944ced3df4ced0348a852c9d973ca6bc, type: 2}
   weaponPrefab: {fileID: 7930951863275663760, guid: c06c8a5f2b50f3946bcf72fa52de6372, type: 3}
   bladeLocalDirection: {x: 0, y: 1, z: 0}
   weaponHolderOffset: {x: 0.044, y: -0.059, z: 0.312}
   weaponHolderRotationOffsetEuler: {x: 180, y: 0, z: 125}
   weaponHolderAttackOffset: {x: 0.115, y: -0.006, z: -0.017}
   weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
+  useBlockWeaponPose: 0
+  weaponHolderBlockOffset: {x: 0, y: 0, z: 0}
+  weaponHolderBlockRotationOffsetEuler: {x: 0, y: 0, z: 0}
   blockAnimationClip: {fileID: 0}
   parryAnimationClip: {fileID: 0}
   hitAnimationClip: {fileID: 0}
@@ -48,12 +51,15 @@ MonoBehaviour:
   - stanceName: "\u041A\u043E\u043B\u044E\u0449\u0430\u044F"
     damageType: 1
     attacks:
-    - {fileID: 11400000, guid: 54cd0450cf08ebd4a8a7189f589faa9b, type: 2}
+    - {fileID: 11400000, guid: 944ced3df4ced0348a852c9d973ca6bc, type: 2}
     overrideWeaponPose: 0
     weaponHolderOffset: {x: 0, y: 0, z: 0}
     weaponHolderRotationOffsetEuler: {x: 0, y: 0, z: 0}
     weaponHolderAttackOffset: {x: 0, y: 0, z: 0}
     weaponHolderAttackRotationOffsetEuler: {x: 0, y: 0, z: 0}
+    useBlockWeaponPose: 0
+    weaponHolderBlockOffset: {x: 0, y: 0, z: 0}
+    weaponHolderBlockRotationOffsetEuler: {x: 0, y: 0, z: 0}
   jsonFile: {fileID: 4900000, guid: 8c1fbfa2d74345144987d2b5061f9d14, type: 3}
   isThrowable: 0
   stats:

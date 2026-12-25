@@ -266,16 +266,13 @@ public class AimIKController : MonoBehaviour
             w *= maxAngle / aimAngle;
         if (w < 0.01f) return;
 
-        Transform grip = wt.Find("RightGrip");
-        Vector3 pivot = grip != null ? grip.position : wt.position;
-
+        // Поворот вокруг СОБСТВЕННОГО origin оружия. Во время атаки
+        // оружие спарентено к weaponHolder_R — его origin находится в кисти,
+        // поэтому доводка выглядит как поворот в ладони.
+        // Раньше пивотом был маркер RightGrip: у оружия с дальним хватом
+        // (Poleaxe: RightGrip в ~0.94м от корня) оружие обращалось вокруг
+        // точки далеко от руки и визуально «выпадало из ладоней».
         wt.rotation = Quaternion.Slerp(wt.rotation, delta * wt.rotation, w);
-
-        if (grip != null)
-        {
-            // Поворот сдвинул хват — возвращаем его в исходную точку
-            wt.position += pivot - grip.position;
-        }
 
         if (drawDebug)
         {

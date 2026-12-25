@@ -18,11 +18,11 @@ MonoBehaviour:
   thrustImpactEnd: 0.05
   thrustWeightRamp: 0.05
   slashBodyAimWeight: 0.8
-  slashImpactStart: 0.2
-  slashImpactEnd: 0.75
+  slashImpactStart: 0.8
+  slashImpactEnd: 0.85
   hitArcAngle: 135
   weaponAimWeight: 0.975
-  maxWeaponAimAngle: 55
+  maxWeaponAimAngle: 70
   edgeAimWeight: 0.675
   bladeAimMode: 0
   edgeMode: 0
